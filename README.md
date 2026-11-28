@@ -1,29 +1,29 @@
-# Welcome to your Lovable project
+# OxinTurbo
 
-This project was built with [Lovable](https://lovable.dev).
+وب‌سایت فنی و خدماتی اکسین توربو؛ ساخته‌شده با TanStack Start، React و TypeScript و آمادهٔ میزبانی روی Cloudflare Workers.
 
-## Build with Lovable
+## توسعه محلی
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+- Node.js نسخهٔ 22 یا بالاتر
+- نصب وابستگی‌ها: `npm install`
+- اجرای توسعه: `npm run dev`
+- ساخت و بررسی TypeScript: `npm run build`
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+## انتشار روی Cloudflare Workers
 
-## Development
+1. مخزن را در GitHub به Cloudflare Workers متصل کنید یا از Wrangler استفاده کنید.
+2. وارد حساب Cloudflare شوید: `npx wrangler login`
+3. اجرا: `npm run deploy`
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+پیکربندی Worker در `wrangler.jsonc` قرار دارد.
 
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
-```
+## دارایی‌های تصویری
 
-## Built with
+فایل‌های تصویری اصلی پروژه باید در `src/assets/photos/` قرار بگیرند. نام‌ها و اندازه‌های مورد انتظار در `src/components/site/Photo.tsx` تعریف شده‌اند. بدون این فایل‌ها کد صفحات منتقل شده، اما تصاویر سایت کامل نخواهند بود.
 
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+## ساختار
+
+- `src/routes/`: صفحات سایت
+- `src/components/site/`: اجزای رابط و نمایش تصاویر
+- `src/lib/content.ts`: محتوای آموزشی و فنی
+- `src/styles.css`: استایل‌ها
