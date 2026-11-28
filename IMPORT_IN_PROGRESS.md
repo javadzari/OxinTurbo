@@ -1,0 +1,1 @@
+Source import from Lovable project 3c517b46-67ec-4978-a3b9-9e36beb36616. This file will be replaced by the complete source tree in the next import commit.
