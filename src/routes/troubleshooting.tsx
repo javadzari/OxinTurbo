@@ -1,0 +1,174 @@
+import { createFileRoute } from "@tanstack/react-router";
+
+import { CaseList, Notice, SymptomIndex } from "@/components/site/blocks";
+import {
+  ContactBand,
+  Container,
+  MoreLink,
+  PageHeader,
+  PointList,
+  SectionHeading,
+} from "@/components/site/parts";
+import {
+  CASES_NOTICE,
+  DIFFERENTIALS,
+  FAULT_CODES,
+  SYMPTOMS,
+  SYMPTOM_NOTICE,
+  pad,
+} from "@/lib/content";
+
+const TITLE = "عیب‌یابی توربو از روی نشانه | OxinTurbo";
+const DESCRIPTION =
+  "عیب‌یابی توربوشارژر بر پایهٔ نشانه: دود آبی، سیاه و سفید، روغن در کمپرسور یا توربین، کمبود و زیادی بوست، سوت، نشتی روغن، ایراد عملگر و کدهای خطا؛ علت‌های احتمالی و بررسی‌ها.";
+
+export const Route = createFileRoute("/troubleshooting")({
+  head: () => ({
+    meta: [
+      { title: TITLE },
+      { name: "description", content: DESCRIPTION },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESCRIPTION },
+      { property: "og:type", content: "article" },
+      { property: "og:url", content: "/troubleshooting" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+    links: [{ rel: "canonical", href: "/troubleshooting" }],
+  }),
+  component: Page,
+});
+
+function Page() {
+  return (
+    <>
+      <PageHeader
+        code="04"
+        eyebrow="عیب‌یابی"
+        title="از نشانه شروع کنید، نه از تعویض توربو"
+        lead="نشانه‌ای را که می‌بینید انتخاب کنید. برای هر کدام علت‌های احتمالی، بررسی‌های لازم و گام بعدی عیب‌یابی آمده است."
+        facts={[
+          { label: "نشانه‌ها", value: "دود، بوست، صدا، روغن، کد خطا" },
+          { label: "برای هر نشانه", value: "علت، بررسی، گام بعدی" },
+        ]}
+      />
+
+      <section aria-labelledby="index" className="sheet">
+        <Container className="py-14 sm:py-20">
+          <Notice title="نشانه، اثبات خرابی توربو نیست">{SYMPTOM_NOTICE}</Notice>
+          <h2 id="index" className="mt-12 text-sm font-semibold text-steel">
+            نشانه را انتخاب کنید
+          </h2>
+          <SymptomIndex className="mt-5" />
+        </Container>
+      </section>
+
+      <section aria-label="شرح نشانه‌ها" className="border-b border-border">
+        <Container className="py-16 sm:py-24">
+          <div className="space-y-6">
+            {SYMPTOMS.map((s, i) => (
+              <article
+                key={s.id}
+                id={s.id}
+                aria-labelledby={`${s.id}-title`}
+                className="reveal scroll-mt-24 border border-border bg-card target:border-primary"
+              >
+                <header className="grid gap-4 border-b border-border p-6 sm:p-8 lg:grid-cols-12 lg:gap-10">
+                  <div className="lg:col-span-4">
+                    <p className="tech text-xs text-primary">
+                      {pad(i + 1)} · {s.tag}
+                    </p>
+                    <h2 id={`${s.id}-title`} className="mt-2 text-2xl font-black sm:text-3xl">
+                      {s.title}
+                    </h2>
+                  </div>
+                  <p className="text-muted-foreground sm:text-lg lg:col-span-8">{s.what}</p>
+                </header>
+                <div className="grid md:grid-cols-2">
+                  <div className="p-6 sm:p-8">
+                    <h3 className="text-sm font-semibold text-steel">علت‌های احتمالی</h3>
+                    <div className="mt-4">
+                      <PointList items={s.causes} />
+                    </div>
+                  </div>
+                  <div className="border-t border-border p-6 sm:p-8 md:border-r md:border-t-0">
+                    <h3 className="text-sm font-semibold text-steel">چه چیزی بررسی شود</h3>
+                    <div className="mt-4">
+                      <PointList items={s.checks} strong />
+                    </div>
+                  </div>
+                </div>
+                <p className="flex items-start gap-4 border-t border-border bg-background px-6 py-5 text-[15px] sm:px-8">
+                  <span className="tech mt-1 shrink-0 border border-primary px-1.5 text-[10px] leading-5 text-primary">
+                    NEXT
+                  </span>
+                  <span>
+                    <span className="font-bold">گام بعدی: </span>
+                    {s.next}
+                  </span>
+                </p>
+                {s.id === "codes" ? (
+                  <div className="border-t border-border p-6 sm:p-8">
+                    <h3 className="text-sm font-semibold text-steel">معنای عمومی چند کد پرتکرار</h3>
+                    <dl className="mt-5 grid gap-px border border-border bg-border md:grid-cols-2">
+                      {FAULT_CODES.map((c) => (
+                        <div key={c.code} className="bg-card p-5">
+                          <dt className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                            <span className="tech text-lg font-medium text-primary">{c.code}</span>
+                            <span className="font-bold">{c.name}</span>
+                            <span className="text-xs text-muted-foreground">({c.kind})</span>
+                          </dt>
+                          <dd className="mt-2 text-[15px] text-muted-foreground">
+                            نخست بررسی شود: {c.check}
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
+                ) : null}
+              </article>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      <section aria-labelledby="differential" className="sheet">
+        <Container className="py-16 sm:py-24">
+          <SectionHeading
+            id="differential"
+            eyebrow="بررسی‌های افتراقی"
+            title="پیش از نتیجه‌گیری دربارهٔ توربو"
+            lead="این هشت مورد می‌توانند همان نشانه‌هایی را بسازند که به توربو نسبت داده می‌شود."
+          />
+          <ol className="mt-12 grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+            {DIFFERENTIALS.map((d, i) => (
+              <li key={d.title} className="bg-background p-6">
+                <p className="tech text-xs text-primary">{pad(i + 1)}</p>
+                <h3 className="mt-2 text-lg font-extrabold">{d.title}</h3>
+                <p className="mt-2 text-[15px] text-muted-foreground">{d.text}</p>
+              </li>
+            ))}
+          </ol>
+        </Container>
+      </section>
+
+      <section id="cases" aria-labelledby="cases-title" className="scroll-mt-24 border-b border-border">
+        <Container className="py-16 sm:py-24">
+          <SectionHeading
+            id="cases-title"
+            eyebrow="نمونه‌های کارگاهی"
+            title="چند نمونه از خودروهای بررسی‌شده"
+          />
+          <Notice title="نمونه است، نه قاعده" className="mt-8 max-w-3xl">
+            {CASES_NOTICE}
+          </Notice>
+          <CaseList className="mt-10" />
+          <div className="mt-12">
+            <MoreLink to="/diagnosis">تشخیص چشمی: ظاهر قطعهٔ آسیب‌دیده چه می‌گوید</MoreLink>
+          </div>
+        </Container>
+      </section>
+
+      <ContactBand />
+    </>
+  );
+}

@@ -1,0 +1,116 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { MapPin } from "lucide-react";
+
+import {
+  ContactBand,
+  Container,
+  Figure,
+  MoreLink,
+  PageHeader,
+  SectionHeading,
+  cta,
+} from "@/components/site/parts";
+import { SERVICES, pad } from "@/lib/content";
+import { CONTACT } from "@/lib/site";
+
+const TITLE = "درباره OxinTurbo | توربوشارژر در اهواز";
+const DESCRIPTION =
+  "اکسین توربو در اهواز در زمینهٔ فروش، تعمیر و عیب‌یابی توربوشارژر و آموزش فنی فعالیت می‌کند. با شیوهٔ کار و نشانی کارگاه آشنا شوید.";
+
+const PRINCIPLES = [
+  {
+    title: "علت، پیش از قطعه",
+    text: "توربو معمولاً بر اثر ایراد دیگری آسیب می‌بیند. تا آن ایراد پیدا و رفع نشود، تعویض قطعه مشکل را برنمی‌گرداند.",
+  },
+  {
+    title: "تکیه بر مشخصات سازنده",
+    text: "گشتاور، روغن و روش نصب هر مدل متفاوت است. مرجع این مقادیر، مستندات سازندهٔ خودرو و توربو است.",
+  },
+  {
+    title: "توضیح روشن",
+    text: "بخش آموزشی این وب‌سایت برای همین ساخته شده است: اینکه مالک خودرو و تعمیرکار بدانند چه چیزی و چرا بررسی می‌شود.",
+  },
+] as const;
+
+export const Route = createFileRoute("/about")({
+  head: () => ({
+    meta: [
+      { title: TITLE },
+      { name: "description", content: DESCRIPTION },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESCRIPTION },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: "/about" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+    links: [{ rel: "canonical", href: "/about" }],
+  }),
+  component: Page,
+});
+
+function Page() {
+  return (
+    <>
+      <PageHeader
+        code="05"
+        eyebrow="درباره ما"
+        title="کار ما توربوشارژر است"
+        lead="OxinTurbo (اکسین توربو) در اهواز در زمینهٔ فروش، تعمیر و عیب‌یابی توربوشارژر و آموزش فنی فعالیت می‌کند."
+        facts={SERVICES.map((s, i) => ({ label: pad(i + 1), value: s.title }))}
+      />
+
+      <section aria-labelledby="approach" className="sheet">
+        <Container className="py-16 sm:py-24">
+          <SectionHeading id="approach" eyebrow="شیوهٔ کار" title="سه اصل در هر کار" />
+          <ol className="mt-12 grid gap-px border border-border bg-border md:grid-cols-3">
+            {PRINCIPLES.map((p, i) => (
+              <li key={p.title} className="reveal bg-background p-7 sm:p-9">
+                <p className="tech text-4xl font-medium leading-none text-primary">{pad(i + 1)}</p>
+                <h3 className="mt-6 text-2xl font-extrabold">{p.title}</h3>
+                <p className="mt-3 text-muted-foreground">{p.text}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-10">
+            <MoreLink to="/services">توانمندی‌ها را ببینید</MoreLink>
+          </div>
+        </Container>
+      </section>
+
+      <section aria-labelledby="place" className="border-b border-border">
+        <Container className="grid gap-12 py-16 sm:py-24 lg:grid-cols-12 lg:items-center lg:gap-16">
+          <div className="lg:col-span-6">
+            <Figure
+              name="compressor"
+              alt="نمای نزدیک چرخ کمپرسور توربوشارژر"
+              sizes="(min-width: 1024px) 600px, 100vw"
+              caption="تصاویر این وب‌سایت برای توضیح مطالب تهیه شده‌اند"
+              code="FIG."
+            />
+          </div>
+          <div className="lg:col-span-6">
+            <SectionHeading id="place" eyebrow="نشانی" title="کارگاه در اهواز" />
+            <address className="mt-6 text-xl font-bold not-italic text-steel sm:text-2xl">
+              {CONTACT.address}
+            </address>
+            <p className="mt-5 max-w-xl text-muted-foreground">
+              مطالب این وب‌سایت راهنمای عمومی است و جایگزین دستورالعمل سازندهٔ خودرو یا بازرسی حضوری
+              قطعه نیست.
+            </p>
+            <a
+              href={CONTACT.map}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cta({ variant: "outline", className: "mt-8" })}
+            >
+              <MapPin aria-hidden="true" className="size-4" />
+              مسیریابی در گوگل‌مپ
+            </a>
+          </div>
+        </Container>
+      </section>
+
+      <ContactBand />
+    </>
+  );
+}
