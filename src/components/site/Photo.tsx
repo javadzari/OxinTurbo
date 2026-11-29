@@ -1,15 +1,26 @@
-// Responsive photo: AVIF + WebP sources with a JPEG fallback, explicit dimensions to avoid layout shift.
-const files = import.meta.glob("../../assets/photos/*.{avif,webp,jpg}", {
-  eager: true,
-  query: "?url",
-  import: "default",
-}) as Record<string, string>;
+// Photos are downloaded from Unsplash during the build and served by OxinTurbo itself.
+// If the build environment cannot reach Unsplash, the image falls back to its optimized CDN URL.
+const SOURCES = {
+  turbo: "photo-1768387666438-b3da75373846",
+  engine: "photo-1757950178011-618b99b623fa",
+  modified: "photo-1758620320792-08af6f1f4f35",
+} as const;
 
-const byName: Record<string, string> = {};
-for (const [path, url] of Object.entries(files)) {
-  const file = path.split("/").pop();
-  if (file) byName[file] = url;
-}
+const PHOTO_SOURCE: Record<PhotoName, keyof typeof SOURCES> = {
+  "cine-hero": "turbo",
+  "cap-repair": "engine",
+  "cap-sales": "turbo",
+  "cap-diagnosis": "modified",
+  hero: "turbo",
+  assembly: "modified",
+  "oil-line": "engine",
+  wastegate: "modified",
+  compressor: "turbo",
+  vgt: "modified",
+  "damage-compressor": "engine",
+  "damage-shaft": "modified",
+  priming: "engine",
+};
 
 const PHOTOS = {
   "cine-hero": { w: 1920, h: 1088, widths: [480, 800, 1200, 1920] },
@@ -29,8 +40,8 @@ const PHOTOS = {
 
 export type PhotoName = keyof typeof PHOTOS;
 
-function srcSet(name: PhotoName, ext: "avif" | "webp") {
-  return PHOTOS[name].widths.map((w) => `${byName[`${name}-${w}.${ext}`] ?? ""} ${w}w`).join(", ");
+function cdnUrl(source: keyof typeof SOURCES, width: number) {
+  return `https://images.unsplash.com/${SOURCES[source]}?auto=format&fit=crop&w=${width}&q=74`;
 }
 
 export function Photo({
@@ -47,21 +58,31 @@ export function Photo({
   className?: string;
 }) {
   const meta = PHOTOS[name];
+  const source = PHOTO_SOURCE[name];
+  const localSet = meta.widths
+    .map((width) => `/images/${source}-${width}.webp ${width}w`)
+    .join(", ");
+
   return (
-    <picture>
-      <source type="image/avif" srcSet={srcSet(name, "avif")} sizes={sizes} />
-      <source type="image/webp" srcSet={srcSet(name, "webp")} sizes={sizes} />
-      <img
-        src={byName[`${name}-1200.jpg`]}
-        alt={alt}
-        width={meta.w}
-        height={meta.h}
-        loading={priority ? "eager" : "lazy"}
-        decoding={priority ? "sync" : "async"}
-        fetchPriority={priority ? "high" : "auto"}
-        className={className}
-      />
-    </picture>
+    <img
+      src={`/images/${source}-1200.webp`}
+      srcSet={localSet}
+      sizes={sizes}
+      alt={alt}
+      width={meta.w}
+      height={meta.h}
+      loading={priority ? "eager" : "lazy"}
+      decoding="async"
+      fetchPriority={priority ? "high" : "auto"}
+      className={className}
+      onError={(event) => {
+        const image = event.currentTarget;
+        if (image.dataset.cdnFallback === "true") return;
+        image.dataset.cdnFallback = "true";
+        image.removeAttribute("srcset");
+        image.src = cdnUrl(source, 1200);
+      }}
+    />
   );
 }
 
