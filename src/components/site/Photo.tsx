@@ -1,5 +1,5 @@
 // OxinTurbo photos are served from the public SakooStorage bucket.
-// Upload these three files to oxinturbo-images/Images using the exact names below.
+// Upload these four files to oxinturbo-images/Images using the exact names below.
 const IMAGE_BASE = "https://s3.sakoostorage.ir/oxinturbo-images/Images";
 
 const SOURCES = {
