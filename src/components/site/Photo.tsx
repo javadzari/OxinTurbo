@@ -1,9 +1,11 @@
-// Photos are downloaded from Unsplash during the build and served by OxinTurbo itself.
-// If the build environment cannot reach Unsplash, the image falls back to its optimized CDN URL.
+// OxinTurbo photos are served from the public SakooStorage bucket.
+// Upload these three files to oxinturbo-images/Images using the exact names below.
+const IMAGE_BASE = "https://s3.sakoostorage.ir/oxinturbo-images/Images";
+
 const SOURCES = {
-  turbo: "photo-1768387666438-b3da75373846",
-  engine: "photo-1757950178011-618b99b623fa",
-  modified: "photo-1758620320792-08af6f1f4f35",
+  turbo: "turbo.jpg",
+  engine: "engine.jpg",
+  modified: "modified.jpg",
 } as const;
 
 const PHOTO_SOURCE: Record<PhotoName, keyof typeof SOURCES> = {
@@ -23,26 +25,22 @@ const PHOTO_SOURCE: Record<PhotoName, keyof typeof SOURCES> = {
 };
 
 const PHOTOS = {
-  "cine-hero": { w: 1920, h: 1088, widths: [480, 800, 1200, 1920] },
-  "cap-repair": { w: 1280, h: 960, widths: [480, 800, 1200] },
-  "cap-sales": { w: 1280, h: 960, widths: [480, 800, 1200] },
-  "cap-diagnosis": { w: 1280, h: 960, widths: [480, 800, 1200] },
-  hero: { w: 1536, h: 1024, widths: [480, 800, 1200, 1536] },
-  assembly: { w: 1536, h: 1024, widths: [480, 800, 1200] },
-  "oil-line": { w: 1536, h: 1024, widths: [480, 800, 1200] },
-  wastegate: { w: 1672, h: 941, widths: [480, 800, 1200] },
-  compressor: { w: 1448, h: 1086, widths: [480, 800, 1200] },
-  vgt: { w: 1448, h: 1086, widths: [480, 800, 1200] },
-  "damage-compressor": { w: 1448, h: 1086, widths: [480, 800, 1200] },
-  "damage-shaft": { w: 1448, h: 1086, widths: [480, 800, 1200] },
-  priming: { w: 1536, h: 1024, widths: [480, 800, 1200] },
+  "cine-hero": { w: 1920, h: 1088 },
+  "cap-repair": { w: 1280, h: 960 },
+  "cap-sales": { w: 1280, h: 960 },
+  "cap-diagnosis": { w: 1280, h: 960 },
+  hero: { w: 1536, h: 1024 },
+  assembly: { w: 1536, h: 1024 },
+  "oil-line": { w: 1536, h: 1024 },
+  wastegate: { w: 1672, h: 941 },
+  compressor: { w: 1448, h: 1086 },
+  vgt: { w: 1448, h: 1086 },
+  "damage-compressor": { w: 1448, h: 1086 },
+  "damage-shaft": { w: 1448, h: 1086 },
+  priming: { w: 1536, h: 1024 },
 } as const;
 
 export type PhotoName = keyof typeof PHOTOS;
-
-function cdnUrl(source: keyof typeof SOURCES, width: number) {
-  return `https://images.unsplash.com/${SOURCES[source]}?auto=format&fit=crop&w=${width}&q=74`;
-}
 
 export function Photo({
   name,
@@ -59,14 +57,10 @@ export function Photo({
 }) {
   const meta = PHOTOS[name];
   const source = PHOTO_SOURCE[name];
-  const localSet = meta.widths
-    .map((width) => `/images/${source}-${width}.webp ${width}w`)
-    .join(", ");
 
   return (
     <img
-      src={`/images/${source}-1200.webp`}
-      srcSet={localSet}
+      src={`${IMAGE_BASE}/${SOURCES[source]}`}
       sizes={sizes}
       alt={alt}
       width={meta.w}
@@ -75,13 +69,6 @@ export function Photo({
       decoding="async"
       fetchPriority={priority ? "high" : "auto"}
       className={className}
-      onError={(event) => {
-        const image = event.currentTarget;
-        if (image.dataset.cdnFallback === "true") return;
-        image.dataset.cdnFallback = "true";
-        image.removeAttribute("srcset");
-        image.src = cdnUrl(source, 1200);
-      }}
     />
   );
 }
