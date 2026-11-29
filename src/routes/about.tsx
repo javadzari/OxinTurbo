@@ -77,6 +77,50 @@ function Page() {
         </Container>
       </section>
 
+      <section aria-labelledby="credentials" className="sheet border-b border-border">
+        <Container className="py-16 sm:py-24">
+          <SectionHeading
+            id="credentials"
+            eyebrow="آموزش و گواهی‌های فنی"
+            title="دانش فنی، پشتوانه تخصص"
+            description="مهندسی دقیق برای عملکردی فراتر از انتظار"
+          />
+          <p className="mt-5 max-w-3xl text-muted-foreground">
+            تعمیر، فروش و عیب‌یابی فنی توربوشارژر در اهواز؛ با بررسی مرحله‌به‌مرحلهٔ علت خرابی،
+            پیش از هر تعویض.
+          </p>
+          <div className="mt-10 grid gap-5 sm:grid-cols-2">
+            {[
+              { src: "Cert1.jpg", alt: "گواهی آموزش فنی Garrett شماره یک" },
+              { src: "Cert2.jpg", alt: "گواهی آموزش فنی Garrett شماره دو" },
+              { src: "Cert3.jpg", alt: "گواهی آموزش فنی Garrett شماره سه" },
+              { src: "Cer4.jpg", alt: "گواهی آموزش فنی Garrett شماره چهار" },
+            ].map((certificate) => (
+              <a
+                key={certificate.src}
+                href={`https://s3.sakoostorage.ir/oxinturbo-images/Images/${certificate.src}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group overflow-hidden border border-border bg-background p-3 transition-colors hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                aria-label={`مشاهده بزرگ‌تر: ${certificate.alt}`}
+              >
+                <img
+                  src={`https://s3.sakoostorage.ir/oxinturbo-images/Images/${certificate.src}`}
+                  alt={certificate.alt}
+                  loading="lazy"
+                  decoding="async"
+                  fetchPriority="low"
+                  className="aspect-[4/3] w-full bg-muted object-contain transition-transform duration-500 group-hover:scale-[1.015]"
+                />
+                <span className="mt-3 block text-sm font-semibold text-muted-foreground">
+                  مشاهده مدرک
+                </span>
+              </a>
+            ))}
+          </div>
+        </Container>
+      </section>
+
       <section aria-labelledby="place" className="border-b border-border">
         <Container className="grid gap-12 py-16 sm:py-24 lg:grid-cols-12 lg:items-center lg:gap-16">
           <div className="lg:col-span-6">
