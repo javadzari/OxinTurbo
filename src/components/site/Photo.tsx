@@ -6,10 +6,11 @@ const SOURCES = {
   turbo: "turbo.jpg",
   engine: "engine.jpg",
   modified: "modified.jpg",
+  brandHero: "oxinturbo-hero.png",
 } as const;
 
 const PHOTO_SOURCE: Record<PhotoName, keyof typeof SOURCES> = {
-  "cine-hero": "turbo",
+  "cine-hero": "brandHero",
   "cap-repair": "engine",
   "cap-sales": "turbo",
   "cap-diagnosis": "modified",
@@ -25,7 +26,7 @@ const PHOTO_SOURCE: Record<PhotoName, keyof typeof SOURCES> = {
 };
 
 const PHOTOS = {
-  "cine-hero": { w: 1920, h: 1088 },
+  "cine-hero": { w: 1536, h: 1024 },
   "cap-repair": { w: 1280, h: 960 },
   "cap-sales": { w: 1280, h: 960 },
   "cap-diagnosis": { w: 1280, h: 960 },
