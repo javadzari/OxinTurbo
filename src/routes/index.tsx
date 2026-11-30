@@ -217,6 +217,39 @@ function Home() {
         </Container>
       </section>
 
+      {/* Turbo service coverage */}
+      <section aria-labelledby="coverage" className="border-b border-border">
+        <Container className="py-16 sm:py-20">
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-5">
+              <SectionHeading
+                id="coverage"
+                code="02"
+                eyebrow="دامنهٔ خدمات"
+                title="فراتر از خودروهای سواری"
+                lead="تعمیر، بازسازی و فروش توربوشارژر برای طیف متنوعی از موتورهای بنزینی و دیزلی؛ متناسب با نوع موتور و کاربرد آن."
+              />
+            </div>
+            <div className="lg:col-span-7">
+              <ul className="grid grid-cols-2 gap-px border border-border bg-border sm:grid-cols-3">
+                {[
+                  "خودروهای بنزینی",
+                  "خودروهای دیزلی",
+                  "دیزل ژنراتورها",
+                  "شناورهای دریایی",
+                  "کامیون و کامیونت",
+                  "ماشین‌آلات راه‌سازی",
+                ].map((item) => (
+                  <li key={item} className="flex min-h-20 items-center bg-card px-4 py-5 sm:px-5">
+                    <span className="font-bold">{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </Container>
+      </section>
+
       {/* Knowledge: fundamentals */}
       <section aria-labelledby="knowledge" className="sheet">
         <Container className="py-20 sm:py-28">
