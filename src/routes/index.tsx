@@ -106,13 +106,12 @@ function Home() {
         <Container className="relative lg:flex lg:min-h-[min(48rem,calc(100svh-4.5rem))] lg:items-center">
           <div className="max-w-xl pb-14 pt-4 lg:mr-auto lg:py-24">
             <div className="rise">
-              <Eyebrow code="AHWAZ">فروش، تعمیر و عیب‌یابی توربوشارژر</Eyebrow>
+              <Eyebrow code="AHWAZ">مهندسی دقیق برای عملکردی فراتر از انتظار</Eyebrow>
               <h1 className="mt-7 text-[2.6rem] font-black leading-[1.25] sm:text-6xl sm:leading-[1.2] lg:text-[4.5rem] lg:leading-[1.18]">
-                مهندسی دقیق برای عملکردی <span className="text-primary">فراتر از انتظار</span>
+                تعمیر و فروش <span className="text-primary">توربوشارژر در اهواز</span>
               </h1>
               <p className="mt-7 max-w-lg text-lg text-muted-foreground sm:text-xl sm:leading-[1.9]">
-                تعمیر، فروش و عیب‌یابی فنی توربوشارژر در اهواز؛ با بررسی مرحله‌به‌مرحلهٔ علت خرابی،
-                پیش از هر تعویض.
+                عیب‌یابی فنی، تعمیر و بازسازی توربوشارژر خودروهای داخلی و خارجی؛ با بررسی مرحله‌به‌مرحلهٔ علت خرابی، پیش از هر تعویض.
               </p>
             </div>
             <div
