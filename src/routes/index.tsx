@@ -108,7 +108,7 @@ function Home() {
             <div className="rise">
               <Eyebrow code="AHWAZ">مهندسی دقیق برای عملکردی فراتر از انتظار</Eyebrow>
               <h1 className="mt-7 text-[2.6rem] font-black leading-[1.25] sm:text-6xl sm:leading-[1.2] lg:text-[4.5rem] lg:leading-[1.18]">
-                تعمیر و فروش <span className="text-primary">توربوشارژر در اهواز</span>
+                تعمیر و فروش <span className="text-primary">توربو شارژ در اهواز</span>
               </h1>
               <p className="mt-7 max-w-lg text-lg text-muted-foreground sm:text-xl sm:leading-[1.9]">
                 عیب‌یابی فنی، تعمیر و بازسازی توربوشارژر خودروهای داخلی و خارجی؛ با بررسی مرحله‌به‌مرحلهٔ علت خرابی، پیش از هر تعویض.
