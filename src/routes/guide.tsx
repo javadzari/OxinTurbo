@@ -43,10 +43,10 @@ export const Route = createFileRoute("/guide")({
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "article" },
-      { property: "og:url", content: "/guide" },
+      { property: "og:url", content: "https://oxinturbo.ir/guide" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "/guide" }],
+    links: [{ rel: "canonical", href: "https://oxinturbo.ir/guide" }],
   }),
   component: Page,
 });
