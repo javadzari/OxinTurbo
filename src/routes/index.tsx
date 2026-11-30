@@ -28,7 +28,7 @@ import { CONTACT } from "@/lib/site";
 
 const TITLE = "OxinTurbo (ایران توربو) | تعمیر و فروش توربو شارژ در اهواز";
 const DESCRIPTION =
-  "اکسین توربو (ایران توربو سابق) در اهواز؛ ادامه فعالیت تخصصی از سال ۲۰۰۳ در تعمیر، بازسازی و فروش توربوشارژر، قطعات و عیب‌یابی فنی.";
+  "اکسین توربو (ایران توربو سابق) در اهواز؛ ادامه فعالیت تخصصی از سال ۲۰۱۳ در تعمیر، بازسازی و فروش توربوشارژر، قطعات و عیب‌یابی فنی.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -50,8 +50,8 @@ export const Route = createFileRoute("/")({
           "@type": "AutoRepair",
           name: "OxinTurbo",
           alternateName: ["اکسین توربو", "ایران توربو"],
-          description: "ادامه فعالیت تخصصی مجموعه ایران توربو از سال ۲۰۰۳ با نام تجاری OxinTurbo در زمینه تعمیر، بازسازی و فروش توربوشارژر.",
-          foundingDate: "2003",
+          description: "ادامه فعالیت تخصصی مجموعه ایران توربو از سال ۲۰۱۳ با نام تجاری OxinTurbo در زمینه تعمیر، بازسازی و فروش توربوشارژر.",
+          foundingDate: "2013",
           telephone: "+989128943068",
           address: {
             "@type": "PostalAddress",
@@ -174,10 +174,10 @@ function Home() {
         <Container className="py-14 sm:py-18">
           <SectionHeading
             id="brand-history"
-            code="LEGACY · 2003"
+            code="LEGACY · 2013"
             eyebrow="پیشینهٔ مجموعه"
             title="یک سابقه، یک مسیر تخصصی"
-            lead="فعالیت تخصصی این مجموعه با نام ایران توربو از سال ۲۰۰۳ آغاز شده است؛ امروز همین تجربه و مسیر کاری با هویت تجاری و وب‌سایت OxinTurbo ادامه دارد."
+            lead="فعالیت تخصصی این مجموعه با نام ایران توربو از سال ۲۰۱۳ آغاز شده است؛ امروز همین تجربه و مسیر کاری با هویت تجاری و وب‌سایت OxinTurbo ادامه دارد."
           />
         </Container>
       </section>
