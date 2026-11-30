@@ -15,10 +15,10 @@ export const Route = createFileRoute("/glossary")({
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "article" },
-      { property: "og:url", content: "/glossary" },
+      { property: "og:url", content: "https://oxinturbo.ir/glossary" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "/glossary" }],
+    links: [{ rel: "canonical", href: "https://oxinturbo.ir/glossary" }],
   }),
   component: Page,
 });

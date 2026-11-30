@@ -16,8 +16,10 @@ export const Route = createFileRoute("/installation")({
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "article" },
+      { property: "og:url", content: "https://oxinturbo.ir/installation" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://oxinturbo.ir/installation" }],
   }),
   component: Installation,
 });

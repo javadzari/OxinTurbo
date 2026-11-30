@@ -30,10 +30,10 @@ export const Route = createFileRoute("/troubleshooting")({
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "article" },
-      { property: "og:url", content: "/troubleshooting" },
+      { property: "og:url", content: "https://oxinturbo.ir/troubleshooting" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "/troubleshooting" }],
+    links: [{ rel: "canonical", href: "https://oxinturbo.ir/troubleshooting" }],
   }),
   component: Page,
 });
