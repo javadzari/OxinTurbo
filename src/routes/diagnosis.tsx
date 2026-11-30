@@ -25,8 +25,10 @@ export const Route = createFileRoute("/diagnosis")({
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "article" },
+      { property: "og:url", content: "https://oxinturbo.ir/diagnosis" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://oxinturbo.ir/diagnosis" }],
   }),
   component: Diagnosis,
 });
