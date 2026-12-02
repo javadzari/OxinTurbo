@@ -133,7 +133,16 @@ function Page() {
                         <div key={c.code} className="bg-card p-5">
                           <dt className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                             <span className="tech text-lg font-medium text-primary">{c.code}</span>
-                            <span className="font-bold">{c.name}</span>
+                            {c.code === "شرح متنی" ? (
+                              <a
+                                href="/foton-tunland-diesel-turbo-diagnostics"
+                                className="font-bold text-primary underline-offset-4 hover:underline"
+                              >
+                                {c.name}
+                              </a>
+                            ) : (
+                              <span className="font-bold">{c.name}</span>
+                            )}
                             <span className="text-xs text-muted-foreground">({c.kind})</span>
                           </dt>
                           <dd className="mt-2 text-[15px] text-muted-foreground">
