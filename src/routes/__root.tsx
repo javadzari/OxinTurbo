@@ -117,6 +117,11 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="fa" dir="rtl">
       <head>
         <HeadContent />
+        <script
+          defer
+          src="https://oxin-analytics.sakooapps.ir/script.js"
+          data-website-id="2370046f-f18d-4b50-b1d3-d657ea1a5fec"
+        />
       </head>
       <body>
         {children}
