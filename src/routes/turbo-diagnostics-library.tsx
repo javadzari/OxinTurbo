@@ -106,6 +106,36 @@ function Page() {
         </Container>
       </section>
 
+      <section aria-labelledby="upcoming" className="sheet">
+        <Container className="py-16 sm:py-20">
+          <SectionHeading
+            id="upcoming"
+            code="02"
+            eyebrow="در صف تدوین"
+            title="خودروهای بعدی کتابخانه"
+            lead="این مدل‌ها به فهرست توسعه اضافه شده‌اند. راهنمای اختصاصی هرکدام پس از شناسایی دقیق موتور، نوع توربو و دسترسی به مرجع معتبر منتشر می‌شود."
+          />
+          <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              "پیکاپ کلوت",
+              "پیکاپ KMC T8",
+              "لاماری",
+              "چری تیگو ۷",
+              "مرسدس‌بنز C300",
+              "تویوتا هایلوکس دیزل ۲۰۱۷ توربوشارژ",
+            ].map((vehicle) => (
+              <li key={vehicle} className="border border-border bg-card px-5 py-4 font-semibold">
+                {vehicle}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 max-w-4xl text-sm leading-7 text-muted-foreground">
+            درج نام خودرو به معنی تکمیل راهنمای فنی آن نیست. برای جلوگیری از انتشار اطلاعات اشتباه،
+            سال ساخت، کد موتور، نسخه بازار و نوع سیستم کنترل توربو پیش از تدوین هر راهنما تطبیق داده می‌شود.
+          </p>
+        </Container>
+      </section>
+
       <section aria-labelledby="references" className="border-b border-border">
         <Container className="py-16 sm:py-20">
           <SectionHeading
