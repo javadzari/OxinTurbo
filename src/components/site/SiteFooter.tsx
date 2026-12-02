@@ -96,9 +96,30 @@ export function SiteFooter() {
         </div>
       </Container>
       <div className="border-t border-border">
-        <Container className="flex flex-wrap items-center justify-between gap-3 py-5 text-xs text-muted-foreground">
-          <p>اکسین توربو — فروش، تعمیر و عیب‌یابی توربوشارژر</p>
-          <p className="tech">{CONTACT.coordinates}</p>
+        <Container className="flex flex-col items-stretch gap-3 py-5 text-xs text-muted-foreground">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p>اکسین توربو — فروش، تعمیر و عیب‌یابی توربوشارژر</p>
+            <p className="tech">{CONTACT.coordinates}</p>
+          </div>
+          <div className="space-y-2 border-t border-border/60 pt-3 leading-6">
+            <p dir="ltr" className="tech text-left">
+              © 2026 OxinTurbo. All Rights Reserved.
+            </p>
+            <p>
+              کلیه حقوق مادی و معنوی محتوای اختصاصی این وب‌سایت، شامل متون تخصصی، مقالات آموزشی،
+              تصاویر اختصاصی، ویدئوها، طراحی‌های گرافیکی، هویت بصری و کدهای اختصاصی متعلق به
+              اکسین‌توربو است یا بر اساس مجوزهای معتبر مورد استفاده قرار می‌گیرد.
+            </p>
+            <p>
+              هرگونه کپی‌برداری، بازنشر، تکثیر، انتشار، اقتباس یا بهره‌برداری تجاری از تمام یا بخشی
+              از محتوای اختصاصی سایت، بدون کسب اجازه کتبی از مالک حقوق، ممنوع بوده و حق پیگیری
+              قانونی و مطالبه خسارات ناشی از نقض حقوق محفوظ است.
+            </p>
+            <p>
+              استفاده از اطلاعات عمومی و محتوای دارای مجوز، تابع قوانین و شرایط مربوط به آن خواهد
+              بود.
+            </p>
+          </div>
         </Container>
       </div>
     </footer>
