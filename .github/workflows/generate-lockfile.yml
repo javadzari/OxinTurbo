@@ -1,20 +1,21 @@
 name: Generate npm lockfile for SakooCloud
 
 on:
-  push:
+  pull_request:
     branches:
-      - fix/sakoo-npm-lockfile
+      - main
 
 permissions:
   contents: write
 
 jobs:
   lockfile:
+    if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: fix/sakoo-npm-lockfile
+          ref: ${{ github.event.pull_request.head.ref }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -27,5 +28,5 @@ jobs:
           git add package-lock.json
           if ! git diff --cached --quiet; then
             git commit -m "chore: add npm lockfile for reproducible builds"
-            git push origin HEAD:fix/sakoo-npm-lockfile
+            git push origin HEAD:${{ github.event.pull_request.head.ref }}
           fi
