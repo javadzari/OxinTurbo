@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, BookOpen, FileText } from "lucide-react";
+import { ArrowLeft, FileText } from "lucide-react";
 
 import {
   ContactBand,
@@ -75,57 +75,37 @@ function Page() {
         </Container>
       </section>
 
-      <section aria-labelledby="published" className="sheet">
+      <section aria-labelledby="vehicles" className="sheet">
         <Container className="py-16 sm:py-20">
           <SectionHeading
-            id="published"
+            id="vehicles"
             code="01"
-            eyebrow="راهنماهای اختصاصی منتشرشده"
-            title="عیب‌یابی بر اساس مدل خودرو"
-            lead="راهنماهایی که در سایت اکسین‌توربو منتشر شده‌اند و به‌تدریج با مستندات و تجربه‌های کارگاهی تکمیل می‌شوند."
+            eyebrow="فهرست خودروهای کتابخانه"
+            title="عیب‌یابی توربوشارژ بر اساس مدل خودرو"
+            lead="همه خودروهای تحت پوشش و در برنامه تدوین در یک فهرست قرار دارند. راهنمای فوتون تونلند دیزل منتشر شده و سایر راهنماها پس از بررسی فنی و تطبیق نسخه موتور تکمیل می‌شوند."
           />
-          <article className="lift mt-10 border border-border bg-card p-6 sm:p-8">
-            <div className="flex items-start gap-4">
-              <BookOpen aria-hidden="true" className="mt-1 size-6 shrink-0 text-primary" />
-              <div className="min-w-0 flex-1">
-                <p className="tech text-xs text-primary">DIESEL · PUBLISHED</p>
-                <h3 className="mt-2 text-xl font-extrabold sm:text-2xl">فوتون تونلند دیزل</h3>
-                <p className="mt-3 text-muted-foreground">
-                  بررسی افت بوست، نشتی روغن، عملگر برقی VGT، سیستم تهویه کارتر CCV و چک‌لیست مرحله‌ای عیب‌یابی.
-                </p>
-                <Link
-                  to="/foton-tunland-diesel-turbo-diagnostics"
-                  className="mt-5 inline-flex items-center gap-2 font-semibold text-primary hover:underline"
-                >
-                  ورود به راهنمای عیب‌یابی
-                  <ArrowLeft aria-hidden="true" className="size-4" />
-                </Link>
-              </div>
-            </div>
-          </article>
-        </Container>
-      </section>
-
-      <section aria-labelledby="upcoming" className="sheet">
-        <Container className="py-16 sm:py-20">
-          <SectionHeading
-            id="upcoming"
-            code="02"
-            eyebrow="در صف تدوین"
-            title="خودروهای بعدی کتابخانه"
-            lead="این مدل‌ها به فهرست توسعه اضافه شده‌اند. راهنمای اختصاصی هرکدام پس از شناسایی دقیق موتور، نوع توربو و دسترسی به مرجع معتبر منتشر می‌شود."
-          />
-          <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {[
-              "پیکاپ کلوت",
-              "پیکاپ KMC T8",
-              "لاماری",
-              "چری تیگو ۷",
-              "مرسدس‌بنز C300",
-              "تویوتا هایلوکس دیزل ۲۰۱۷ توربوشارژ",
+              { name: "فوتون تونلند دیزل", status: "راهنمای منتشرشده", published: true },
+              { name: "پیکاپ کلوت", status: "در صف تدوین" },
+              { name: "پیکاپ KMC T8", status: "در صف تدوین" },
+              { name: "لاماری", status: "در صف تدوین" },
+              { name: "چری تیگو ۷", status: "در صف تدوین" },
+              { name: "مرسدس‌بنز C300", status: "در صف تدوین" },
+              { name: "تویوتا هایلوکس دیزل ۲۰۱۷ توربوشارژ", status: "در صف تدوین" },
             ].map((vehicle) => (
-              <li key={vehicle} className="border border-border bg-card px-5 py-4 font-semibold">
-                {vehicle}
+              <li key={vehicle.name} className="flex min-h-32 flex-col border border-border bg-card p-5">
+                <span className="text-xs font-semibold text-primary">{vehicle.status}</span>
+                <h3 className="mt-3 text-lg font-extrabold">{vehicle.name}</h3>
+                {vehicle.published ? (
+                  <Link
+                    to="/foton-tunland-diesel-turbo-diagnostics"
+                    className="mt-auto inline-flex items-center gap-2 pt-4 text-sm font-semibold text-primary hover:underline"
+                  >
+                    ورود به راهنمای عیب‌یابی
+                    <ArrowLeft aria-hidden="true" className="size-4" />
+                  </Link>
+                ) : null}
               </li>
             ))}
           </ul>
