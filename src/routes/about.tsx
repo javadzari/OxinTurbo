@@ -52,7 +52,7 @@ const SERVICE_BRANDS = [
   { name: "ADP" },
   { name: "TURBO TECH" },
   { name: "MAX POWER" },
-  { name: "RG TURBO" },
+  { name: "RJ TURBO" },
 ] as const;
 
 export const Route = createFileRoute("/about")({
