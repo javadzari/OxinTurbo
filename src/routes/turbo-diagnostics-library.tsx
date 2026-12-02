@@ -75,6 +75,44 @@ function Page() {
         </Container>
       </section>
 
+      <section aria-labelledby="references" className="border-b border-border">
+        <Container className="py-16 sm:py-20">
+          <SectionHeading
+            id="references"
+            code="02"
+            eyebrow="بانک منابع فنی"
+            title="مراجع بررسی‌شده برای تدوین راهنماها"
+            lead="این اسناد نقطه شروع تحقیق‌اند؛ هر صفحه اختصاصی پس از تطبیق نسخه موتور و اعتبارسنجی اطلاعات منتشر می‌شود."
+          />
+          <ul className="mt-10 grid gap-5 lg:grid-cols-3">
+            {SOURCES.map((item) => (
+              <li key={item.vehicle} className="flex">
+                <article className="flex flex-1 flex-col border border-border bg-card p-6">
+                  <FileText aria-hidden="true" className="size-5 text-primary" />
+                  <p className="mt-4 text-xs font-semibold text-primary">{item.status}</p>
+                  <h3 className="mt-2 text-xl font-extrabold">{item.vehicle}</h3>
+                  <p className="mt-1 text-sm text-muted-foreground">{item.engine}</p>
+                  <p className="mt-5 flex-1 text-sm leading-7 text-muted-foreground">{item.detail}</p>
+                  <p className="mt-5 border-t border-border pt-4 text-xs leading-6 text-muted-foreground">
+                    <strong className="text-foreground">منبع:</strong> {item.source}
+                  </p>
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
+                  >
+                    {item.urlLabel}
+                    <ArrowLeft aria-hidden="true" className="size-4" />
+                  </a>
+                </article>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
+
+
       <section aria-labelledby="vehicles" className="sheet">
         <Container className="py-16 sm:py-20">
           <SectionHeading
@@ -113,43 +151,6 @@ function Page() {
             درج نام خودرو به معنی تکمیل راهنمای فنی آن نیست. برای جلوگیری از انتشار اطلاعات اشتباه،
             سال ساخت، کد موتور، نسخه بازار و نوع سیستم کنترل توربو پیش از تدوین هر راهنما تطبیق داده می‌شود.
           </p>
-        </Container>
-      </section>
-
-      <section aria-labelledby="references" className="border-b border-border">
-        <Container className="py-16 sm:py-20">
-          <SectionHeading
-            id="references"
-            code="02"
-            eyebrow="بانک منابع فنی"
-            title="مراجع بررسی‌شده برای تدوین راهنماها"
-            lead="این اسناد نقطه شروع تحقیق‌اند؛ هر صفحه اختصاصی پس از تطبیق نسخه موتور و اعتبارسنجی اطلاعات منتشر می‌شود."
-          />
-          <ul className="mt-10 grid gap-5 lg:grid-cols-3">
-            {SOURCES.map((item) => (
-              <li key={item.vehicle} className="flex">
-                <article className="flex flex-1 flex-col border border-border bg-card p-6">
-                  <FileText aria-hidden="true" className="size-5 text-primary" />
-                  <p className="mt-4 text-xs font-semibold text-primary">{item.status}</p>
-                  <h3 className="mt-2 text-xl font-extrabold">{item.vehicle}</h3>
-                  <p className="mt-1 text-sm text-muted-foreground">{item.engine}</p>
-                  <p className="mt-5 flex-1 text-sm leading-7 text-muted-foreground">{item.detail}</p>
-                  <p className="mt-5 border-t border-border pt-4 text-xs leading-6 text-muted-foreground">
-                    <strong className="text-foreground">منبع:</strong> {item.source}
-                  </p>
-                  <a
-                    href={item.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
-                  >
-                    {item.urlLabel}
-                    <ArrowLeft aria-hidden="true" className="size-4" />
-                  </a>
-                </article>
-              </li>
-            ))}
-          </ul>
         </Container>
       </section>
 
