@@ -8,9 +8,9 @@ import {
   SectionHeading,
 } from "@/components/site/parts";
 
-const TITLE = "کتابخانه عیب‌یابی توربوشارژ خودروها | OxinTurbo";
+const TITLE = "عیب‌یابی توربو شارژ خودرو | راهنمای تخصصی انواع خودرو | اکسین‌توربو";
 const DESCRIPTION =
-  "مرجع تخصصی عیب‌یابی توربوشارژ خودروهای ایرانی و چینی؛ راهنماهای اختصاصی اکسین‌توربو، چک‌لیست‌های فنی و پیوند به منابع تعمیراتی معتبر.";
+  "راهنمای عیب‌یابی توربو شارژ خودروهای ایرانی، چینی و خارجی؛ بررسی افت بوست، نشتی روغن، صدای توربو، دود غیرعادی، خطاهای ECU و راهنمای اختصاصی فوتون تونلند دیزل در اکسین‌توربو.";
 
 const SOURCES = [
   {
@@ -178,6 +178,59 @@ function Page() {
           <p className="mt-8 max-w-4xl text-sm leading-7 text-muted-foreground">
             هشدار فنی: مقادیر فشار، ولتاژ، مقاومت و آزمون عملگر فقط زمانی منتشر می‌شوند که منبع معتبر
             برای همان موتور و نسخه خودرو در دسترس باشد. کد خطا به‌تنهایی اثبات خرابی خود توربوشارژر نیست.
+          </p>
+        </Container>
+      </section>
+
+      <section aria-labelledby="search-help" className="border-b border-border">
+        <Container className="py-16 sm:py-20">
+          <SectionHeading
+            id="search-help"
+            code="04"
+            eyebrow="راهنمای جست‌وجو و عیب‌یابی"
+            title="برای چه ایرادهایی می‌توانید از این مرجع استفاده کنید؟"
+            lead="اگر خودرو افت شتاب دارد، فشار بوست پایین است، از مسیر توربو روغن دیده می‌شود یا صدای غیرعادی به گوش می‌رسد، پیش از تعویض توربوشارژر علت را مرحله‌به‌مرحله بررسی کنید."
+          />
+          <div className="mt-8 grid gap-5 md:grid-cols-2">
+            <article className="border border-border bg-card p-6">
+              <h3 className="font-extrabold">علائم خرابی توربو شارژ</h3>
+              <p className="mt-3 text-sm leading-7 text-muted-foreground">
+                افت قدرت و شتاب، کاهش یا نوسان فشار بوست، صدای سوت یا زوزه، دود آبی یا سیاه و مشاهده روغن در مسیر هوای ورودی یا خروجی می‌توانند نشانه وجود ایراد در موتور، مسیر هوا، روغن‌کاری یا خود توربوشارژر باشند. هیچ‌یک از این علائم به‌تنهایی خرابی قطعی توربو را ثابت نمی‌کند.
+              </p>
+            </article>
+            <article className="border border-border bg-card p-6">
+              <h3 className="font-extrabold">نشتی روغن و روغن‌ریزی توربو</h3>
+              <p className="mt-3 text-sm leading-7 text-muted-foreground">
+                برای بررسی روغن‌ریزی توربو، سطح و کیفیت روغن موتور، لوله رفت و برگشت روغن، فشار کارتر، سیستم تهویه کارتر و مسیر هوای شارژ بررسی می‌شوند. تعویض کارتریج یا توربو بدون یافتن علت اولیه ممکن است باعث تکرار خرابی شود.
+              </p>
+            </article>
+            <article className="border border-border bg-card p-6">
+              <h3 className="font-extrabold">افت فشار بوست و خطاهای ECU</h3>
+              <p className="mt-3 text-sm leading-7 text-muted-foreground">
+                در عیب‌یابی افت بوست، داده فشار درخواستی و واقعی، نشتی شیلنگ‌ها و اینترکولر، فیلتر هوا، عملگر توربو، سیم‌کشی و فرمان ECU باید متناسب با مشخصات همان موتور بررسی شوند. کد خطا به‌تنهایی مجوز تعویض توربوشارژر نیست.
+              </p>
+            </article>
+            <article className="border border-border bg-card p-6">
+              <h3 className="font-extrabold">عیب‌یابی توربو بر اساس مدل خودرو</h3>
+              <p className="mt-3 text-sm leading-7 text-muted-foreground">
+                روش تست توربو در همه خودروها یکسان نیست. سال ساخت، کد موتور، نسخه بازار و نوع عملگر (VGT یا wastegate) باید مشخص باشد. در حال حاضر راهنمای اختصاصی فوتون تونلند دیزل در سایت منتشر شده و سایر مدل‌های فهرست‌شده در صف تدوین فنی هستند.
+              </p>
+              <Link
+                to="/foton-tunland-diesel-turbo-diagnostics"
+                className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
+              >
+                عیب‌یابی توربو شارژ فوتون تونلند دیزل
+                <ArrowLeft aria-hidden="true" className="size-4" />
+              </Link>
+            </article>
+          </div>
+          <div className="mt-8 flex flex-wrap gap-4">
+            <Link to="/troubleshooting" className="font-semibold text-primary hover:underline">راهنمای عمومی عیب‌یابی توربوشارژ</Link>
+            <Link to="/services" className="font-semibold text-primary hover:underline">خدمات تعمیر و بررسی توربو شارژ</Link>
+            <Link to="/contact" className="font-semibold text-primary hover:underline">تماس با اکسین‌توربو</Link>
+          </div>
+          <p className="mt-8 max-w-4xl text-xs leading-6 text-muted-foreground">
+            این مطالب راهنمای اولیه هستند و جایگزین دستورالعمل تعمیراتی سازنده، اطلاعات دیاگ و بررسی حضوری خودرو نیستند. برای دریافت راهنمای اختصاصی، مدل، سال ساخت، کد موتور و شرح دقیق ایراد را اعلام کنید.
           </p>
         </Container>
       </section>
