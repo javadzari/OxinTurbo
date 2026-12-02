@@ -32,6 +32,29 @@ const PRINCIPLES = [
   },
 ] as const;
 
+const SERVICE_BRANDS = [
+  {
+    name: "GARRETT",
+    logo: "https://www.garrettmotion.com/wp-content/themes/garrettmotion/images/logo.svg",
+    logoAlt: "لوگوی رسمی Garrett Motion",
+  },
+  {
+    name: "HOLSET",
+  },
+  {
+    name: "SCHWITZER",
+  },
+  {
+    name: "MASTER POWER",
+    logo: "https://www.masterpower.com.br/front/images/logos/logo-full.svg",
+    logoAlt: "لوگوی رسمی Master Power Turbos",
+  },
+  { name: "ADP" },
+  { name: "TURBO TECH" },
+  { name: "MAX POWER" },
+  { name: "RG TURBO" },
+] as const;
+
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
@@ -130,6 +153,37 @@ function Page() {
               </a>
             ))}
           </div>
+        </Container>
+      </section>
+
+      <section aria-labelledby="service-brands" className="border-b border-border bg-background">
+        <Container className="py-16 sm:py-24">
+          <SectionHeading
+            id="service-brands"
+            eyebrow="برندهای مورد استفاده"
+            title="برندهایی که از آن‌ها برای ارائه خدمات استفاده می‌شود"
+            description="در فرایند تعمیر، بازسازی و تأمین قطعات توربوشارژر، از محصولات و راهکارهای این برندها استفاده می‌کنیم."
+          />
+          <ul className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+            {SERVICE_BRANDS.map((brand) => (
+              <li key={brand.name} className="flex min-h-28 items-center justify-center border border-border bg-white p-5 text-center">
+                {"logo" in brand ? (
+                  <img
+                    src={brand.logo}
+                    alt={brand.logoAlt}
+                    loading="lazy"
+                    decoding="async"
+                    fetchPriority="low"
+                    width="180"
+                    height="72"
+                    className="h-12 w-full max-w-[180px] object-contain"
+                  />
+                ) : (
+                  <span className="font-extrabold tracking-wide text-blue-950">{brand.name}</span>
+                )}
+              </li>
+            ))}
+          </ul>
         </Container>
       </section>
 
