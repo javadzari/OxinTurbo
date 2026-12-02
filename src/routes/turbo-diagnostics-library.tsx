@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, BookOpen, FileText } from "lucide-react";
+import { ArrowLeft, FileText } from "lucide-react";
 
 import {
   ContactBand,
@@ -75,34 +75,44 @@ function Page() {
         </Container>
       </section>
 
-      <section aria-labelledby="published" className="sheet">
+      <section aria-labelledby="vehicles" className="sheet">
         <Container className="py-16 sm:py-20">
           <SectionHeading
-            id="published"
+            id="vehicles"
             code="01"
-            eyebrow="راهنماهای اختصاصی منتشرشده"
-            title="عیب‌یابی بر اساس مدل خودرو"
-            lead="راهنماهایی که در سایت اکسین‌توربو منتشر شده‌اند و به‌تدریج با مستندات و تجربه‌های کارگاهی تکمیل می‌شوند."
+            eyebrow="فهرست خودروهای کتابخانه"
+            title="عیب‌یابی توربوشارژ بر اساس مدل خودرو"
+            lead="همه خودروهای تحت پوشش و در برنامه تدوین در یک فهرست قرار دارند. راهنمای فوتون تونلند دیزل منتشر شده و سایر راهنماها پس از بررسی فنی و تطبیق نسخه موتور تکمیل می‌شوند."
           />
-          <article className="lift mt-10 border border-border bg-card p-6 sm:p-8">
-            <div className="flex items-start gap-4">
-              <BookOpen aria-hidden="true" className="mt-1 size-6 shrink-0 text-primary" />
-              <div className="min-w-0 flex-1">
-                <p className="tech text-xs text-primary">DIESEL · PUBLISHED</p>
-                <h3 className="mt-2 text-xl font-extrabold sm:text-2xl">فوتون تونلند دیزل</h3>
-                <p className="mt-3 text-muted-foreground">
-                  بررسی افت بوست، نشتی روغن، عملگر برقی VGT، سیستم تهویه کارتر CCV و چک‌لیست مرحله‌ای عیب‌یابی.
-                </p>
-                <Link
-                  to="/foton-tunland-diesel-turbo-diagnostics"
-                  className="mt-5 inline-flex items-center gap-2 font-semibold text-primary hover:underline"
-                >
-                  ورود به راهنمای عیب‌یابی
-                  <ArrowLeft aria-hidden="true" className="size-4" />
-                </Link>
-              </div>
-            </div>
-          </article>
+          <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              { name: "فوتون تونلند دیزل", status: "راهنمای منتشرشده", published: true },
+              { name: "پیکاپ کلوت", status: "در صف تدوین" },
+              { name: "پیکاپ KMC T8", status: "در صف تدوین" },
+              { name: "لاماری", status: "در صف تدوین" },
+              { name: "چری تیگو ۷", status: "در صف تدوین" },
+              { name: "مرسدس‌بنز C300", status: "در صف تدوین" },
+              { name: "تویوتا هایلوکس دیزل ۲۰۱۷ توربوشارژ", status: "در صف تدوین" },
+            ].map((vehicle) => (
+              <li key={vehicle.name} className="flex min-h-32 flex-col border border-border bg-card p-5">
+                <span className="text-xs font-semibold text-primary">{vehicle.status}</span>
+                <h3 className="mt-3 text-lg font-extrabold">{vehicle.name}</h3>
+                {vehicle.published ? (
+                  <Link
+                    to="/foton-tunland-diesel-turbo-diagnostics"
+                    className="mt-auto inline-flex items-center gap-2 pt-4 text-sm font-semibold text-primary hover:underline"
+                  >
+                    ورود به راهنمای عیب‌یابی
+                    <ArrowLeft aria-hidden="true" className="size-4" />
+                  </Link>
+                ) : null}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 max-w-4xl text-sm leading-7 text-muted-foreground">
+            درج نام خودرو به معنی تکمیل راهنمای فنی آن نیست. برای جلوگیری از انتشار اطلاعات اشتباه،
+            سال ساخت، کد موتور، نسخه بازار و نوع سیستم کنترل توربو پیش از تدوین هر راهنما تطبیق داده می‌شود.
+          </p>
         </Container>
       </section>
 
