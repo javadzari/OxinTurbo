@@ -55,6 +55,24 @@ const SERVICE_BRANDS = [
   { name: "RJ TURBO" },
 ] as const;
 
+const PARTNER_ORGANIZATIONS = [
+  "شرکت کیسون",
+  "شرکت مدلل",
+  "شرکت پارکت",
+  "پتروشیمی غدیر",
+  "اتوبوسرانی اهواز",
+  "تعمیرکاران مجاز دیزل ژنراتور پیمانکاران نفت و گاز و پتروشیمی",
+  "تعمیرکاران مجاز شناورهای دریایی",
+  "خدمات موتوری شهرداری اهواز",
+  "شهرداری هویزه",
+  "پخش داروی رازی",
+  "نمایندگی مجاز تیپاکس اهواز",
+  "شرکت اکسیر صنعت",
+  "شرکت‌های چینی مستقر در جفیر",
+  "تعمیرکاران مجاز خودروهای تیگو ۸، تیگو ۷، لاماری، جک S5، هایما ۷، کلوت، فوتون تونلند دیزل و بنزینی",
+  "تعمیرکاران مجاز خودروهای منطقه آزاد اروند؛ خودروهای هایس، هایلوکس دیزل، بنز، بی‌ام‌و، لکسوس و فورد",
+] as const;
+
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
@@ -181,6 +199,30 @@ function Page() {
                 ) : (
                   <span className="font-extrabold tracking-wide text-blue-950">{brand.name}</span>
                 )}
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
+
+      <section aria-labelledby="partner-organizations" className="sheet border-b border-border">
+        <Container className="py-16 sm:py-24">
+          <SectionHeading
+            id="partner-organizations"
+            eyebrow="سوابق همکاری"
+            title="ارگان‌ها و مجموعه‌هایی که با آن‌ها همکاری داشته‌ایم"
+            description="گستره‌ای از مجموعه‌های صنعتی، خدماتی، ناوگان‌های حمل‌ونقل و فعالان حوزه تعمیر و نگهداری خودرو و تجهیزات."
+          />
+          <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {PARTNER_ORGANIZATIONS.map((organization, index) => (
+              <li
+                key={organization}
+                className="flex min-h-20 items-start gap-4 border border-border bg-background p-5"
+              >
+                <span className="tech shrink-0 pt-0.5 text-sm font-semibold text-primary">
+                  {pad(index + 1)}
+                </span>
+                <span className="font-semibold leading-7 text-foreground">{organization}</span>
               </li>
             ))}
           </ul>
