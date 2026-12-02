@@ -52,6 +52,25 @@ function Page() {
         ]}
       />
 
+      <section aria-label="راهنماهای تخصصی خودروها" className="border-b border-border">
+        <Container className="py-8 sm:py-10">
+          <div className="border-r-2 border-primary bg-card px-5 py-5 sm:px-7">
+            <p className="tech text-xs text-primary">راهنمای تخصصی خودرو</p>
+            <h2 className="mt-2 text-lg font-extrabold sm:text-xl">
+              عیب‌یابی توربوشارژر فوتون تونلند دیزل
+            </h2>
+            <p className="mt-2 max-w-3xl text-sm leading-7 text-muted-foreground">
+              راهنمای مرحله‌به‌مرحله بررسی افت بوست، نشتی روغن، عملگر برقی VGT و سیستم تهویه کارتر (CCV)، همراه با چک‌لیست عیب‌یابی.
+            </p>
+            <div className="mt-4">
+              <MoreLink to="/foton-tunland-diesel-turbo-diagnostics">
+                ورود به راهنمای کامل فوتون تونلند دیزل
+              </MoreLink>
+            </div>
+          </div>
+        </Container>
+      </section>
+
       <section aria-labelledby="index" className="sheet">
         <Container className="py-14 sm:py-20">
           <Notice title="نشانه، اثبات خرابی توربو نیست">{SYMPTOM_NOTICE}</Notice>
