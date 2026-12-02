@@ -164,6 +164,11 @@ function Page() {
           <CaseList className="mt-10" />
           <div className="mt-12">
             <MoreLink to="/diagnosis">تشخیص چشمی: ظاهر قطعهٔ آسیب‌دیده چه می‌گوید</MoreLink>
+            <div className="mt-4">
+              <MoreLink to="/foton-tunland-diesel-turbo-diagnostics">
+                راهنمای کامل عیب‌یابی توربوشارژر فوتون تونلند دیزل
+              </MoreLink>
+            </div>
           </div>
         </Container>
       </section>
