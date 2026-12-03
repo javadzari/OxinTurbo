@@ -174,6 +174,7 @@ function TurboSelector() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-disabled={!canSend}
+                  tabIndex={canSend ? undefined : -1}
                   className={cta({ className: !canSend ? "pointer-events-none opacity-45" : "" })}
                 >
                   <MessageCircle aria-hidden="true" className="size-4" />
