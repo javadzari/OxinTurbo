@@ -21,7 +21,9 @@ export const NAV = [
   { to: "/technologies", label: "انواع توربو" },
   { to: "/guide", label: "راهنمای فنی" },
   { to: "/troubleshooting", label: "عیب‌یابی" },
-  { to: "/turbo-diagnostics-library", label: "کتابخانه عیب‌یابی" },
+  { to: "/turbo-diagnostics-library", label: "اطلس خرابی‌ها" },
+  { to: "/repair-gallery", label: "نمونه تعمیرات" },
+  { to: "/turbo-selector", label: "انتخاب توربو" },
   { to: "/about", label: "درباره ما" },
   { to: "/contact", label: "تماس" },
 ] as const;
