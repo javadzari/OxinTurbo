@@ -84,7 +84,7 @@ function TurboSelector() {
                 code="01"
                 eyebrow="ثبت مشخصات خودرو"
                 title="اطلاعات خودرو را وارد کنید"
-                description="هرچه مشخصات دقیق‌تر باشد، احتمال اشتباه در انتخاب قطعه کمتر می‌شود."
+                lead="هرچه مشخصات دقیق‌تر باشد، احتمال اشتباه در انتخاب قطعه کمتر می‌شود."
               />
               <div className="mt-6 flex items-start gap-3 border border-primary/30 bg-card p-4 text-sm leading-7 text-muted-foreground">
                 <ClipboardCheck aria-hidden="true" className="mt-1 size-5 shrink-0 text-primary" />
