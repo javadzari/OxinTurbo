@@ -52,13 +52,14 @@ describe("educational content", () => {
       expect(s.next.length).toBeGreaterThan(10);
     }
   });
-  it("keeps the five supplied case studies and links each to a real symptom", () => {
+  it("keeps the six supplied case studies and links each to a real symptom", () => {
     expect(FIELD_CASES.map((c) => c.vehicle)).toEqual([
       "سورن با موتور EF7",
       "آریزو ۵",
       "شاهین",
       "سورن",
       "جک S5",
+      "فوتون تونلند دیزل",
     ]);
     const ids: string[] = SYMPTOMS.map((s) => s.id);
     for (const c of FIELD_CASES) if (c.symptom) expect(ids).toContain(c.symptom);
