@@ -52,7 +52,7 @@ const SERVICE_BRANDS = [
   { name: "ADP" },
   { name: "TURBO TECH" },
   { name: "MAX POWER" },
-  { name: "RJ TURBO" },
+  { name: "RG TURBO" },
 ] as const;
 
 const PARTNER_ORGANIZATIONS = [
