@@ -117,7 +117,7 @@ export function SiteHeader() {
         <Container className="flex min-h-full flex-col pb-24 pt-2">
           <nav aria-label="ناوبری موبایل">
             <ul className="divide-y divide-border">
-              {MAIN_NAV.map((item, i) => (
+              {NAV.map((item, i) => (
                 <li key={item.to}>
                   <Link
                     to={item.to}
