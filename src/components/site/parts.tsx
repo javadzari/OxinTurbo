@@ -33,7 +33,9 @@ export type PagePath =
   | "/mistakes"
   | "/diagnosis"
   | "/faq"
-  | "/glossary";
+  | "/glossary"
+  | "/turbo-diagnostics-library"
+  | "/foton-tunland-diesel-turbo-diagnostics";
 
 export function Container({ children, className }: { children: ReactNode; className?: string }) {
   return (
