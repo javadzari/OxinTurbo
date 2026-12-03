@@ -1,0 +1,324 @@
+import { createFileRoute } from "@tanstack/react-router";
+import type { Sql } from "postgres";
+
+const VISITOR_LIMIT = 5;
+const IP_LIMIT = 30;
+const MAX_QUESTION_LENGTH = 1200;
+const MAX_OUTPUT_TOKENS = 450;
+
+type Visitor = { id: string; cookie?: string };
+type QuotaResult =
+  | { allowed: true; count: number }
+  | { allowed: false; reason: "visitor_limit" | "ip_limit" | "daily_limit" };
+
+let database: Sql | undefined;
+let schemaReady: Promise<void> | undefined;
+
+function iranDay() {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Tehran",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(new Date());
+  return parts;
+}
+
+function readCookie(header: string | null, name: string) {
+  const item = header?.split(";").map((part) => part.trim()).find((part) => part.startsWith(name + "="));
+  return item ? item.slice(name.length + 1) : undefined;
+}
+
+function toBase64Url(bytes: Uint8Array) {
+  let binary = "";
+  for (const byte of bytes) binary += String.fromCharCode(byte);
+  return btoa(binary).replace(/=/g, "").replace(/\+/g, "-").replace(/\//g, "_");
+}
+
+async function signVisitor(id: string, secret: string) {
+  const key = await crypto.subtle.importKey(
+    "raw",
+    new TextEncoder().encode(secret),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"],
+  );
+  const signature = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(id));
+  return toBase64Url(new Uint8Array(signature));
+}
+
+async function getVisitor(request: Request, secret: string): Promise<Visitor> {
+  const raw = readCookie(request.headers.get("cookie"), "oxin_visitor");
+  if (raw) {
+    const [id, signature] = raw.split(".");
+    if (id && signature && /^[0-9a-f-]{36}$/i.test(id)) {
+      const expected = await signVisitor(id, secret);
+      if (signature === expected) return { id };
+    }
+  }
+
+  const id = crypto.randomUUID();
+  const signature = await signVisitor(id, secret);
+  const secure = new URL(request.url).protocol === "https:" ? "; Secure" : "";
+  return {
+    id,
+    cookie: `oxin_visitor=${id}.${signature}; Path=/; Max-Age=31536000; HttpOnly; SameSite=Lax${secure}`,
+  };
+}
+
+function json(data: unknown, status = 200, cookie?: string) {
+  const headers = new Headers({ "content-type": "application/json; charset=utf-8", "cache-control": "no-store" });
+  if (cookie) headers.append("set-cookie", cookie);
+  return new Response(JSON.stringify(data), { status, headers });
+}
+
+function env(name: string) {
+  return process.env[name]?.trim() ?? "";
+}
+
+function configReady() {
+  return Boolean(env("DATABASE_URL") && env("OXIN_ASSISTANT_COOKIE_SECRET") && env("OXIN_AI_API_KEY") && env("OXIN_AI_MODEL"));
+}
+
+async function getDatabase() {
+  const connectionString = env("DATABASE_URL");
+  if (!connectionString) throw new Error("DATABASE_URL is not configured");
+
+  if (!database) {
+    const { default: postgres } = await import("postgres");
+    database = postgres(connectionString, {
+      max: 3,
+      idle_timeout: 20,
+      connect_timeout: 8,
+      ssl: "require",
+    });
+  }
+
+  if (!schemaReady) {
+    schemaReady = database`
+      CREATE TABLE IF NOT EXISTS oxin_assistant_visitor_usage (
+        visitor_id TEXT NOT NULL,
+        usage_day DATE NOT NULL,
+        question_count INTEGER NOT NULL DEFAULT 0,
+        updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+        PRIMARY KEY (visitor_id, usage_day)
+      );
+      CREATE TABLE IF NOT EXISTS oxin_assistant_ip_usage (
+        ip_hash TEXT NOT NULL,
+        usage_day DATE NOT NULL,
+        question_count INTEGER NOT NULL DEFAULT 0,
+        updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+        PRIMARY KEY (ip_hash, usage_day)
+      );
+      CREATE TABLE IF NOT EXISTS oxin_assistant_global_usage (
+        usage_day DATE PRIMARY KEY,
+        question_count INTEGER NOT NULL DEFAULT 0,
+        updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      );
+    `.then(() => undefined).catch((error) => {
+      schemaReady = undefined;
+      throw error;
+    });
+  }
+
+  await schemaReady;
+  return database;
+}
+
+async function hashIp(request: Request, secret: string) {
+  const forwarded = request.headers.get("cf-connecting-ip") || request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
+  if (!forwarded) return undefined;
+  const key = await crypto.subtle.importKey(
+    "raw",
+    new TextEncoder().encode(secret),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"],
+  );
+  const signature = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(forwarded));
+  return toBase64Url(new Uint8Array(signature));
+}
+
+async function readRemaining(db: Sql, visitorId: string) {
+  const [row] = await db`
+    SELECT question_count
+    FROM oxin_assistant_visitor_usage
+    WHERE visitor_id = ${visitorId} AND usage_day = ${iranDay()}::date
+  `;
+  return Math.max(0, VISITOR_LIMIT - Number(row?.question_count ?? 0));
+}
+
+async function reserveQuota(db: Sql, visitorId: string, ipHash: string | undefined): Promise<QuotaResult> {
+  const day = iranDay();
+  const dailyLimit = Number.parseInt(env("OXIN_AI_DAILY_LIMIT") || "100", 10);
+  if (!Number.isFinite(dailyLimit) || dailyLimit < 1) return { allowed: false, reason: "daily_limit" };
+
+  try {
+    return await db.begin(async (tx) => {
+      const [visitor] = await tx`
+        INSERT INTO oxin_assistant_visitor_usage (visitor_id, usage_day, question_count)
+        VALUES (${visitorId}, ${day}::date, 1)
+        ON CONFLICT (visitor_id, usage_day)
+        DO UPDATE SET question_count = oxin_assistant_visitor_usage.question_count + 1, updated_at = NOW()
+        WHERE oxin_assistant_visitor_usage.question_count < ${VISITOR_LIMIT}
+        RETURNING question_count
+      `;
+      if (!visitor) return { allowed: false, reason: "visitor_limit" } as const;
+
+      if (ipHash) {
+        const [ip] = await tx`
+          INSERT INTO oxin_assistant_ip_usage (ip_hash, usage_day, question_count)
+          VALUES (${ipHash}, ${day}::date, 1)
+          ON CONFLICT (ip_hash, usage_day)
+          DO UPDATE SET question_count = oxin_assistant_ip_usage.question_count + 1, updated_at = NOW()
+          WHERE oxin_assistant_ip_usage.question_count < ${IP_LIMIT}
+          RETURNING question_count
+        `;
+        if (!ip) throw new Error("OXIN_IP_LIMIT");
+      }
+
+      const [global] = await tx`
+        INSERT INTO oxin_assistant_global_usage (usage_day, question_count)
+        VALUES (${day}::date, 1)
+        ON CONFLICT (usage_day)
+        DO UPDATE SET question_count = oxin_assistant_global_usage.question_count + 1, updated_at = NOW()
+        WHERE oxin_assistant_global_usage.question_count < ${dailyLimit}
+        RETURNING question_count
+      `;
+      if (!global) throw new Error("OXIN_DAILY_LIMIT");
+
+      return { allowed: true, count: Number(visitor.question_count) } as const;
+    });
+  } catch (error) {
+    if (error instanceof Error && error.message === "OXIN_IP_LIMIT") return { allowed: false, reason: "ip_limit" };
+    if (error instanceof Error && error.message === "OXIN_DAILY_LIMIT") return { allowed: false, reason: "daily_limit" };
+    throw error;
+  }
+}
+
+async function refundQuota(db: Sql, visitorId: string, ipHash: string | undefined) {
+  const day = iranDay();
+  await db.begin(async (tx) => {
+    await tx`UPDATE oxin_assistant_visitor_usage SET question_count = GREATEST(0, question_count - 1), updated_at = NOW() WHERE visitor_id = ${visitorId} AND usage_day = ${day}::date`;
+    await tx`UPDATE oxin_assistant_global_usage SET question_count = GREATEST(0, question_count - 1), updated_at = NOW() WHERE usage_day = ${day}::date`;
+    if (ipHash) {
+      await tx`UPDATE oxin_assistant_ip_usage SET question_count = GREATEST(0, question_count - 1), updated_at = NOW() WHERE ip_hash = ${ipHash} AND usage_day = ${day}::date`;
+    }
+  });
+}
+
+const SYSTEM_PROMPT = `تو دستیار فنی اکسین‌توربو هستی و فقط به زبان فارسی پاسخ می‌دهی.
+وظیفه‌ات کمک به فهم اولیه و مسیر عیب‌یابی توربوشارژر است، نه اعلام تشخیص قطعی از راه دور.
+قواعد قطعی:
+- از روی یک کد خطا، صدای موتور، دود یا روغن‌ریزی به‌تنهایی خرابی توربو را قطعی اعلام نکن.
+- برای کدهای P0234، P0237 و P0238 ابتدا داده زنده، سنسور فشار بوست، سیم‌کشی و سوکت، شلنگ‌ها، عملگر و مسیر کنترل را در کنار خود توربو بررسی‌پذیر بدان؛ کد به‌تنهایی قطعه معیوب را مشخص نمی‌کند.
+- در روغن‌ریزی، مسیر تغذیه و برگشت روغن، فشار روغن موتور، تهویه کارتل، واشرها و علت اصلی را هم مطرح کن؛ تعویض توربو به‌تنهایی همیشه راه‌حل نیست.
+- اگر اطلاعات کافی نیست، دقیقاً بگو برای نتیجه‌گیری به بررسی بیشتر نیاز است و حداکثر سه سؤال مشخص بپرس.
+- دستور خطرناک برای بازکردن توربو، کار با موتور روشن یا دست‌کاری عملگر و تنظیمات کارخانه نده.
+- پاسخ‌ها کوتاه، کاربردی و مرحله‌ای باشند. از ساختن قیمت، موجودی قطعه، مشخصات خودرو یا تجربه کارگاهی خودداری کن.
+- برای خرید، قیمت، بررسی حضوری یا راهنمایی مستقیم، فقط مشتری را به خود اکسین‌توربو ارجاع بده.
+دانش ثبت‌شده اکسین‌توربو:
+- سورن EF7: پرونده روغن‌ریزی و ایراد مرتبط با شیر برقی سه‌راهی.
+- آریزو ۵: پس از تعویض کارتریج، گرفتگی مسیر ورودی روغن با مواد چسبنده مرتبط با توری پمپ گزارش شده؛ پیش از نصب مجدد باید علت و مسیر روغن بررسی شود.
+- شاهین: پرونده با کد P0237.
+- سورن: پرونده با کد P0238.
+- جک S5: پرونده P0234 همراه با روغن‌ریزی.
+- فوتون تونلند دیزل: پرونده فنی ثبت شده، اما جزئیات تشخیصی آن را حدس نزن.
+این موارد نمونه پرونده‌های کارگاهی‌اند و نباید بدون تطبیق علائم و تست‌ها به همه خودروها تعمیم داده شوند.`;
+
+async function askModel(question: string) {
+  const baseUrl = (env("OXIN_AI_BASE_URL") || "https://api.openai.com/v1").replace(/\/+$/, "");
+  const response = await fetch(`${baseUrl}/chat/completions`, {
+    method: "POST",
+    headers: {
+      authorization: `Bearer ${env("OXIN_AI_API_KEY")}`,
+      "content-type": "application/json",
+    },
+    body: JSON.stringify({
+      model: env("OXIN_AI_MODEL"),
+      messages: [
+        { role: "system", content: SYSTEM_PROMPT },
+        { role: "user", content: question },
+      ],
+      max_tokens: MAX_OUTPUT_TOKENS,
+      temperature: 0.2,
+    }),
+    signal: AbortSignal.timeout(20000),
+  });
+  if (!response.ok) throw new Error(`AI provider returned ${response.status}`);
+  const payload = (await response.json()) as {
+    choices?: Array<{ message?: { content?: string } }>;
+  };
+  const answer = payload.choices?.[0]?.message?.content?.trim();
+  if (!answer) throw new Error("AI provider returned an empty answer");
+  return answer;
+}
+
+export const Route = createFileRoute("/api/assistant")({
+  server: {
+    handlers: {
+      GET: async ({ request }) => {
+        if (!configReady()) return json({ configured: false, remaining: 0, limit: VISITOR_LIMIT }, 503);
+        try {
+          const visitor = await getVisitor(request, env("OXIN_ASSISTANT_COOKIE_SECRET"));
+          const db = await getDatabase();
+          const remaining = await readRemaining(db, visitor.id);
+          return json({ configured: true, remaining, limit: VISITOR_LIMIT }, 200, visitor.cookie);
+        } catch {
+          return json({ configured: false, remaining: 0, limit: VISITOR_LIMIT, error: "service_unavailable" }, 503);
+        }
+      },
+      POST: async ({ request }) => {
+        const origin = request.headers.get("origin");
+        if (origin && new URL(origin).origin !== new URL(request.url).origin) {
+          return json({ error: "invalid_origin" }, 403);
+        }
+        if (!configReady()) return json({ error: "not_configured" }, 503);
+
+        let body: unknown;
+        try {
+          body = await request.json();
+        } catch {
+          return json({ error: "invalid_json" }, 400);
+        }
+        const question =
+          body && typeof body === "object" && "question" in body && typeof body.question === "string"
+            ? body.question.trim()
+            : "";
+        if (!question || question.length > MAX_QUESTION_LENGTH) {
+          return json({ error: "invalid_question", maxLength: MAX_QUESTION_LENGTH }, 400);
+        }
+
+        try {
+          const visitor = await getVisitor(request, env("OXIN_ASSISTANT_COOKIE_SECRET"));
+          const db = await getDatabase();
+          const ipHash = await hashIp(request, env("OXIN_ASSISTANT_COOKIE_SECRET"));
+          const quota = await reserveQuota(db, visitor.id, ipHash);
+
+          if (!quota.allowed) {
+            const remaining = quota.reason === "visitor_limit" ? 0 : await readRemaining(db, visitor.id);
+            return json({ error: quota.reason, remaining, limit: VISITOR_LIMIT }, 429, visitor.cookie);
+          }
+
+          try {
+            const answer = await askModel(question);
+            return json(
+              { answer, remaining: Math.max(0, VISITOR_LIMIT - quota.count), limit: VISITOR_LIMIT },
+              200,
+              visitor.cookie,
+            );
+          } catch {
+            await refundQuota(db, visitor.id, ipHash);
+            return json(
+              { error: "provider_unavailable", remaining: await readRemaining(db, visitor.id), limit: VISITOR_LIMIT },
+              502,
+              visitor.cookie,
+            );
+          }
+        } catch {
+          return json({ error: "service_unavailable" }, 503);
+        }
+      },
+    },
+  },
+});
