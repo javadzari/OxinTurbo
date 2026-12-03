@@ -305,7 +305,7 @@ async function askModel(question: string) {
         { role: "system", content: SYSTEM_PROMPT },
         { role: "user", content: question },
       ],
-      max_tokens: MAX_OUTPUT_TOKENS,
+      max_completion_tokens: MAX_OUTPUT_TOKENS,
       temperature: 0.2,
     }),
     signal: AbortSignal.timeout(20000),
