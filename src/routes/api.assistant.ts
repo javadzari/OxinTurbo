@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import type { Sql } from "postgres";
+import postgres, { type Sql } from "postgres";
 import {
   CASES,
   DIFFERENTIALS,
@@ -98,12 +98,17 @@ function configReady() {
   return Boolean(env("DATABASE_URL") && env("OXIN_ASSISTANT_COOKIE_SECRET").length >= 32 && env("OXIN_AI_API_KEY"));
 }
 
+function logAssistantError(scope: string, error: unknown) {
+  const detail = error instanceof Error ? `${error.name}: ${error.message}` : String(error);
+  const safeDetail = detail.replace(/postgres(?:ql)?:\\/\\/[^\\s"'\x60]+/gi, "[redacted database URL]");
+  console.error(`[Oxin Assistant] ${scope}: ${safeDetail}`);
+}
+
 async function getDatabase() {
   const connectionString = env("DATABASE_URL");
   if (!connectionString) throw new Error("DATABASE_URL is not configured");
 
   if (!database) {
-    const { default: postgres } = await import("postgres");
     database = postgres(connectionString, {
       max: 3,
       idle_timeout: 20,
@@ -329,7 +334,8 @@ export const Route = createFileRoute("/api/assistant")({
           const db = await getDatabase();
           const remaining = await readRemaining(db, visitor.id);
           return json({ configured: true, remaining, limit: VISITOR_LIMIT }, 200, visitor.cookie);
-        } catch {
+        } catch (error) {
+          logAssistantError("GET /api/assistant database/quota failure", error);
           return json({ configured: false, remaining: 0, limit: VISITOR_LIMIT, error: "service_unavailable" }, 503);
         }
       },
@@ -388,7 +394,8 @@ export const Route = createFileRoute("/api/assistant")({
               visitor.cookie,
             );
           }
-        } catch {
+        } catch (error) {
+          logAssistantError("POST /api/assistant database/quota failure", error);
           return json({ error: "service_unavailable" }, 503);
         }
       },
