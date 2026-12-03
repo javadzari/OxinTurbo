@@ -22,5 +22,7 @@ jobs:
       - run: npm install --global npm@11
       # Use the committed lockfile so SakooCloud can install from its package mirror deterministically.
       - run: npm ci --no-audit --no-fund
-      - run: npm test
+      # Build first so TanStack Router refreshes its generated route types before tsc.
       - run: npm run build
+      - run: npm run typecheck
+      - run: npm test
