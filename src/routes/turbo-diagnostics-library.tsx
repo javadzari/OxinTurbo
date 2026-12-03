@@ -96,15 +96,35 @@ function Page() {
                   <p className="mt-5 border-t border-border pt-4 text-xs leading-6 text-muted-foreground">
                     <strong className="text-foreground">منبع:</strong> {item.source}
                   </p>
-                  <a
-                    href={item.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
-                  >
-                    {item.urlLabel}
-                    <ArrowLeft aria-hidden="true" className="size-4" />
-                  </a>
+                  {item.vehicle === "دنا توربو و EF7-TC" ? (
+                    <div className="mt-4 flex flex-col items-start gap-3">
+                      <Link
+                        to="/dena-ef7-tc-diagnostics"
+                        className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
+                      >
+                        ورود به راهنمای فنی و عیب‌یابی دنا توربو
+                        <ArrowLeft aria-hidden="true" className="size-4" />
+                      </Link>
+                      <a
+                        href={item.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-xs text-muted-foreground hover:text-primary hover:underline"
+                      >
+                        مشاهده فایل مرجع تعمیراتی EF7-TC
+                      </a>
+                    </div>
+                  ) : (
+                    <a
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
+                    >
+                      {item.urlLabel}
+                      <ArrowLeft aria-hidden="true" className="size-4" />
+                    </a>
+                  )}
                 </article>
               </li>
             ))}
