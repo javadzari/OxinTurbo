@@ -99,10 +99,43 @@ function configReady() {
 }
 
 function logAssistantError(scope: string, error: unknown) {
-  const detail = error instanceof Error ? `${error.name}: ${error.message}` : String(error);
   const connectionString = env("DATABASE_URL");
-  const safeDetail = connectionString ? detail.split(connectionString).join("[redacted database URL]") : detail;
-  console.error(`[Oxin Assistant] ${scope}: ${safeDetail}`);
+  const redact = (value: unknown) => {
+    const detail = typeof value === "string" ? value : String(value ?? "");
+    return connectionString ? detail.split(connectionString).join("[redacted database URL]") : detail;
+  };
+  if (error && typeof error === "object") {
+    const item = error as {
+      name?: unknown;
+      message?: unknown;
+      code?: unknown;
+      errno?: unknown;
+      syscall?: unknown;
+      address?: unknown;
+      port?: unknown;
+      cause?: { name?: unknown; message?: unknown; code?: unknown } | unknown;
+    };
+    const cause = item.cause && typeof item.cause === "object"
+      ? item.cause as { name?: unknown; message?: unknown; code?: unknown }
+      : undefined;
+    const details = {
+      name: redact(item.name),
+      message: redact(item.message),
+      code: redact(item.code),
+      errno: redact(item.errno),
+      syscall: redact(item.syscall),
+      address: redact(item.address),
+      port: redact(item.port),
+      cause: cause ? {
+        name: redact(cause.name),
+        message: redact(cause.message),
+        code: redact(cause.code),
+      } : undefined,
+    };
+    console.error(`[Oxin Assistant] ${scope}:`, JSON.stringify(details));
+    return;
+  }
+  console.error(`[Oxin Assistant] ${scope}: ${redact(error)}`);
 }
 
 async function getDatabase() {
