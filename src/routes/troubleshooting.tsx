@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { CaseList, Notice, SymptomIndex } from "@/components/site/blocks";
+import { DiagnosticAssistant } from "@/components/site/DiagnosticAssistant";
 import {
   ContactBand,
   Container,
@@ -51,6 +52,8 @@ function Page() {
           { label: "برای هر نشانه", value: "علت، بررسی، گام بعدی" },
         ]}
       />
+
+      <DiagnosticAssistant />
 
       <section aria-label="راهنماهای تخصصی خودروها" className="border-b border-border">
         <Container className="py-8 sm:py-10">
