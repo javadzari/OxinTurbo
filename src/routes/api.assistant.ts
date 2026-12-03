@@ -17,6 +17,8 @@ const VISITOR_LIMIT = 5;
 const IP_LIMIT = 30;
 const MAX_QUESTION_LENGTH = 1200;
 const MAX_OUTPUT_TOKENS = 450;
+const DEFAULT_AI_BASE_URL = "https://api.1xai.ir/v1";
+const DEFAULT_AI_MODEL = "gpt-5.4-nano";
 
 type Visitor = { id: string; cookie?: string };
 type QuotaResult =
@@ -93,7 +95,7 @@ function env(name: string) {
 }
 
 function configReady() {
-  return Boolean(env("DATABASE_URL") && env("OXIN_ASSISTANT_COOKIE_SECRET").length >= 32 && env("OXIN_AI_API_KEY") && env("OXIN_AI_MODEL"));
+  return Boolean(env("DATABASE_URL") && env("OXIN_ASSISTANT_COOKIE_SECRET").length >= 32 && env("OXIN_AI_API_KEY"));
 }
 
 async function getDatabase() {
@@ -290,7 +292,7 @@ const SYSTEM_PROMPT = `تو دستیار فنی اکسین‌توربو هستی
 ${SITE_KNOWLEDGE}`;
 
 async function askModel(question: string) {
-  const baseUrl = (env("OXIN_AI_BASE_URL") || "https://api.openai.com/v1").replace(/\/+$/, "");
+  const baseUrl = (env("OXIN_AI_BASE_URL") || DEFAULT_AI_BASE_URL).replace(/\/+$/, "");
   const response = await fetch(`${baseUrl}/chat/completions`, {
     method: "POST",
     headers: {
@@ -298,7 +300,7 @@ async function askModel(question: string) {
       "content-type": "application/json",
     },
     body: JSON.stringify({
-      model: env("OXIN_AI_MODEL"),
+      model: env("OXIN_AI_MODEL") || DEFAULT_AI_MODEL,
       messages: [
         { role: "system", content: SYSTEM_PROMPT },
         { role: "user", content: question },
