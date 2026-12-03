@@ -15,9 +15,9 @@ import { SERVICES, pad } from "@/lib/content";
 import { whatsappInquiry } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
-const TITLE = "توانمندی‌ها: تعمیر، فروش و عیب‌یابی توربو | OxinTurbo";
+const TITLE = "تعمیر و بازسازی توربوشارژر در اهواز | خدمات اکسین‌توربو";
 const DESCRIPTION =
-  "سه حوزهٔ کاری اکسین توربو در اهواز: تعمیر و بازسازی توربوشارژر، فروش توربو و قطعات، و عیب‌یابی و مشاورهٔ فنی.";
+  "خدمات اکسین‌توربو در اهواز شامل تعمیر و بازسازی توربوشارژر، فروش توربو و قطعات، و عیب‌یابی فنی خودروهای داخلی و خارجی است.";
 
 const RELATED: Record<string, { to: PagePath; label: string }> = {
   repair: { to: "/diagnosis", label: "نشانه‌های ظاهری خرابی توربو" },
