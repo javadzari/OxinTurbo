@@ -65,6 +65,8 @@ const TORQUE_ROWS = [
   ["پیچ‌های M6 اتصال خروجی روغن به توربو", "10 نیوتن‌متر", "صفحه ۳۱"],
 ];
 
+const INSTALLATION_SECTION = SECTIONS[4]!;
+
 const CHECKS = [
   ["افت شتاب یا بوست کمتر از انتظار", "ابتدا فیلتر هوا، مسیر ورودی، شیلنگ‌های شارژ، اتصالات اینترکولر و نشتی مسیر هوا بررسی شوند. سپس فشار درخواستی و واقعی و عملکرد عملگر، متناسب با نسخه ECU و تجهیزات همان خودرو مقایسه شود."],
   ["روغن در مسیر هوای توربو", "محل و مقدار روغن مشخص شود؛ سپس تهویه کارتر، سطح روغن، مسیر برگشت توربو، لوله تغذیه و وضعیت خود مجموعه بررسی شوند. وجود لایه نازک روغن به‌تنهایی اثبات خرابی توربو نیست."],
@@ -145,9 +147,9 @@ function Page() {
             lead="خلاصه آموزشی از توالی کلی کار در راهنمای تعمیرات؛ اجرای تعمیر باید با ابزار، ایمنی و دستورالعمل کامل سازنده انجام شود."
           />
           <article className="mt-8 border border-border bg-background p-6">
-            <h3 className="text-lg font-extrabold">{SECTIONS[4].title}</h3>
+            <h3 className="text-lg font-extrabold">{INSTALLATION_SECTION.title}</h3>
             <div className="mt-4 space-y-3 text-sm leading-8 text-muted-foreground">
-              {SECTIONS[4].body.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+              {INSTALLATION_SECTION.body.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
             </div>
           </article>
           <div className="mt-8 overflow-hidden border border-border bg-background">
