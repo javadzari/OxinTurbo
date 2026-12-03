@@ -9,7 +9,7 @@ const MAX_OUTPUT_TOKENS = 450;
 type Visitor = { id: string; cookie?: string };
 type QuotaResult =
   | { allowed: true; count: number }
-  | { allowed: false; reason: "visitor_limit" | "ip_limit" | "daily_limit" };
+  | { allowed: false; reason: "visitor_limit" | "ip_limit" | "daily_limit" | "monthly_limit" };
 
 let database: Sql | undefined;
 let schemaReady: Promise<void> | undefined;
@@ -22,6 +22,10 @@ function iranDay() {
     day: "2-digit",
   }).format(new Date());
   return parts;
+}
+
+function iranMonth() {
+  return iranDay().slice(0, 7) + "-01";
 }
 
 function readCookie(header: string | null, name: string) {
@@ -121,6 +125,13 @@ async function getDatabase() {
           updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
         )
       `;
+      await database`
+        CREATE TABLE IF NOT EXISTS oxin_assistant_monthly_usage (
+          usage_month DATE PRIMARY KEY,
+          question_count INTEGER NOT NULL DEFAULT 0,
+          updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+        )
+      `;
     })().catch((error) => {
       schemaReady = undefined;
       throw error;
@@ -156,8 +167,10 @@ async function readRemaining(db: Sql, visitorId: string) {
 
 async function reserveQuota(db: Sql, visitorId: string, ipHash: string | undefined): Promise<QuotaResult> {
   const day = iranDay();
-  const dailyLimit = Number.parseInt(env("OXIN_AI_DAILY_LIMIT") || "100", 10);
+  const dailyLimit = Number.parseInt(env("OXIN_AI_DAILY_LIMIT") || "50", 10);
+  const monthlyLimit = Number.parseInt(env("OXIN_AI_MONTHLY_LIMIT") || "1000", 10);
   if (!Number.isFinite(dailyLimit) || dailyLimit < 1) return { allowed: false, reason: "daily_limit" };
+  if (!Number.isFinite(monthlyLimit) || monthlyLimit < 1) return { allowed: false, reason: "monthly_limit" };
 
   try {
     return await db.begin(async (tx) => {
@@ -193,11 +206,22 @@ async function reserveQuota(db: Sql, visitorId: string, ipHash: string | undefin
       `;
       if (!global) throw new Error("OXIN_DAILY_LIMIT");
 
+      const [monthly] = await tx`
+        INSERT INTO oxin_assistant_monthly_usage (usage_month, question_count)
+        VALUES (${iranMonth()}::date, 1)
+        ON CONFLICT (usage_month)
+        DO UPDATE SET question_count = oxin_assistant_monthly_usage.question_count + 1, updated_at = NOW()
+        WHERE oxin_assistant_monthly_usage.question_count < ${monthlyLimit}
+        RETURNING question_count
+      `;
+      if (!monthly) throw new Error("OXIN_MONTHLY_LIMIT");
+
       return { allowed: true, count: Number(visitor.question_count) } as const;
     });
   } catch (error) {
     if (error instanceof Error && error.message === "OXIN_IP_LIMIT") return { allowed: false, reason: "ip_limit" };
     if (error instanceof Error && error.message === "OXIN_DAILY_LIMIT") return { allowed: false, reason: "daily_limit" };
+    if (error instanceof Error && error.message === "OXIN_MONTHLY_LIMIT") return { allowed: false, reason: "monthly_limit" };
     throw error;
   }
 }
@@ -207,6 +231,7 @@ async function refundQuota(db: Sql, visitorId: string, ipHash: string | undefine
   await db.begin(async (tx) => {
     await tx`UPDATE oxin_assistant_visitor_usage SET question_count = GREATEST(0, question_count - 1), updated_at = NOW() WHERE visitor_id = ${visitorId} AND usage_day = ${day}::date`;
     await tx`UPDATE oxin_assistant_global_usage SET question_count = GREATEST(0, question_count - 1), updated_at = NOW() WHERE usage_day = ${day}::date`;
+    await tx`UPDATE oxin_assistant_monthly_usage SET question_count = GREATEST(0, question_count - 1), updated_at = NOW() WHERE usage_month = ${iranMonth()}::date`;
     if (ipHash) {
       await tx`UPDATE oxin_assistant_ip_usage SET question_count = GREATEST(0, question_count - 1), updated_at = NOW() WHERE ip_hash = ${ipHash} AND usage_day = ${day}::date`;
     }
