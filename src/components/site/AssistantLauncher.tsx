@@ -1,5 +1,5 @@
 import { lazy, Suspense, useState } from "react";
-import { MessageCircle, X } from "lucide-react";
+import { MessageCircle } from "lucide-react";
 
 const AssistantChat = lazy(() => import("./AssistantChat"));
 
