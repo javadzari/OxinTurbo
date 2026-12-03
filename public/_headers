@@ -1,9 +1,6 @@
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 
-/images/*
-  Cache-Control: public, max-age=604800
-
 /*.js
   X-Content-Type-Options: nosniff
 
