@@ -12,23 +12,29 @@ export const CONTACT = {
 
 /** WhatsApp link with a prefilled inquiry, built on the supplied WhatsApp link. */
 export function whatsappInquiry(topic = "توربوی خودرو") {
-  const text = `سلام، دربارهٔ ${topic} راهنمایی می‌خواهم.\nخودرو و مدل موتور:\nنشانه یا کد خطا:`;
+  const text = `سلام، دربارهٔ ${topic} راهنمایی می‌خواهم.\\nخودرو و مدل موتور:\\nنشانه یا کد خطا:`;
   return `${CONTACT.whatsapp}?text=${encodeURIComponent(text)}`;
 }
 
+/** Three primary destinations shown in the desktop and mobile main navigation. */
+export const MAIN_NAV = [
+  { to: "/turbo-diagnostics-library", label: "اطلس خرابی‌ها" },
+  { to: "/repair-gallery", label: "نمونه تعمیرات" },
+  { to: "/turbo-selector", label: "انتخاب توربو" },
+] as const;
+
+/** All site sections remain discoverable in the footer. */
 export const NAV = [
   { to: "/services", label: "توانمندی‌ها" },
   { to: "/technologies", label: "انواع توربو" },
   { to: "/guide", label: "راهنمای فنی" },
   { to: "/troubleshooting", label: "عیب‌یابی" },
-  { to: "/turbo-diagnostics-library", label: "اطلس خرابی‌ها" },
-  { to: "/repair-gallery", label: "نمونه تعمیرات" },
-  { to: "/turbo-selector", label: "انتخاب توربو" },
+  ...MAIN_NAV,
   { to: "/about", label: "درباره ما" },
   { to: "/contact", label: "تماس" },
 ] as const;
 
-/** Deeper reference pages, listed in the footer, the mobile menu and the guide hub. */
+/** Deeper reference pages, listed in the footer and the guide hub. */
 export const GUIDE_NAV = [
   { to: "/installation", label: "راهنمای نصب توربو" },
   { to: "/mistakes", label: "خطاهای رایج نصب" },
