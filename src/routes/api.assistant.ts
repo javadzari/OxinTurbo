@@ -95,27 +95,33 @@ async function getDatabase() {
   }
 
   if (!schemaReady) {
-    schemaReady = database`
-      CREATE TABLE IF NOT EXISTS oxin_assistant_visitor_usage (
-        visitor_id TEXT NOT NULL,
-        usage_day DATE NOT NULL,
-        question_count INTEGER NOT NULL DEFAULT 0,
-        updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-        PRIMARY KEY (visitor_id, usage_day)
-      );
-      CREATE TABLE IF NOT EXISTS oxin_assistant_ip_usage (
-        ip_hash TEXT NOT NULL,
-        usage_day DATE NOT NULL,
-        question_count INTEGER NOT NULL DEFAULT 0,
-        updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-        PRIMARY KEY (ip_hash, usage_day)
-      );
-      CREATE TABLE IF NOT EXISTS oxin_assistant_global_usage (
-        usage_day DATE PRIMARY KEY,
-        question_count INTEGER NOT NULL DEFAULT 0,
-        updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-      );
-    `.then(() => undefined).catch((error) => {
+    schemaReady = (async () => {
+      await database`
+        CREATE TABLE IF NOT EXISTS oxin_assistant_visitor_usage (
+          visitor_id TEXT NOT NULL,
+          usage_day DATE NOT NULL,
+          question_count INTEGER NOT NULL DEFAULT 0,
+          updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+          PRIMARY KEY (visitor_id, usage_day)
+        )
+      `;
+      await database`
+        CREATE TABLE IF NOT EXISTS oxin_assistant_ip_usage (
+          ip_hash TEXT NOT NULL,
+          usage_day DATE NOT NULL,
+          question_count INTEGER NOT NULL DEFAULT 0,
+          updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+          PRIMARY KEY (ip_hash, usage_day)
+        )
+      `;
+      await database`
+        CREATE TABLE IF NOT EXISTS oxin_assistant_global_usage (
+          usage_day DATE PRIMARY KEY,
+          question_count INTEGER NOT NULL DEFAULT 0,
+          updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+        )
+      `;
+    })().catch((error) => {
       schemaReady = undefined;
       throw error;
     });
