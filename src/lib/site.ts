@@ -18,7 +18,7 @@ export function whatsappInquiry(topic = "توربوی خودرو") {
 
 /** Three primary destinations shown in the desktop and mobile main navigation. */
 export const MAIN_NAV = [
-  { to: "/turbo-diagnostics-library", label: "اطلس خرابی‌ها" },
+  { to: "/turbo-diagnostics-library", label: "اطلس عیب‌یابی" },
   { to: "/repair-gallery", label: "نمونه تعمیرات" },
   { to: "/turbo-selector", label: "انتخاب توربو" },
 ] as const;

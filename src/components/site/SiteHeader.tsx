@@ -2,7 +2,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { MapPin, Menu, MessageCircle, Phone, X } from "lucide-react";
 import { useEffect, useState } from "react";
 
-import { BRAND, CONTACT, MAIN_NAV, whatsappInquiry } from "@/lib/site";
+import { BRAND, CONTACT, GUIDE_NAV, NAV, whatsappInquiry } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { Container, PhoneNumber, cta } from "./parts";
 
@@ -63,12 +63,12 @@ export function SiteHeader() {
 
         <nav aria-label="ناوبری اصلی" className="hidden h-full lg:block">
           <ul className="flex h-full items-stretch">
-            {MAIN_NAV.map((item) => (
+            {NAV.map((item) => (
               <li key={item.to} className="flex">
                 <Link
                   to={item.to}
                   activeOptions={{ exact: true }}
-                  className="relative flex items-center px-3 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground xl:px-4 xl:text-[15px]"
+                  className="relative flex items-center px-2 text-[13px] font-medium text-muted-foreground transition-colors hover:text-foreground xl:px-4 xl:text-[15px]"
                   activeProps={{
                     className:
                       "text-foreground after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:bg-primary xl:after:inset-x-4",
@@ -117,7 +117,7 @@ export function SiteHeader() {
         <Container className="flex min-h-full flex-col pb-24 pt-2">
           <nav aria-label="ناوبری موبایل">
             <ul className="divide-y divide-border">
-              {MAIN_NAV.map((item, i) => (
+              {NAV.map((item, i) => (
                 <li key={item.to}>
                   <Link
                     to={item.to}
@@ -129,6 +129,20 @@ export function SiteHeader() {
                     <span className="tech text-xs font-normal text-muted-foreground">
                       {String(i + 1).padStart(2, "0")}
                     </span>
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <ul className="mt-6 grid grid-cols-2 gap-x-6 gap-y-1 border-t border-border pt-6">
+              {GUIDE_NAV.map((item) => (
+                <li key={item.to}>
+                  <Link
+                    to={item.to}
+                    onClick={() => setOpen(false)}
+                    className="block py-1.5 text-sm text-muted-foreground hover:text-primary"
+                    activeProps={{ className: "text-primary", "aria-current": "page" }}
+                  >
                     {item.label}
                   </Link>
                 </li>
