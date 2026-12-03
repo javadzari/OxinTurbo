@@ -100,7 +100,7 @@ function configReady() {
 
 function logAssistantError(scope: string, error: unknown) {
   const detail = error instanceof Error ? `${error.name}: ${error.message}` : String(error);
-  const safeDetail = detail.replace(/postgres(?:ql)?:\\/\\/[^\\s"'\x60]+/gi, "[redacted database URL]");
+  const safeDetail = detail.replace(/(postgres(?:ql)?:\\/\\/)[^\\s"'\x60]+/gi, "$1[redacted database URL]");
   console.error(`[Oxin Assistant] ${scope}: ${safeDetail}`);
 }
 
