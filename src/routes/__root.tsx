@@ -14,6 +14,7 @@ import appCss from "../styles.css?url";
 import { SiteHeader } from "../components/site/SiteHeader";
 import { SiteFooter } from "../components/site/SiteFooter";
 import { MobileActionBar } from "../components/site/MobileActionBar";
+import { AssistantLauncher } from "../components/site/AssistantLauncher";
 
 function NotFoundComponent() {
   return (
@@ -150,6 +151,7 @@ function RootComponent() {
         </main>
         <SiteFooter />
         <MobileActionBar />
+        <AssistantLauncher />
       </div>
     </QueryClientProvider>
   );
