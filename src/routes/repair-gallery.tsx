@@ -86,7 +86,8 @@ function RepairGallery() {
           <div className="border-r-2 border-primary bg-card px-5 py-5 sm:px-7">
             <h2 className="font-extrabold">مقایسه قبل و بعد تعمیر</h2>
             <p className="mt-2 text-sm leading-7 text-muted-foreground">
-              جایگاه تصاویر مشخص شده است؛ عکس‌های واقعی هر تعمیر پس از ثبت تصاویر پیش از کار، پس از تعمیر و نتیجه بررسی نهایی در این صفحه قرار می‌گیرند. از تصاویر ساختگی یا نامرتبط استفاده نمی‌کنیم.
+              جایگاه تصاویر مشخص شده است؛ عکس‌های واقعی هر تعمیر پس از ثبت تصاویر پیش از کار، پس از
+              تعمیر و نتیجه بررسی نهایی در این صفحه قرار می‌گیرند. از تصاویر ساختگی یا نامرتبط استفاده نمی‌کنیم.
             </p>
           </div>
         </Container>
@@ -105,8 +106,12 @@ function RepairGallery() {
               <article key={item.vehicle + item.title} className="border border-border bg-card">
                 <header className="flex flex-wrap items-start justify-between gap-4 border-b border-border p-5 sm:p-7">
                   <div>
-                    <p className="tech text-xs text-primary">CASE {String(index + 1).padStart(2, "0")}</p>
-                    <p className="mt-2 text-sm font-semibold text-muted-foreground">{item.vehicle}</p>
+                    <p className="tech text-xs text-primary">
+                      CASE {String(index + 1).padStart(2, "0")}
+                    </p>
+                    <p className="mt-2 text-sm font-semibold text-muted-foreground">
+                      {item.vehicle}
+                    </p>
                     <h3 className="mt-1 text-xl font-extrabold">{item.title}</h3>
                   </div>
                   <span className="border border-border px-3 py-1.5 text-xs font-semibold text-muted-foreground">
@@ -121,8 +126,12 @@ function RepairGallery() {
                         className="flex min-h-36 flex-col items-center justify-center border border-dashed border-border bg-background px-3 py-5 text-center"
                       >
                         <Image aria-hidden="true" className="size-6 text-muted-foreground" />
-                        <span className="mt-3 text-xs font-semibold text-muted-foreground">{label}</span>
-                        <span className="mt-1 text-[11px] text-muted-foreground">در انتظار تصویر واقعی</span>
+                        <span className="mt-3 text-xs font-semibold text-muted-foreground">
+                          {label}
+                        </span>
+                        <span className="mt-1 text-[11px] text-muted-foreground">
+                          در انتظار تصویر واقعی
+                        </span>
                       </div>
                     ))}
                   </div>
@@ -141,7 +150,8 @@ function RepairGallery() {
             ))}
           </div>
           <p className="mt-8 max-w-4xl text-xs leading-6 text-muted-foreground">
-            شرح پرونده‌ها آموزشی است و جایگزین بررسی خودرو، اطلاعات دیاگ و دستورالعمل تعمیراتی سازنده نیست. نتیجه هر تعمیر فقط پس از تکمیل مستندات همان خودرو منتشر می‌شود.
+            شرح پرونده‌ها آموزشی است و جایگزین بررسی خودرو، اطلاعات دیاگ و دستورالعمل تعمیراتی سازنده
+            نیست. نتیجه هر تعمیر فقط پس از تکمیل مستندات همان خودرو منتشر می‌شود.
           </p>
         </Container>
       </section>
