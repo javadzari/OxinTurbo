@@ -61,7 +61,8 @@ export function Photo({
 
   return (
     <img
-      src={`${IMAGE_BASE}/${SOURCES[source]}`}
+      src={name === "cine-hero" ? "/images/oxin-hero-1200.webp" : `${IMAGE_BASE}/${SOURCES[source]}`}
+      srcSet={name === "cine-hero" ? "/images/oxin-hero-480.webp 480w, /images/oxin-hero-768.webp 768w, /images/oxin-hero-1200.webp 1200w" : undefined}
       sizes={sizes}
       alt={alt}
       width={meta.w}
