@@ -175,6 +175,7 @@ export default function AssistantChat({ onClose }: { onClose: () => void }) {
             سهمیه امروز: {remaining.toLocaleString("fa-IR")} از ۵ پرسش رایگان
           </p>
         ) : null}
+        <p className="mb-2 text-[10px] leading-5 text-muted-foreground">برای حفظ حریم خصوصی، شماره تماس، پلاک و اطلاعات شناسایی مشتری را وارد نکنید؛ متن پرسش برای پاسخ‌گویی به سرویس هوش مصنوعی ارسال می‌شود.</p>
         <form onSubmit={sendMessage} className="flex items-center gap-2">
           <input
             value={value}
