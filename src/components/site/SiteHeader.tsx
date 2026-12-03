@@ -10,7 +10,14 @@ function Wordmark() {
   return (
     <Link to="/" className="flex items-center gap-3" aria-label="OxinTurbo — صفحهٔ اصلی">
       <svg aria-hidden="true" viewBox="0 0 32 32" className="size-9 text-primary" fill="none">
-        <rect x="0.75" y="0.75" width="30.5" height="30.5" stroke="currentColor" strokeWidth="1.5" />
+        <rect
+          x="0.75"
+          y="0.75"
+          width="30.5"
+          height="30.5"
+          stroke="currentColor"
+          strokeWidth="1.5"
+        />
         <circle cx="16" cy="16" r="2.6" fill="currentColor" />
         {[0, 60, 120, 180, 240, 300].map((a) => (
           <path
