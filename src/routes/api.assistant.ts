@@ -115,6 +115,7 @@ async function getDatabase() {
       idle_timeout: 20,
       connect_timeout: 8,
       ssl: "require",
+      sslnegotiation: "direct",
     });
   }
 
