@@ -273,7 +273,7 @@ const SITE_KNOWLEDGE = [
   ...DISTINCTIONS.map((item) => `- ${item.a} در برابر ${item.b}: ${item.text}`),
   "موارد افتراقی:",
   ...DIFFERENTIALS.map((item) => `- ${item.title}: ${item.text}`),
-].join("\\n");
+].join("\n");
 
 const SYSTEM_PROMPT = `تو دستیار فنی اکسین‌توربو هستی و فقط به زبان فارسی پاسخ می‌دهی.
 وظیفه‌ات کمک به فهم اولیه و مسیر عیب‌یابی توربوشارژر است، نه اعلام تشخیص قطعی از راه دور.
