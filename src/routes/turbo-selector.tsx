@@ -102,6 +102,7 @@ function TurboSelector() {
                   سازنده خودرو
                   <input
                     value={data.make}
+                    required
                     onChange={(event) => update("make", event.target.value)}
                     placeholder="مثلاً ایران‌خودرو، سایپا، چری"
                     className="mt-2 min-h-12 w-full border border-border bg-background px-4 text-sm font-normal outline-none transition-colors focus:border-primary"
@@ -111,6 +112,7 @@ function TurboSelector() {
                   مدل خودرو
                   <input
                     value={data.model}
+                    required
                     onChange={(event) => update("model", event.target.value)}
                     placeholder="مثلاً سورن، شاهین، جک S5"
                     className="mt-2 min-h-12 w-full border border-border bg-background px-4 text-sm font-normal outline-none transition-colors focus:border-primary"
@@ -120,6 +122,7 @@ function TurboSelector() {
                   سال ساخت
                   <input
                     value={data.year}
+                    required
                     onChange={(event) => update("year", event.target.value)}
                     placeholder="مثلاً ۱۴۰۲ یا 2023"
                     className="mt-2 min-h-12 w-full border border-border bg-background px-4 text-sm font-normal outline-none transition-colors focus:border-primary"
@@ -129,6 +132,7 @@ function TurboSelector() {
                   کد یا حجم موتور
                   <input
                     value={data.engine}
+                    required
                     onChange={(event) => update("engine", event.target.value)}
                     placeholder="مثلاً EF7-TC، M15TC، 2.0 دیزل"
                     className="mt-2 min-h-12 w-full border border-border bg-background px-4 text-sm font-normal outline-none transition-colors focus:border-primary"
