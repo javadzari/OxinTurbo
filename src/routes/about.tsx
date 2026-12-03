@@ -124,7 +124,7 @@ function Page() {
             id="credentials"
             eyebrow="آموزش و گواهی‌های فنی"
             title="دانش فنی، پشتوانه تخصص"
-            description="مهندسی دقیق برای عملکردی فراتر از انتظار"
+            lead="مهندسی دقیق برای عملکردی فراتر از انتظار"
           />
           <div className="mt-5 max-w-3xl space-y-4 text-muted-foreground">
             <p>
@@ -180,7 +180,7 @@ function Page() {
             id="service-brands"
             eyebrow="برندهای مورد استفاده"
             title="برندهایی که از آن‌ها برای ارائه خدمات استفاده می‌شود"
-            description="در فرایند تعمیر، بازسازی و تأمین قطعات توربوشارژر، از محصولات و راهکارهای این برندها استفاده می‌کنیم."
+            lead="در فرایند تعمیر، بازسازی و تأمین قطعات توربوشارژر، از محصولات و راهکارهای این برندها استفاده می‌کنیم."
           />
           <ul className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
             {SERVICE_BRANDS.map((brand) => (
@@ -211,7 +211,7 @@ function Page() {
             id="partner-organizations"
             eyebrow="سوابق همکاری"
             title="ارگان‌ها و مجموعه‌هایی که با آن‌ها همکاری داشته‌ایم"
-            description="گستره‌ای از مجموعه‌های صنعتی، خدماتی، ناوگان‌های حمل‌ونقل و فعالان حوزه تعمیر و نگهداری خودرو و تجهیزات."
+            lead="گستره‌ای از مجموعه‌های صنعتی، خدماتی، ناوگان‌های حمل‌ونقل و فعالان حوزه تعمیر و نگهداری خودرو و تجهیزات."
           />
           <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {PARTNER_ORGANIZATIONS.map((organization, index) => (
