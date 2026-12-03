@@ -81,7 +81,7 @@ function env(name: string) {
 }
 
 function configReady() {
-  return Boolean(env("DATABASE_URL") && env("OXIN_ASSISTANT_COOKIE_SECRET") && env("OXIN_AI_API_KEY") && env("OXIN_AI_MODEL"));
+  return Boolean(env("DATABASE_URL") && env("OXIN_ASSISTANT_COOKIE_SECRET").length >= 32 && env("OXIN_AI_API_KEY") && env("OXIN_AI_MODEL"));
 }
 
 async function getDatabase() {
@@ -162,7 +162,7 @@ async function readRemaining(db: Sql, visitorId: string) {
     FROM oxin_assistant_visitor_usage
     WHERE visitor_id = ${visitorId} AND usage_day = ${iranDay()}::date
   `;
-  return Math.max(0, VISITOR_LIMIT - Number(row?.question_count ?? 0));
+  return Math.max(0, VISITOR_LIMIT - Number(row?.["question_count"] ?? 0));
 }
 
 async function reserveQuota(db: Sql, visitorId: string, ipHash: string | undefined): Promise<QuotaResult> {
@@ -216,7 +216,7 @@ async function reserveQuota(db: Sql, visitorId: string, ipHash: string | undefin
       `;
       if (!monthly) throw new Error("OXIN_MONTHLY_LIMIT");
 
-      return { allowed: true, count: Number(visitor.question_count) } as const;
+      return { allowed: true, count: Number(visitor["question_count"]) } as const;
     });
   } catch (error) {
     if (error instanceof Error && error.message === "OXIN_IP_LIMIT") return { allowed: false, reason: "ip_limit" };
@@ -301,9 +301,17 @@ export const Route = createFileRoute("/api/assistant")({
       },
       POST: async ({ request }) => {
         const origin = request.headers.get("origin");
-        if (origin && new URL(origin).origin !== new URL(request.url).origin) {
-          return json({ error: "invalid_origin" }, 403);
+        if (origin) {
+          try {
+            if (new URL(origin).origin !== new URL(request.url).origin) {
+              return json({ error: "invalid_origin" }, 403);
+            }
+          } catch {
+            return json({ error: "invalid_origin" }, 403);
+          }
         }
+        const contentLength = Number(request.headers.get("content-length") || "0");
+        if (contentLength > 4096) return json({ error: "request_too_large" }, 413);
         if (!configReady()) return json({ error: "not_configured" }, 503);
 
         let body: unknown;
