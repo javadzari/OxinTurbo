@@ -57,13 +57,15 @@ export const Route = createFileRoute("/turbocharger")({
     meta: [
       { title: TITLE },
       { name: "description", content: DESCRIPTION },
-      { name: "keywords", content: "توربو شارژ, توربو شارژ چیست, توربوشارژر, توربو خودرو, انواع توربو شارژ" },
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://oxinturbo.ir/turbocharger" },
       { property: "og:locale", content: "fa_IR" },
+      { property: "og:image", content: "https://s3.sakoostorage.ir/oxinturbo-images/Images/turbo.jpg" },
+      { property: "og:image:alt", content: "نمای نزدیک توربوشارژر خودرو" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: "https://s3.sakoostorage.ir/oxinturbo-images/Images/turbo.jpg" },
     ],
     links: [{ rel: "canonical", href: "https://oxinturbo.ir/turbocharger" }],
     scripts: [
@@ -93,6 +95,55 @@ export const Route = createFileRoute("/turbocharger")({
               { "@type": "ListItem", position: 2, name: "توربو شارژ چیست؟", item: "https://oxinturbo.ir/turbocharger" },
             ],
           },
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: [
+            {
+              "@type": "Question",
+              name: "آیا توربو شارژ باعث افزایش قدرت موتور می‌شود؟",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "توربوشارژر با فشرده‌کردن هوای ورودی، امکان ورود هوای بیشتری به موتور را فراهم می‌کند و در صورت طراحی و تنظیم درست می‌تواند توان خروجی را افزایش دهد.",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "آیا هر صدای سوتی نشانه خرابی توربو است؟",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "خیر. نشتی در مسیر هوای فشرده، اتصالات، شلنگ‌ها یا اجزای دیگر نیز می‌توانند صدا ایجاد کنند. تشخیص به بررسی مسیر هوا و شرایط عملکرد نیاز دارد.",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "آیا می‌توان هر توربوشارژری را روی هر خودرویی نصب کرد؟",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "خیر. انتخاب توربو باید با مشخصات موتور، محدوده دور و فشار کاری، سامانه کنترل و اتصالات خودرو سازگار باشد.",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "برای بررسی دود یا افت قدرت خودرو از کجا شروع کنم؟",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "این نشانه‌ها علت‌های مختلفی دارند و الزاماً به معنی خرابی توربو نیستند. مسیر عیب‌یابی باید از بررسی کد خطا، مسیر هوا، روغن‌رسانی و شرایط موتور شروع شود.",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "بعد از تعمیر یا تعویض توربو چه چیزی باید بررسی شود؟",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "علت خرابی قبلی، سلامت مسیر روغن‌رسانی و برگشت روغن، مسیر هوای ورودی و خروجی و شرایط نصب باید بررسی شوند تا احتمال تکرار آسیب کاهش یابد.",
+              },
+            },
+          ],
         }),
       },
     ],
@@ -237,6 +288,40 @@ function TurbochargerPage() {
               </li>
             ))}
           </ul>
+        </Container>
+      </section>
+
+      <section aria-labelledby="common-questions" className="border-b border-border">
+        <Container className="py-16 sm:py-24">
+          <SectionHeading
+            id="common-questions"
+            code="04"
+            eyebrow="پرسش‌های متداول"
+            title="سؤال‌های رایج دربارهٔ توربو شارژ"
+            lead="پاسخ‌های کوتاه برای شروع شناخت توربوشارژر؛ برای بررسی موردی، راهنمای تخصصی مرتبط را دنبال کنید."
+          />
+          <div className="mt-10 divide-y divide-border border-y border-border">
+            <article className="py-6">
+              <h3 className="text-lg font-bold">آیا توربو شارژ باعث افزایش قدرت موتور می‌شود؟</h3>
+              <p className="mt-2 text-muted-foreground">توربوشارژر با فشرده‌کردن هوای ورودی، امکان ورود هوای بیشتری را فراهم می‌کند و در صورت طراحی و تنظیم درست می‌تواند توان خروجی موتور را افزایش دهد.</p>
+            </article>
+            <article className="py-6">
+              <h3 className="text-lg font-bold">آیا هر صدای سوتی نشانه خرابی توربو است؟</h3>
+              <p className="mt-2 text-muted-foreground">خیر. نشتی در مسیر هوای فشرده، اتصالات و شلنگ‌ها یا اجزای دیگر نیز ممکن است صدا ایجاد کنند. تشخیص درست به بررسی مسیر هوا و شرایط عملکرد نیاز دارد.</p>
+            </article>
+            <article className="py-6">
+              <h3 className="text-lg font-bold">آیا می‌توان هر توربوشارژری را روی هر خودرویی نصب کرد؟</h3>
+              <p className="mt-2 text-muted-foreground">خیر. انتخاب توربو باید با مشخصات موتور، محدودهٔ دور و فشار کاری، سامانهٔ کنترل و اتصالات خودرو سازگار باشد.</p>
+            </article>
+            <article className="py-6">
+              <h3 className="text-lg font-bold">برای بررسی دود یا افت قدرت خودرو از کجا شروع کنم؟</h3>
+              <p className="mt-2 text-muted-foreground">این نشانه‌ها علت‌های مختلفی دارند و الزاماً به معنی خرابی توربو نیستند. مسیر عیب‌یابی باید از بررسی کد خطا، مسیر هوا، روغن‌رسانی و شرایط موتور شروع شود.</p>
+            </article>
+            <article className="py-6">
+              <h3 className="text-lg font-bold">بعد از تعمیر یا تعویض توربو چه چیزی باید بررسی شود؟</h3>
+              <p className="mt-2 text-muted-foreground">علت خرابی قبلی، سلامت مسیر روغن‌رسانی و برگشت روغن، مسیر هوای ورودی و خروجی و شرایط نصب باید بررسی شوند تا احتمال تکرار آسیب کاهش یابد.</p>
+            </article>
+          </div>
         </Container>
       </section>
 
