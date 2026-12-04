@@ -128,7 +128,7 @@ function TurbochargerLearningSections() {
         <Container className="py-16 sm:py-24">
           <SectionHeading
             id="turbo-flow"
-            code="02"
+            code="03"
             eyebrow="از اگزوز تا هوای ورودی"
             title="توربو شارژ چگونه کار می‌کند؟"
             lead="توربوشارژر از انرژی گاز خروجی موتور برای فشرده‌کردن هوای ورودی استفاده می‌کند. مسیر کلی عملکرد آن را می‌توان در چهار مرحله دید."
@@ -153,7 +153,7 @@ function TurbochargerLearningSections() {
         <Container className="py-16 sm:py-24">
           <SectionHeading
             id="turbo-parts"
-            code="03"
+            code="04"
             eyebrow="شناخت اجزای اصلی"
             title="قطعات اصلی توربوشارژر"
             lead="شناخت وظیفهٔ هر بخش کمک می‌کند هنگام بررسی صدا، نشتی، افت فشار یا آسیب مکانیکی، مسیر عیب‌یابی دقیق‌تر انتخاب شود."
@@ -177,7 +177,7 @@ function TurbochargerLearningSections() {
         <Container className="py-16 sm:py-24">
           <SectionHeading
             id="turbo-types"
-            code="04"
+            code="05"
             eyebrow="طراحی و فناوری"
             title="انواع توربو شارژ و تفاوت آن‌ها"
             lead="توربوشارژرها از نظر روش کنترل فشار، شکل پوسته و آرایش سامانه با هم تفاوت دارند. بعضی از این دسته‌بندی‌ها می‌توانند در یک مجموعه هم‌زمان وجود داشته باشند."
@@ -200,7 +200,7 @@ function TurbochargerLearningSections() {
         <Container className="py-16 sm:py-24">
           <SectionHeading
             id="turbo-symptoms"
-            code="05"
+            code="06"
             eyebrow="نشانه‌ها به‌تنهایی تشخیص نیستند"
             title="علائم خرابی توربو شارژ چیست؟"
             lead="دود، افت شتاب، صدای غیرعادی و نشتی روغن می‌توانند دلایل مختلفی داشته باشند. پیش از تعویض توربو باید علت‌های بیرونی و مرتبط با موتور هم بررسی شوند."
@@ -224,7 +224,7 @@ function TurbochargerLearningSections() {
         <Container className="py-16 sm:py-24">
           <SectionHeading
             id="turbo-causes"
-            code="06"
+            code="07"
             eyebrow="ریشه‌یابی پیش از تعویض"
             title="مهم‌ترین علت‌های خرابی توربوشارژر"
             lead="خرابی توربو همیشه از خود قطعه شروع نمی‌شود. پیدا کردن علت اولیه، بخش مهمی از تعمیر اصولی و جلوگیری از تکرار آسیب است."
@@ -250,7 +250,7 @@ function TurbochargerLearningSections() {
             <div>
               <SectionHeading
                 id="turbo-diagnosis"
-                code="07"
+                code="08"
                 eyebrow="ترتیب بررسی"
                 title="عیب‌یابی توربو شارژ از کجا شروع می‌شود؟"
                 lead="روش بررسی باید با نشانه و نوع سامانهٔ توربو هماهنگ باشد؛ تعویض قطعه صرفاً بر اساس یک صدا یا کد خطا تصمیم مطمئنی نیست."
@@ -267,7 +267,7 @@ function TurbochargerLearningSections() {
             <div>
               <SectionHeading
                 id="turbo-selection"
-                code="08"
+                code="09"
                 eyebrow="سازگاری قطعه"
                 title="برای انتخاب توربو شارژ چه چیزهایی مهم است؟"
                 lead="انتخاب قطعه باید بر پایهٔ مشخصات دقیق خودرو و شماره فنی انجام شود؛ شباهت ظاهری یا بزرگ‌تر بودن توربو معیار کافی نیست."
@@ -292,7 +292,7 @@ function TurbochargerLearningSections() {
         <Container className="py-16 sm:py-24">
           <SectionHeading
             id="turbo-price"
-            code="09"
+            code="10"
             eyebrow="خرید و استعلام"
             title="قیمت توربو شارژ به چه عواملی بستگی دارد؟"
             lead="برای اعلام قیمت قابل اتکا، ابتدا باید خودرو و شماره فنی قطعه مشخص شود. قیمت یک مدل را نمی‌توان به همهٔ توربوها تعمیم داد."
@@ -437,7 +437,7 @@ function TurbochargerPage() {
         <Container className="py-16 sm:py-24">
           <SectionHeading
             id="directory"
-            code="03"
+            code="11"
             eyebrow="راهنمای اکسین‌توربو"
             title="از اینجا مسیر تخصصی خود را انتخاب کنید"
             lead="به‌جای تکرار مطالب در یک صفحه، هر موضوع را در راهنمای تخصصی خودش دنبال کنید."
@@ -469,7 +469,7 @@ function TurbochargerPage() {
         <Container className="py-16 sm:py-24">
           <SectionHeading
             id="common-questions"
-            code="04"
+            code="12"
             eyebrow="پرسش‌های متداول"
             title="سؤال‌های رایج دربارهٔ توربو شارژ"
             lead="پاسخ‌های کوتاه برای شروع شناخت توربوشارژر؛ برای بررسی موردی، راهنمای تخصصی مرتبط را دنبال کنید."
