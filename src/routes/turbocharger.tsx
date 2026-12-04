@@ -59,10 +59,16 @@ export const Route = createFileRoute("/turbocharger")({
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://oxinturbo.ir/turbocharger" },
       { property: "og:locale", content: "fa_IR" },
-      {\n        property: "og:image",\n        content: "https://s3.sakoostorage.ir/oxinturbo-images/Images/turbo.jpg",\n      },
+      {
+        property: "og:image",
+        content: "https://s3.sakoostorage.ir/oxinturbo-images/Images/turbo.jpg",
+      },
       { property: "og:image:alt", content: "نمای نزدیک توربوشارژر خودرو" },
       { name: "twitter:card", content: "summary_large_image" },
-      {\n        name: "twitter:image",\n        content: "https://s3.sakoostorage.ir/oxinturbo-images/Images/turbo.jpg",\n      },
+      {
+        name: "twitter:image",
+        content: "https://s3.sakoostorage.ir/oxinturbo-images/Images/turbo.jpg",
+      },
     ],
     links: [{ rel: "canonical", href: "https://oxinturbo.ir/turbocharger" }],
     scripts: [
@@ -89,7 +95,12 @@ export const Route = createFileRoute("/turbocharger")({
             "@type": "BreadcrumbList",
             itemListElement: [
               { "@type": "ListItem", position: 1, name: "خانه", item: "https://oxinturbo.ir/" },
-              {\n                "@type": "ListItem",\n                position: 2,\n                name: "توربو شارژ چیست؟",\n                item: "https://oxinturbo.ir/turbocharger",\n              },
+              {
+                "@type": "ListItem",
+                position: 2,
+                name: "توربو شارژ چیست؟",
+                item: "https://oxinturbo.ir/turbocharger",
+              },
             ],
           },
         }),
@@ -226,7 +237,10 @@ function TurbochargerPage() {
                 انتخاب توربو به مشخصات موتور، محدودهٔ عملکرد، سامانهٔ کنترل و سازگاری اتصالات بستگی
                 دارد. شباهت ظاهری یا ابعاد به‌تنهایی معیار انتخاب نیست.
               </p>
-              <Link\n                to="/turbo-selector"\n                className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary"\n              >
+              <Link
+                to="/turbo-selector"
+                className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary"
+              >
                 بررسی انتخاب توربو <ArrowLeft aria-hidden="true" className="size-4" />
               </Link>
             </article>
@@ -237,7 +251,10 @@ function TurbochargerPage() {
                 دود، افت شتاب، صدای سوت یا کد خطا ممکن است از مسیر هوا، روغن، اگزوز، سنسورها یا خود
                 موتور ناشی شود. تشخیص باید مرحله‌به‌مرحله انجام شود.
               </p>
-              <Link\n                to="/troubleshooting"\n                className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary"\n              >
+              <Link
+                to="/troubleshooting"
+                className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary"
+              >
                 ورود به راهنمای عیب‌یابی <ArrowLeft aria-hidden="true" className="size-4" />
               </Link>
             </article>
@@ -248,7 +265,10 @@ function TurbochargerPage() {
                 پیش از نصب قطعهٔ جایگزین باید علت آسیب قبلی و وضعیت روغن‌رسانی، مسیر هوا و سامانهٔ
                 کنترل بررسی شود؛ وگرنه احتمال تکرار ایراد باقی می‌ماند.
               </p>
-              <Link\n                to="/installation"\n                className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary"\n              >
+              <Link
+                to="/installation"
+                className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary"
+              >
                 مراحل نصب اصولی <ArrowLeft aria-hidden="true" className="size-4" />
               </Link>
             </article>
@@ -300,23 +320,44 @@ function TurbochargerPage() {
           <div className="mt-10 divide-y divide-border border-y border-border">
             <article className="py-6">
               <h3 className="text-lg font-bold">آیا توربو شارژ باعث افزایش قدرت موتور می‌شود؟</h3>
-              <p className="mt-2 text-muted-foreground">\n                توربوشارژر با فشرده‌کردن هوای ورودی، امکان ورود هوای بیشتری را فراهم می‌کند و در\n                صورت طراحی و تنظیم درست می‌تواند توان خروجی موتور را افزایش دهد.\n              </p>
+              <p className="mt-2 text-muted-foreground">
+                توربوشارژر با فشرده‌کردن هوای ورودی، امکان ورود هوای بیشتری را فراهم می‌کند و در
+                صورت طراحی و تنظیم درست می‌تواند توان خروجی موتور را افزایش دهد.
+              </p>
             </article>
             <article className="py-6">
               <h3 className="text-lg font-bold">آیا هر صدای سوتی نشانه خرابی توربو است؟</h3>
-              <p className="mt-2 text-muted-foreground">\n                خیر. نشتی در مسیر هوای فشرده، اتصالات و شلنگ‌ها یا اجزای دیگر نیز ممکن است صدا ایجاد\n                کنند. تشخیص درست به بررسی مسیر هوا و شرایط عملکرد نیاز دارد.\n              </p>
+              <p className="mt-2 text-muted-foreground">
+                خیر. نشتی در مسیر هوای فشرده، اتصالات و شلنگ‌ها یا اجزای دیگر نیز ممکن است صدا ایجاد
+                کنند. تشخیص درست به بررسی مسیر هوا و شرایط عملکرد نیاز دارد.
+              </p>
             </article>
             <article className="py-6">
-              <h3 className="text-lg font-bold">\n                آیا می‌توان هر توربوشارژری را روی هر خودرویی نصب کرد؟\n              </h3>
-              <p className="mt-2 text-muted-foreground">\n                خیر. انتخاب توربو باید با مشخصات موتور، محدودهٔ دور و فشار کاری، سامانهٔ کنترل و\n                اتصالات خودرو سازگار باشد.\n              </p>
+              <h3 className="text-lg font-bold">
+                آیا می‌توان هر توربوشارژری را روی هر خودرویی نصب کرد؟
+              </h3>
+              <p className="mt-2 text-muted-foreground">
+                خیر. انتخاب توربو باید با مشخصات موتور، محدودهٔ دور و فشار کاری، سامانهٔ کنترل و
+                اتصالات خودرو سازگار باشد.
+              </p>
             </article>
             <article className="py-6">
-              <h3 className="text-lg font-bold">\n                برای بررسی دود یا افت قدرت خودرو از کجا شروع کنم؟\n              </h3>
-              <p className="mt-2 text-muted-foreground">\n                این نشانه‌ها علت‌های مختلفی دارند و الزاماً به معنی خرابی توربو نیستند. مسیر عیب‌یابی\n                باید از بررسی کد خطا، مسیر هوا، روغن‌رسانی و شرایط موتور شروع شود.\n              </p>
+              <h3 className="text-lg font-bold">
+                برای بررسی دود یا افت قدرت خودرو از کجا شروع کنم؟
+              </h3>
+              <p className="mt-2 text-muted-foreground">
+                این نشانه‌ها علت‌های مختلفی دارند و الزاماً به معنی خرابی توربو نیستند. مسیر عیب‌یابی
+                باید از بررسی کد خطا، مسیر هوا، روغن‌رسانی و شرایط موتور شروع شود.
+              </p>
             </article>
             <article className="py-6">
-              <h3 className="text-lg font-bold">\n                بعد از تعمیر یا تعویض توربو چه چیزی باید بررسی شود؟\n              </h3>
-              <p className="mt-2 text-muted-foreground">\n                علت خرابی قبلی، سلامت مسیر روغن‌رسانی و برگشت روغن، مسیر هوای ورودی و خروجی و شرایط\n                نصب باید بررسی شوند تا احتمال تکرار آسیب کاهش یابد.\n              </p>
+              <h3 className="text-lg font-bold">
+                بعد از تعمیر یا تعویض توربو چه چیزی باید بررسی شود؟
+              </h3>
+              <p className="mt-2 text-muted-foreground">
+                علت خرابی قبلی، سلامت مسیر روغن‌رسانی و برگشت روغن، مسیر هوای ورودی و خروجی و شرایط
+                نصب باید بررسی شوند تا احتمال تکرار آسیب کاهش یابد.
+              </p>
             </article>
           </div>
         </Container>
