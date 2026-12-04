@@ -90,7 +90,7 @@ function RepairGallery() {
                         <span className="mt-3 text-xs font-semibold text-muted-foreground">
                           {label}
                         </span>
-                        <span className="mt-1 text-[11px] text-muted-foreground">
+                        <span className="mt-1 text-xs text-muted-foreground">
                           در انتظار تصویر واقعی
                         </span>
                       </div>
