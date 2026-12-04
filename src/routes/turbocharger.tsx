@@ -2,11 +2,12 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 
 import { Photo } from "@/components/site/Photo";
+import { TURBOCHARGER_PILLAR } from "@/lib/content";
 import { ContactBand, Container, PageHeader, SectionHeading } from "@/components/site/parts";
 
-const TITLE = "توربو شارژ چیست؟ آشنایی با توربوشارژر | اکسین‌توربو";
+const TITLE = "توربو شارژ چیست؟ عملکرد، انواع و خرابی | اکسین‌توربو";
 const DESCRIPTION =
-  "توربو شارژ چیست و چه کاری در موتور انجام می‌دهد؟ با تعریف ساده توربوشارژر، کاربرد آن و مسیرهای تخصصی شناخت انواع توربو، عیب‌یابی و انتخاب توربو در اکسین‌توربو آشنا شوید.";
+  "توربو شارژ چیست و چگونه کار می‌کند؟ اجزای توربوشارژر، انواع توربو، علائم خرابی، عیب‌یابی، انتخاب و عوامل مؤثر بر قیمت را بخوانید.";
 
 const DESTINATIONS = [
   {
@@ -108,54 +109,241 @@ export const Route = createFileRoute("/turbocharger")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "FAQPage",
-          mainEntity: [
-            {
-              "@type": "Question",
-              name: "آیا توربو شارژ باعث افزایش قدرت موتور می‌شود؟",
-              acceptedAnswer: {
-                "@type": "Answer",
-                text: "توربوشارژر با فشرده‌کردن هوای ورودی، امکان ورود هوای بیشتری به موتور را فراهم می‌کند و در صورت طراحی و تنظیم درست می‌تواند توان خروجی را افزایش دهد.",
-              },
-            },
-            {
-              "@type": "Question",
-              name: "آیا هر صدای سوتی نشانه خرابی توربو است؟",
-              acceptedAnswer: {
-                "@type": "Answer",
-                text: "خیر. نشتی در مسیر هوای فشرده، اتصالات، شلنگ‌ها یا اجزای دیگر نیز می‌توانند صدا ایجاد کنند. تشخیص به بررسی مسیر هوا و شرایط عملکرد نیاز دارد.",
-              },
-            },
-            {
-              "@type": "Question",
-              name: "آیا می‌توان هر توربوشارژری را روی هر خودرویی نصب کرد؟",
-              acceptedAnswer: {
-                "@type": "Answer",
-                text: "خیر. انتخاب توربو باید با مشخصات موتور، محدوده دور و فشار کاری، سامانه کنترل و اتصالات خودرو سازگار باشد.",
-              },
-            },
-            {
-              "@type": "Question",
-              name: "برای بررسی دود یا افت قدرت خودرو از کجا شروع کنم؟",
-              acceptedAnswer: {
-                "@type": "Answer",
-                text: "این نشانه‌ها علت‌های مختلفی دارند و الزاماً به معنی خرابی توربو نیستند. مسیر عیب‌یابی باید از بررسی کد خطا، مسیر هوا، روغن‌رسانی و شرایط موتور شروع شود.",
-              },
-            },
-            {
-              "@type": "Question",
-              name: "بعد از تعمیر یا تعویض توربو چه چیزی باید بررسی شود؟",
-              acceptedAnswer: {
-                "@type": "Answer",
-                text: "علت خرابی قبلی، سلامت مسیر روغن‌رسانی و برگشت روغن، مسیر هوای ورودی و خروجی و شرایط نصب باید بررسی شوند تا احتمال تکرار آسیب کاهش یابد.",
-              },
-            },
-          ],
+          mainEntity: TURBOCHARGER_PILLAR.faqs.map(({ q, a }) => ({
+            "@type": "Question",
+            name: q,
+            acceptedAnswer: { "@type": "Answer", text: a },
+          })),
         }),
       },
     ],
   }),
   component: TurbochargerPage,
 });
+
+function TurbochargerLearningSections() {
+  return (
+    <>
+      <section aria-labelledby="turbo-flow" className="border-b border-border">
+        <Container className="py-16 sm:py-24">
+          <SectionHeading
+            id="turbo-flow"
+            code="03"
+            eyebrow="از اگزوز تا هوای ورودی"
+            title="توربو شارژ چگونه کار می‌کند؟"
+            lead="توربوشارژر از انرژی گاز خروجی موتور برای فشرده‌کردن هوای ورودی استفاده می‌کند. مسیر کلی عملکرد آن را می‌توان در چهار مرحله دید."
+          />
+          <ol className="mt-10 grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+            {TURBOCHARGER_PILLAR.flow.map((item, index) => (
+              <li key={item.title} className="bg-background p-6">
+                <span className="tech text-xs text-primary">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <h3 className="mt-4 text-lg font-extrabold">{item.title}</h3>
+                <p className="mt-3 text-sm leading-7 text-muted-foreground">{item.text}</p>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-5 max-w-4xl text-sm leading-7 text-muted-foreground">
+            مقدار هوای بیشتر به‌تنهایی تضمین‌کنندهٔ توان یا مصرف مشخصی نیست؛ نتیجه به طراحی موتور،
+            سوخت‌رسانی، خنک‌کاری، کالیبراسیون و شرایط کارکرد خودرو بستگی دارد.
+          </p>
+        </Container>
+      </section>
+
+      <section aria-labelledby="turbo-parts" className="sheet">
+        <Container className="py-16 sm:py-24">
+          <SectionHeading
+            id="turbo-parts"
+            code="04"
+            eyebrow="شناخت اجزای اصلی"
+            title="قطعات اصلی توربوشارژر"
+            lead="شناخت وظیفهٔ هر بخش کمک می‌کند هنگام بررسی صدا، نشتی، افت فشار یا آسیب مکانیکی، مسیر عیب‌یابی دقیق‌تر انتخاب شود."
+          />
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {TURBOCHARGER_PILLAR.parts.map((item, index) => (
+              <article key={item.name} className="border border-border bg-card p-6">
+                <span className="tech text-xs text-primary">
+                  {String(index + 1).padStart(2, "0")} / PART
+                </span>
+                <h3 className="mt-3 text-lg font-extrabold">{item.name}</h3>
+                <p className="mt-3 text-sm leading-7 text-muted-foreground">{item.role}</p>
+              </article>
+            ))}
+          </div>
+          <Link
+            to="/guide"
+            className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-primary"
+          >
+            مشاهدهٔ راهنمای فنی و اجزای توربو <ArrowLeft aria-hidden="true" className="size-4" />
+          </Link>
+        </Container>
+      </section>
+
+      <section aria-labelledby="turbo-types" className="border-b border-border">
+        <Container className="py-16 sm:py-24">
+          <SectionHeading
+            id="turbo-types"
+            code="05"
+            eyebrow="طراحی و فناوری"
+            title="انواع توربو شارژ و تفاوت آن‌ها"
+            lead="توربوشارژرها از نظر روش کنترل فشار، شکل پوسته و آرایش سامانه با هم تفاوت دارند. بعضی از این دسته‌بندی‌ها می‌توانند در یک مجموعه هم‌زمان وجود داشته باشند."
+          />
+          <div className="mt-10 grid gap-4 sm:grid-cols-2">
+            {TURBOCHARGER_PILLAR.types.map((item) => (
+              <article key={item.title} className="border border-border bg-card p-6">
+                <h3 className="text-lg font-extrabold">{item.title}</h3>
+                <p className="mt-3 text-sm leading-7 text-muted-foreground">{item.text}</p>
+                <Link
+                  to={item.href}
+                  className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary"
+                >
+                  مقایسهٔ فناوری‌ها <ArrowLeft aria-hidden="true" className="size-4" />
+                </Link>
+              </article>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      <section aria-labelledby="turbo-symptoms" className="sheet">
+        <Container className="py-16 sm:py-24">
+          <SectionHeading
+            id="turbo-symptoms"
+            code="06"
+            eyebrow="نشانه‌ها به‌تنهایی تشخیص نیستند"
+            title="علائم خرابی توربو شارژ چیست؟"
+            lead="دود، افت شتاب، صدای غیرعادی و نشتی روغن می‌توانند دلایل مختلفی داشته باشند. پیش از تعویض توربو باید علت‌های بیرونی و مرتبط با موتور هم بررسی شوند."
+          />
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {TURBOCHARGER_PILLAR.symptoms.map((item, index) => (
+              <article key={item.title} className="border border-border bg-background p-6">
+                <span className="tech text-xs text-primary">
+                  SYMPTOM / {String(index + 1).padStart(2, "0")}
+                </span>
+                <h3 className="mt-3 text-lg font-extrabold">{item.title}</h3>
+                <p className="mt-3 text-sm leading-7 text-muted-foreground">{item.text}</p>
+              </article>
+            ))}
+          </div>
+          <Link
+            to="/troubleshooting"
+            className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-primary"
+          >
+            مشاهدهٔ راهنمای مرحله‌به‌مرحلهٔ عیب‌یابی{" "}
+            <ArrowLeft aria-hidden="true" className="size-4" />
+          </Link>
+        </Container>
+      </section>
+
+      <section aria-labelledby="turbo-causes" className="border-b border-border">
+        <Container className="py-16 sm:py-24">
+          <SectionHeading
+            id="turbo-causes"
+            code="07"
+            eyebrow="ریشه‌یابی پیش از تعویض"
+            title="مهم‌ترین علت‌های خرابی توربوشارژر"
+            lead="خرابی توربو همیشه از خود قطعه شروع نمی‌شود. پیدا کردن علت اولیه، بخش مهمی از تعمیر اصولی و جلوگیری از تکرار آسیب است."
+          />
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {TURBOCHARGER_PILLAR.failureCauses.map((item, index) => (
+              <article key={item.title} className="border border-border bg-card p-6">
+                <span className="tech text-xs text-primary">
+                  CAUSE / {String(index + 1).padStart(2, "0")}
+                </span>
+                <h3 className="mt-3 text-lg font-extrabold">{item.title}</h3>
+                <p className="mt-3 text-sm leading-7 text-muted-foreground">{item.text}</p>
+              </article>
+            ))}
+          </div>
+          <Link
+            to="/turbo-diagnostics-library"
+            className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-primary"
+          >
+            بررسی اطلس خرابی‌ها و نمونه‌های واقعی{" "}
+            <ArrowLeft aria-hidden="true" className="size-4" />
+          </Link>
+        </Container>
+      </section>
+
+      <section aria-labelledby="turbo-diagnosis" className="sheet">
+        <Container className="py-16 sm:py-24">
+          <div className="grid gap-12 lg:grid-cols-2">
+            <div>
+              <SectionHeading
+                id="turbo-diagnosis"
+                code="08"
+                eyebrow="ترتیب بررسی"
+                title="عیب‌یابی توربو شارژ از کجا شروع می‌شود؟"
+                lead="روش بررسی باید با نشانه و نوع سامانهٔ توربو هماهنگ باشد؛ تعویض قطعه صرفاً بر اساس یک صدا یا کد خطا تصمیم مطمئنی نیست."
+              />
+              <ol className="mt-7 space-y-4">
+                {TURBOCHARGER_PILLAR.diagnosis.map((step, index) => (
+                  <li key={step} className="flex gap-4 border-b border-border pb-4">
+                    <span className="tech text-sm text-primary">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <p className="text-sm leading-7 text-muted-foreground">{step}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <div>
+              <SectionHeading
+                id="turbo-selection"
+                code="09"
+                eyebrow="سازگاری قطعه"
+                title="برای انتخاب توربو شارژ چه چیزهایی مهم است؟"
+                lead="انتخاب قطعه باید بر پایهٔ مشخصات دقیق خودرو و شماره فنی انجام شود؛ شباهت ظاهری یا بزرگ‌تر بودن توربو معیار کافی نیست."
+              />
+              <div className="mt-7 space-y-4">
+                {TURBOCHARGER_PILLAR.selection.map((item, index) => (
+                  <article key={item.title} className="border-b border-border pb-4">
+                    <h3 className="font-bold">{item.title}</h3>
+                    <p className="mt-2 text-sm leading-7 text-muted-foreground">{item.text}</p>
+                  </article>
+                ))}
+              </div>
+              <Link
+                to="/turbo-selector"
+                className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary"
+              >
+                ورود به دستیار انتخاب توربو <ArrowLeft aria-hidden="true" className="size-4" />
+              </Link>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      <section aria-labelledby="turbo-price" className="border-b border-border">
+        <Container className="py-16 sm:py-24">
+          <SectionHeading
+            id="turbo-price"
+            code="10"
+            eyebrow="خرید و استعلام"
+            title="قیمت توربو شارژ به چه عواملی بستگی دارد؟"
+            lead="برای اعلام قیمت قابل اتکا، ابتدا باید خودرو و شماره فنی قطعه مشخص شود. قیمت یک مدل را نمی‌توان به همهٔ توربوها تعمیم داد."
+          />
+          <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {TURBOCHARGER_PILLAR.priceFactors.map((item) => (
+              <li
+                key={item}
+                className="border border-border bg-card p-5 text-sm leading-7 text-muted-foreground"
+              >
+                {item}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 max-w-4xl text-sm leading-7 text-muted-foreground">
+            برای استعلام، مدل خودرو، کد موتور و در صورت امکان عکس پلاک یا شماره فنی توربو را ارسال
+            کنید. بدون این اطلاعات ممکن است قطعهٔ مشابه از نظر ظاهری با نمونهٔ سازگار تفاوت داشته
+            باشد.
+          </p>
+        </Container>
+      </section>
+    </>
+  );
+}
 
 function TurbochargerPage() {
   return (
@@ -274,11 +462,13 @@ function TurbochargerPage() {
         </Container>
       </section>
 
+      <TurbochargerLearningSections />
+
       <section aria-labelledby="directory" className="sheet">
         <Container className="py-16 sm:py-24">
           <SectionHeading
             id="directory"
-            code="03"
+            code="11"
             eyebrow="راهنمای اکسین‌توربو"
             title="از اینجا مسیر تخصصی خود را انتخاب کنید"
             lead="به‌جای تکرار مطالب در یک صفحه، هر موضوع را در راهنمای تخصصی خودش دنبال کنید."
@@ -310,53 +500,18 @@ function TurbochargerPage() {
         <Container className="py-16 sm:py-24">
           <SectionHeading
             id="common-questions"
-            code="04"
+            code="12"
             eyebrow="پرسش‌های متداول"
             title="سؤال‌های رایج دربارهٔ توربو شارژ"
             lead="پاسخ‌های کوتاه برای شروع شناخت توربوشارژر؛ برای بررسی موردی، راهنمای تخصصی مرتبط را دنبال کنید."
           />
           <div className="mt-10 divide-y divide-border border-y border-border">
-            <article className="py-6">
-              <h3 className="text-lg font-bold">آیا توربو شارژ باعث افزایش قدرت موتور می‌شود؟</h3>
-              <p className="mt-2 text-muted-foreground">
-                توربوشارژر با فشرده‌کردن هوای ورودی، امکان ورود هوای بیشتری را فراهم می‌کند و در
-                صورت طراحی و تنظیم درست می‌تواند توان خروجی موتور را افزایش دهد.
-              </p>
-            </article>
-            <article className="py-6">
-              <h3 className="text-lg font-bold">آیا هر صدای سوتی نشانه خرابی توربو است؟</h3>
-              <p className="mt-2 text-muted-foreground">
-                خیر. نشتی در مسیر هوای فشرده، اتصالات و شلنگ‌ها یا اجزای دیگر نیز ممکن است صدا ایجاد
-                کنند. تشخیص درست به بررسی مسیر هوا و شرایط عملکرد نیاز دارد.
-              </p>
-            </article>
-            <article className="py-6">
-              <h3 className="text-lg font-bold">
-                آیا می‌توان هر توربوشارژری را روی هر خودرویی نصب کرد؟
-              </h3>
-              <p className="mt-2 text-muted-foreground">
-                خیر. انتخاب توربو باید با مشخصات موتور، محدودهٔ دور و فشار کاری، سامانهٔ کنترل و
-                اتصالات خودرو سازگار باشد.
-              </p>
-            </article>
-            <article className="py-6">
-              <h3 className="text-lg font-bold">
-                برای بررسی دود یا افت قدرت خودرو از کجا شروع کنم؟
-              </h3>
-              <p className="mt-2 text-muted-foreground">
-                این نشانه‌ها علت‌های مختلفی دارند و الزاماً به معنی خرابی توربو نیستند. مسیر عیب‌یابی
-                باید از بررسی کد خطا، مسیر هوا، روغن‌رسانی و شرایط موتور شروع شود.
-              </p>
-            </article>
-            <article className="py-6">
-              <h3 className="text-lg font-bold">
-                بعد از تعمیر یا تعویض توربو چه چیزی باید بررسی شود؟
-              </h3>
-              <p className="mt-2 text-muted-foreground">
-                علت خرابی قبلی، سلامت مسیر روغن‌رسانی و برگشت روغن، مسیر هوای ورودی و خروجی و شرایط
-                نصب باید بررسی شوند تا احتمال تکرار آسیب کاهش یابد.
-              </p>
-            </article>
+            {TURBOCHARGER_PILLAR.faqs.map((item) => (
+              <article key={item.q} className="py-6">
+                <h3 className="text-lg font-bold">{item.q}</h3>
+                <p className="mt-2 text-muted-foreground">{item.a}</p>
+              </article>
+            ))}
           </div>
         </Container>
       </section>
