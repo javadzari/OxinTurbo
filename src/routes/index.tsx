@@ -90,7 +90,7 @@ function Home() {
           priority
           alt="نمای نزدیک چرخ کمپرسور و پوستهٔ ماشین‌کاری‌شدهٔ توربوشارژر با نور نارنجی از پشت"
           sizes="100vw"
-          className="block h-64 w-full object-cover object-[74%_50%] sm:h-96 lg:absolute lg:inset-0 lg:-z-20 lg:h-full lg:translate-x-[12%] lg:object-right"
+          className="block h-64 w-full object-cover object-[74%_50%] sm:h-96 lg:absolute lg:inset-0 lg:-z-20 lg:h-full lg:translate-x-0 lg:object-[60%_50%]"
         />
         <div
           aria-hidden="true"
