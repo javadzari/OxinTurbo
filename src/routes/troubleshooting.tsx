@@ -117,7 +117,7 @@ function Page() {
                   </div>
                 </div>
                 <p className="flex items-start gap-4 border-t border-border bg-background px-6 py-5 text-[15px] sm:px-8">
-                  <span className="tech mt-1 shrink-0 border border-primary px-1.5 text-[10px] leading-5 text-primary">
+                  <span className="tech mt-1 shrink-0 border border-primary px-1.5 text-xs leading-5 text-primary">
                     NEXT
                   </span>
                   <span>
