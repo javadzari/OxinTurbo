@@ -7,7 +7,7 @@ import { ContactBand, Container, PageHeader, SectionHeading } from "@/components
 
 const TITLE = "توربو شارژ چیست؟ عملکرد، انواع و خرابی | اکسین‌توربو";
 const DESCRIPTION =
-  "توربو شارژ چیست و چگونه کار می‌کند؟ اجزای توربوشارژر، انواع توربو، علائم خرابی، عیب‌یابی، انتخاب و عوامل مؤثر بر قیمت را بخوانید.";
+  "راهنمای جامع توربو شارژ: عملکرد، انواع، اجزا، علائم خرابی، علت روغن‌ریزی، تفاوت توربو دیزل و بنزینی، تعمیر یا تعویض و قیمت.";
 
 const DESTINATIONS = [
   {
@@ -338,6 +338,128 @@ function TurbochargerLearningSections() {
             برای استعلام، مدل خودرو، کد موتور و در صورت امکان عکس پلاک یا شماره فنی توربو را ارسال
             کنید. بدون این اطلاعات ممکن است قطعهٔ مشابه از نظر ظاهری با نمونهٔ سازگار تفاوت داشته
             باشد.
+          </p>
+        </Container>
+      </section>
+
+      <section aria-labelledby="turbo-oil-leak" className="sheet">
+        <Container className="py-16 sm:py-24">
+          <SectionHeading
+            id="turbo-oil-leak"
+            code="11"
+            eyebrow="تشخیص پیش از تعویض"
+            title="علت روغن‌ریزی توربو شارژ چیست؟"
+            lead="مشاهدهٔ روغن در ورودی هوا یا اطراف توربو به‌تنهایی خرابی مجموعه را ثابت نمی‌کند. وضعیت فشار کارتل، مسیر برگشت روغن و شرایط موتور باید در کنار خود توربوشارژر بررسی شوند."
+          />
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {TURBOCHARGER_PILLAR.oilLeakCauses.map((item, index) => (
+              <article key={item.title} className="border border-border bg-card p-6">
+                <span className="tech text-xs text-primary">OIL CHECK / {String(index + 1).padStart(2, "0")}</span>
+                <h3 className="mt-3 text-lg font-extrabold">{item.title}</h3>
+                <p className="mt-3 text-sm leading-7 text-muted-foreground">{item.text}</p>
+              </article>
+            ))}
+          </div>
+          <div className="mt-8 border border-border bg-background p-6 sm:p-8">
+            <h3 className="text-lg font-extrabold">ترتیب بررسی روغن‌ریزی</h3>
+            <ol className="mt-4 grid gap-3 sm:grid-cols-2">
+              {TURBOCHARGER_PILLAR.oilLeakChecks.map((item, index) => (
+                <li key={item} className="flex gap-3 text-sm leading-7 text-muted-foreground">
+                  <span className="tech text-primary">{String(index + 1).padStart(2, "0")}</span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <p className="mt-5 max-w-4xl text-sm leading-7 text-muted-foreground">
+            در بسیاری از توربوشارژرها آب‌بندی روغن مانند یک کاسه‌نمد معمولی عمل نمی‌کند و به طراحی مجموعه و اختلاف فشار وابسته است. بنابراین تشخیص باید بر اساس دستورالعمل همان مدل و بررسی کامل موتور انجام شود.
+          </p>
+        </Container>
+      </section>
+
+      <section aria-labelledby="turbo-diesel-petrol" className="border-b border-border">
+        <Container className="py-16 sm:py-24">
+          <SectionHeading
+            id="turbo-diesel-petrol"
+            code="12"
+            eyebrow="کاربرد و کالیبراسیون"
+            title="تفاوت توربو دیزل و بنزینی چیست؟"
+            lead="تفاوت اصلی فقط در ظاهر توربو نیست؛ شرایط احتراق، دمای گاز خروجی، محدودهٔ دور موتور، فشار موردنیاز و راهبرد کنترل موتور در انتخاب و تنظیم مجموعه اثر دارند."
+          />
+          <div className="mt-10 grid gap-4 md:grid-cols-2">
+            {TURBOCHARGER_PILLAR.dieselPetrolDifferences.map((item) => (
+              <article key={item.title} className="border border-border bg-card p-6 sm:p-8">
+                <h3 className="text-xl font-extrabold">{item.title}</h3>
+                <ul className="mt-5 space-y-3">
+                  {item.points.map((point) => (
+                    <li key={point} className="flex gap-3 text-sm leading-7 text-muted-foreground">
+                      <span className="mt-2 size-1.5 shrink-0 rounded-full bg-primary" />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+          <p className="mt-6 max-w-4xl text-sm leading-7 text-muted-foreground">
+            این تفاوت‌ها مطلق نیستند و طراحی هر موتور می‌تواند استثنا داشته باشد. توربو را صرفاً به دلیل شباهت ظاهری یا دیزلی/بنزینی بودن خودرو جایگزین نکنید؛ شماره فنی، نقشهٔ کمپرسور، نوع عملگر، اتصالات و کالیبراسیون باید با کاربرد دقیق تطبیق داده شوند.
+          </p>
+        </Container>
+      </section>
+
+      <section aria-labelledby="turbo-repair-or-replace" className="sheet">
+        <Container className="py-16 sm:py-24">
+          <SectionHeading
+            id="turbo-repair-or-replace"
+            code="13"
+            eyebrow="تصمیم بر پایهٔ بازرسی"
+            title="تعمیر یا تعویض توربو؛ کدام بهتر است؟"
+            lead="هیچ پاسخ یکسانی برای همهٔ خرابی‌ها وجود ندارد. انتخاب درست پس از بازدید قطعه، بررسی علت آسیب و ارزیابی امکان تعمیر استاندارد مشخص می‌شود."
+          />
+          <div className="mt-10 grid gap-4 md:grid-cols-2">
+            {TURBOCHARGER_PILLAR.repairOrReplace.map((item) => (
+              <article key={item.title} className="border border-border bg-background p-6 sm:p-8">
+                <h3 className="text-lg font-extrabold">{item.title}</h3>
+                <p className="mt-3 text-sm leading-7 text-muted-foreground">{item.text}</p>
+              </article>
+            ))}
+          </div>
+          <div className="mt-8 border border-border bg-card p-6 sm:p-8">
+            <h3 className="text-lg font-extrabold">پیش از نصب توربوی تعمیرشده یا جایگزین</h3>
+            <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+              {TURBOCHARGER_PILLAR.repairChecklist.map((item) => (
+                <li key={item} className="flex gap-3 text-sm leading-7 text-muted-foreground">
+                  <span className="mt-2 size-1.5 shrink-0 rounded-full bg-primary" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Container>
+      </section>
+
+      <section aria-labelledby="turbo-brands" className="border-b border-border">
+        <Container className="py-16 sm:py-24">
+          <SectionHeading
+            id="turbo-brands"
+            code="14"
+            eyebrow="شناخت نام تجاری و قطعه"
+            title="برندهای معتبر توربوشارژر را چگونه بشناسیم؟"
+            lead="نام برند یکی از معیارهای بررسی است، اما برای انتخاب قطعه باید سازنده، شماره فنی، اصالت، کاربرد و پشتیبانی همان محصول هم مشخص باشد."
+          />
+          <div className="mt-10 grid gap-4 sm:grid-cols-2">
+            {TURBOCHARGER_PILLAR.brands.map((item) => (
+              <article key={item.title} className="border border-border bg-card p-6">
+                <h3 className="text-lg font-extrabold">{item.title}</h3>
+                <p className="mt-3 text-sm leading-7 text-muted-foreground">{item.text}</p>
+                <p className="mt-4 border-t border-border pt-4 text-xs leading-6 text-muted-foreground">
+                  نمونه نام‌ها: {item.examples}
+                </p>
+              </article>
+            ))}
+          </div>
+          <p className="mt-6 max-w-4xl text-sm leading-7 text-muted-foreground">
+            نام‌های Garrett، Holset، Schwitzer، Master Power، ADP، Turbo Tech، Max Power و RJ Turbo در بازار یا حوزهٔ خدمات توربو دیده می‌شوند؛ اما نباید همه را بدون بررسی، هم‌رده یا سازندهٔ اصلی توربوی کامل دانست. پیش از خرید، شماره فنی و مشخصات سازندهٔ همان قطعه را با خودرو تطبیق دهید.
           </p>
         </Container>
       </section>
