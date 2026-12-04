@@ -61,7 +61,10 @@ export function SiteHeader() {
       <Container className="flex h-16 items-center justify-between gap-4 lg:h-[4.5rem]">
         <Wordmark />
 
-        <nav aria-label="ناوبری اصلی" className="hidden h-full flex-1 items-center justify-center lg:flex">
+        <nav
+          aria-label="ناوبری اصلی"
+          className="hidden h-full flex-1 items-center justify-center lg:flex"
+        >
           <ul className="flex h-full items-stretch justify-center gap-1">
             {MAIN_NAV.map((item) => (
               <li key={item.to} className="flex">
