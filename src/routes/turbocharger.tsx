@@ -2,9 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 
 import { Photo } from "@/components/site/Photo";
-import {
-  ContactBand, Container, PageHeader, SectionHeading,
-} from "@/components/site/parts";
+import { ContactBand, Container, PageHeader, SectionHeading } from "@/components/site/parts";
 
 const TITLE = "توربو شارژ چیست؟ آشنایی با توربوشارژر | اکسین‌توربو";
 const DESCRIPTION =
