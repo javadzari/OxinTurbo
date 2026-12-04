@@ -52,7 +52,7 @@ export function Eyebrow({ code, children }: { code?: string; children: ReactNode
   return (
     <p className="flex items-center gap-3 text-sm font-medium text-steel">
       {code ? (
-        <span className="tech border border-primary px-2 py-0.5 text-[11px] leading-5 text-primary">
+        <span className="tech border border-primary px-2 py-0.5 text-xs leading-5 text-primary">
           {code}
         </span>
       ) : (
