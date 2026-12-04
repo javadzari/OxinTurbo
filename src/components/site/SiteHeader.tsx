@@ -2,13 +2,13 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { MapPin, Menu, MessageCircle, Phone, X } from "lucide-react";
 import { useEffect, useState } from "react";
 
-import { BRAND, CONTACT, GUIDE_NAV, NAV, whatsappInquiry } from "@/lib/site";
+import { BRAND, CONTACT, GUIDE_NAV, MAIN_NAV, NAV, whatsappInquiry } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { Container, PhoneNumber, cta } from "./parts";
 
 function Wordmark() {
   return (
-    <Link to="/" className="flex items-center gap-3" aria-label="OxinTurbo — صفحهٔ اصلی">
+    <Link to="/" className="flex shrink-0 items-center gap-3" aria-label="OxinTurbo — صفحهٔ اصلی">
       <svg aria-hidden="true" viewBox="0 0 32 32" className="size-9 text-primary" fill="none">
         <rect
           x="0.75"
@@ -58,20 +58,23 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur-md">
-      <Container className="flex h-16 items-center justify-between gap-6 lg:h-[4.5rem]">
+      <Container className="flex h-16 items-center justify-between gap-4 lg:h-[4.5rem]">
         <Wordmark />
 
-        <nav aria-label="ناوبری اصلی" className="hidden h-full lg:block">
-          <ul className="flex h-full items-stretch">
-            {NAV.map((item) => (
+        <nav
+          aria-label="ناوبری اصلی"
+          className="hidden h-full flex-1 items-center justify-center lg:flex"
+        >
+          <ul className="flex h-full items-stretch justify-center gap-1">
+            {MAIN_NAV.map((item) => (
               <li key={item.to} className="flex">
                 <Link
                   to={item.to}
                   activeOptions={{ exact: true }}
-                  className="relative flex items-center px-2 text-[13px] font-medium text-muted-foreground transition-colors hover:text-foreground xl:px-4 xl:text-[15px]"
+                  className="relative flex h-full shrink-0 items-center whitespace-nowrap px-3 text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground"
                   activeProps={{
                     className:
-                      "text-foreground after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:bg-primary xl:after:inset-x-4",
+                      "text-foreground after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:bg-primary",
                     "aria-current": "page",
                   }}
                 >
@@ -82,12 +85,12 @@ export function SiteHeader() {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <a
             href={whatsappInquiry()}
             target="_blank"
             rel="noopener noreferrer"
-            className={cn(cta(), "hidden h-10 px-4 text-sm lg:inline-flex")}
+            className={cn(cta(), "hidden h-10 whitespace-nowrap px-4 text-sm lg:inline-flex")}
           >
             <MessageCircle aria-hidden="true" className="size-4" />
             استعلام در واتساپ
