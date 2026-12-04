@@ -354,7 +354,9 @@ function TurbochargerLearningSections() {
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {TURBOCHARGER_PILLAR.oilLeakCauses.map((item, index) => (
               <article key={item.title} className="border border-border bg-card p-6">
-                <span className="tech text-xs text-primary">OIL CHECK / {String(index + 1).padStart(2, "0")}</span>
+                <span className="tech text-xs text-primary">
+                  OIL CHECK / {String(index + 1).padStart(2, "0")}
+                </span>
                 <h3 className="mt-3 text-lg font-extrabold">{item.title}</h3>
                 <p className="mt-3 text-sm leading-7 text-muted-foreground">{item.text}</p>
               </article>
@@ -372,7 +374,9 @@ function TurbochargerLearningSections() {
             </ol>
           </div>
           <p className="mt-5 max-w-4xl text-sm leading-7 text-muted-foreground">
-            در بسیاری از توربوشارژرها آب‌بندی روغن مانند یک کاسه‌نمد معمولی عمل نمی‌کند و به طراحی مجموعه و اختلاف فشار وابسته است. بنابراین تشخیص باید بر اساس دستورالعمل همان مدل و بررسی کامل موتور انجام شود.
+            در بسیاری از توربوشارژرها آب‌بندی روغن مانند یک کاسه‌نمد معمولی عمل نمی‌کند و به طراحی
+            مجموعه و اختلاف فشار وابسته است. بنابراین تشخیص باید بر اساس دستورالعمل همان مدل و بررسی
+            کامل موتور انجام شود.
           </p>
         </Container>
       </section>
@@ -402,7 +406,9 @@ function TurbochargerLearningSections() {
             ))}
           </div>
           <p className="mt-6 max-w-4xl text-sm leading-7 text-muted-foreground">
-            این تفاوت‌ها مطلق نیستند و طراحی هر موتور می‌تواند استثنا داشته باشد. توربو را صرفاً به دلیل شباهت ظاهری یا دیزلی/بنزینی بودن خودرو جایگزین نکنید؛ شماره فنی، نقشهٔ کمپرسور، نوع عملگر، اتصالات و کالیبراسیون باید با کاربرد دقیق تطبیق داده شوند.
+            این تفاوت‌ها مطلق نیستند و طراحی هر موتور می‌تواند استثنا داشته باشد. توربو را صرفاً به
+            دلیل شباهت ظاهری یا دیزلی/بنزینی بودن خودرو جایگزین نکنید؛ شماره فنی، نقشهٔ کمپرسور، نوع
+            عملگر، اتصالات و کالیبراسیون باید با کاربرد دقیق تطبیق داده شوند.
           </p>
         </Container>
       </section>
@@ -459,7 +465,10 @@ function TurbochargerLearningSections() {
             ))}
           </div>
           <p className="mt-6 max-w-4xl text-sm leading-7 text-muted-foreground">
-            نام‌های Garrett، Holset، Schwitzer، Master Power، ADP، Turbo Tech، Max Power و RJ Turbo در بازار یا حوزهٔ خدمات توربو دیده می‌شوند؛ اما نباید همه را بدون بررسی، هم‌رده یا سازندهٔ اصلی توربوی کامل دانست. پیش از خرید، شماره فنی و مشخصات سازندهٔ همان قطعه را با خودرو تطبیق دهید.
+            نام‌های Garrett، Holset، Schwitzer، Master Power، ADP، Turbo Tech، Max Power و RJ Turbo
+            در بازار یا حوزهٔ خدمات توربو دیده می‌شوند؛ اما نباید همه را بدون بررسی، هم‌رده یا سازندهٔ
+            اصلی توربوی کامل دانست. پیش از خرید، شماره فنی و مشخصات سازندهٔ همان قطعه را با خودرو
+            تطبیق دهید.
           </p>
         </Container>
       </section>
