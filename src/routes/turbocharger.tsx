@@ -136,7 +136,9 @@ function TurbochargerLearningSections() {
           <ol className="mt-10 grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
             {TURBOCHARGER_PILLAR.flow.map((item, index) => (
               <li key={item.title} className="bg-background p-6">
-                <span className="tech text-xs text-primary">{String(index + 1).padStart(2, "0")}</span>
+                <span className="tech text-xs text-primary">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
                 <h3 className="mt-4 text-lg font-extrabold">{item.title}</h3>
                 <p className="mt-3 text-sm leading-7 text-muted-foreground">{item.text}</p>
               </li>
@@ -161,13 +163,18 @@ function TurbochargerLearningSections() {
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {TURBOCHARGER_PILLAR.parts.map((item, index) => (
               <article key={item.name} className="border border-border bg-card p-6">
-                <span className="tech text-xs text-primary">{String(index + 1).padStart(2, "0")} / PART</span>
+                <span className="tech text-xs text-primary">
+                  {String(index + 1).padStart(2, "0")} / PART
+                </span>
                 <h3 className="mt-3 text-lg font-extrabold">{item.name}</h3>
                 <p className="mt-3 text-sm leading-7 text-muted-foreground">{item.role}</p>
               </article>
             ))}
           </div>
-          <Link to="/guide" className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-primary">
+          <Link
+            to="/guide"
+            className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-primary"
+          >
             مشاهدهٔ راهنمای فنی و اجزای توربو <ArrowLeft aria-hidden="true" className="size-4" />
           </Link>
         </Container>
@@ -187,7 +194,10 @@ function TurbochargerLearningSections() {
               <article key={item.title} className="border border-border bg-card p-6">
                 <h3 className="text-lg font-extrabold">{item.title}</h3>
                 <p className="mt-3 text-sm leading-7 text-muted-foreground">{item.text}</p>
-                <Link to={item.href} className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary">
+                <Link
+                  to={item.href}
+                  className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary"
+                >
                   مقایسهٔ فناوری‌ها <ArrowLeft aria-hidden="true" className="size-4" />
                 </Link>
               </article>
@@ -208,14 +218,20 @@ function TurbochargerLearningSections() {
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {TURBOCHARGER_PILLAR.symptoms.map((item, index) => (
               <article key={item.title} className="border border-border bg-background p-6">
-                <span className="tech text-xs text-primary">SYMPTOM / {String(index + 1).padStart(2, "0")}</span>
+                <span className="tech text-xs text-primary">
+                  SYMPTOM / {String(index + 1).padStart(2, "0")}
+                </span>
                 <h3 className="mt-3 text-lg font-extrabold">{item.title}</h3>
                 <p className="mt-3 text-sm leading-7 text-muted-foreground">{item.text}</p>
               </article>
             ))}
           </div>
-          <Link to="/troubleshooting" className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-primary">
-            مشاهدهٔ راهنمای مرحله‌به‌مرحلهٔ عیب‌یابی <ArrowLeft aria-hidden="true" className="size-4" />
+          <Link
+            to="/troubleshooting"
+            className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-primary"
+          >
+            مشاهدهٔ راهنمای مرحله‌به‌مرحلهٔ عیب‌یابی{" "}
+            <ArrowLeft aria-hidden="true" className="size-4" />
           </Link>
         </Container>
       </section>
@@ -232,14 +248,20 @@ function TurbochargerLearningSections() {
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {TURBOCHARGER_PILLAR.failureCauses.map((item, index) => (
               <article key={item.title} className="border border-border bg-card p-6">
-                <span className="tech text-xs text-primary">CAUSE / {String(index + 1).padStart(2, "0")}</span>
+                <span className="tech text-xs text-primary">
+                  CAUSE / {String(index + 1).padStart(2, "0")}
+                </span>
                 <h3 className="mt-3 text-lg font-extrabold">{item.title}</h3>
                 <p className="mt-3 text-sm leading-7 text-muted-foreground">{item.text}</p>
               </article>
             ))}
           </div>
-          <Link to="/turbo-diagnostics-library" className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-primary">
-            بررسی اطلس خرابی‌ها و نمونه‌های واقعی <ArrowLeft aria-hidden="true" className="size-4" />
+          <Link
+            to="/turbo-diagnostics-library"
+            className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-primary"
+          >
+            بررسی اطلس خرابی‌ها و نمونه‌های واقعی{" "}
+            <ArrowLeft aria-hidden="true" className="size-4" />
           </Link>
         </Container>
       </section>
@@ -258,7 +280,9 @@ function TurbochargerLearningSections() {
               <ol className="mt-7 space-y-4">
                 {TURBOCHARGER_PILLAR.diagnosis.map((step, index) => (
                   <li key={step} className="flex gap-4 border-b border-border pb-4">
-                    <span className="tech text-sm text-primary">{String(index + 1).padStart(2, "0")}</span>
+                    <span className="tech text-sm text-primary">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
                     <p className="text-sm leading-7 text-muted-foreground">{step}</p>
                   </li>
                 ))}
@@ -280,7 +304,10 @@ function TurbochargerLearningSections() {
                   </article>
                 ))}
               </div>
-              <Link to="/turbo-selector" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary">
+              <Link
+                to="/turbo-selector"
+                className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary"
+              >
                 ورود به دستیار انتخاب توربو <ArrowLeft aria-hidden="true" className="size-4" />
               </Link>
             </div>
@@ -299,14 +326,18 @@ function TurbochargerLearningSections() {
           />
           <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {TURBOCHARGER_PILLAR.priceFactors.map((item) => (
-              <li key={item} className="border border-border bg-card p-5 text-sm leading-7 text-muted-foreground">
+              <li
+                key={item}
+                className="border border-border bg-card p-5 text-sm leading-7 text-muted-foreground"
+              >
                 {item}
               </li>
             ))}
           </ul>
           <p className="mt-6 max-w-4xl text-sm leading-7 text-muted-foreground">
-            برای استعلام، مدل خودرو، کد موتور و در صورت امکان عکس پلاک یا شماره فنی توربو را ارسال کنید.
-            بدون این اطلاعات ممکن است قطعهٔ مشابه از نظر ظاهری با نمونهٔ سازگار تفاوت داشته باشد.
+            برای استعلام، مدل خودرو، کد موتور و در صورت امکان عکس پلاک یا شماره فنی توربو را
+            ارسال کنید. بدون این اطلاعات ممکن است قطعهٔ مشابه از نظر ظاهری با نمونهٔ سازگار تفاوت
+            داشته باشد.
           </p>
         </Container>
       </section>
