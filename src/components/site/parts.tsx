@@ -273,12 +273,7 @@ export function ContactBand() {
             بفرستید یا مستقیم تماس بگیرید.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <a
-              href={whatsappInquiry()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={cta()}
-            >
+            <a href={whatsappInquiry()} target="_blank" rel="noopener noreferrer" className={cta()}>
               <MessageCircle aria-hidden="true" className="size-4" />
               استعلام در واتساپ
             </a>
