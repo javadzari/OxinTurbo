@@ -37,7 +37,8 @@ export type PagePath =
   | "/turbo-diagnostics-library"
   | "/foton-tunland-diesel-turbo-diagnostics"
   | "/repair-gallery"
-  | "/turbo-selector";
+  | "/turbo-selector"
+  | "/turbocharger";
 
 export function Container({ children, className }: { children: ReactNode; className?: string }) {
   return (
@@ -141,7 +142,10 @@ export function SectionHeading({
   return (
     <div className="max-w-3xl">
       {code ? <Eyebrow code={code}>{eyebrow}</Eyebrow> : <Eyebrow>{eyebrow}</Eyebrow>}
-      <h2 id={id} className="mt-5 text-3xl font-black sm:text-[2.75rem] sm:leading-[1.3] lg:text-5xl lg:leading-[1.3]">
+      <h2
+        id={id}
+        className="mt-5 text-3xl font-black sm:text-[2.75rem] sm:leading-[1.3] lg:text-5xl lg:leading-[1.3]"
+      >
         {title}
       </h2>
       {lead ? <p className="mt-5 text-muted-foreground sm:text-lg">{lead}</p> : null}
@@ -258,7 +262,10 @@ export function ContactBand() {
       <Container className="relative grid gap-12 py-20 sm:py-28 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-6">
           <Eyebrow>تماس و مراجعه</Eyebrow>
-          <h2 id="contact-band" className="mt-5 text-3xl font-extrabold sm:text-[2.6rem] sm:leading-[1.35]">
+          <h2
+            id="contact-band"
+            className="mt-5 text-3xl font-extrabold sm:text-[2.6rem] sm:leading-[1.35]"
+          >
             دربارهٔ توربوی خودروی خود سؤال دارید؟
           </h2>
           <p className="mt-5 max-w-xl text-muted-foreground sm:text-lg">
@@ -266,12 +273,7 @@ export function ContactBand() {
             بفرستید یا مستقیم تماس بگیرید.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <a
-              href={whatsappInquiry()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={cta()}
-            >
+            <a href={whatsappInquiry()} target="_blank" rel="noopener noreferrer" className={cta()}>
               <MessageCircle aria-hidden="true" className="size-4" />
               استعلام در واتساپ
             </a>

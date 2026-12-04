@@ -25,6 +25,7 @@ export const MAIN_NAV = [
 
 /** All site sections remain discoverable in the footer. */
 export const NAV = [
+  { to: "/turbocharger", label: "توربو شارژ چیست" },
   { to: "/services", label: "توانمندی‌ها" },
   { to: "/technologies", label: "انواع توربو" },
   { to: "/guide", label: "راهنمای فنی" },
