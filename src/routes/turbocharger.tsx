@@ -590,7 +590,7 @@ function TurbochargerPage() {
         <Container className="py-16 sm:py-24">
           <SectionHeading
             id="directory"
-            code="11"
+            code="15"
             eyebrow="راهنمای اکسین‌توربو"
             title="از اینجا مسیر تخصصی خود را انتخاب کنید"
             lead="به‌جای تکرار مطالب در یک صفحه، هر موضوع را در راهنمای تخصصی خودش دنبال کنید."
@@ -622,7 +622,7 @@ function TurbochargerPage() {
         <Container className="py-16 sm:py-24">
           <SectionHeading
             id="common-questions"
-            code="12"
+            code="16"
             eyebrow="پرسش‌های متداول"
             title="سؤال‌های رایج دربارهٔ توربو شارژ"
             lead="پاسخ‌های کوتاه برای شروع شناخت توربوشارژر؛ برای بررسی موردی، راهنمای تخصصی مرتبط را دنبال کنید."
