@@ -2,7 +2,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { MapPin, Menu, MessageCircle, Phone, X } from "lucide-react";
 import { useEffect, useState } from "react";
 
-import { BRAND, CONTACT, GUIDE_NAV, MAIN_NAV, NAV, whatsappInquiry } from "@/lib/site";
+import { BRAND, CONTACT, GUIDE_NAV, NAV, whatsappInquiry } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { Container, PhoneNumber, cta } from "./parts";
 
@@ -65,16 +65,16 @@ export function SiteHeader() {
           aria-label="ناوبری اصلی"
           className="hidden h-full flex-1 items-center justify-center lg:flex"
         >
-          <ul className="flex h-full items-stretch justify-center gap-1">
-            {MAIN_NAV.map((item) => (
+          <ul className="flex h-full items-stretch justify-center gap-0">
+            {NAV.map((item) => (
               <li key={item.to} className="flex">
                 <Link
                   to={item.to}
                   activeOptions={{ exact: true }}
-                  className="relative flex h-full shrink-0 items-center whitespace-nowrap px-3 text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground"
+                  className="relative flex h-full shrink-0 items-center whitespace-nowrap px-1.5 text-xs font-semibold text-muted-foreground transition-colors hover:text-foreground"
                   activeProps={{
                     className:
-                      "text-foreground after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:bg-primary",
+                      "text-foreground after:absolute after:inset-x-1.5 after:bottom-0 after:h-0.5 after:bg-primary",
                     "aria-current": "page",
                   }}
                 >

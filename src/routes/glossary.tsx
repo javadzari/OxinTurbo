@@ -39,7 +39,7 @@ function Page() {
               <div key={g.en} className="bg-background p-6">
                 <dt>
                   <span className="block text-lg font-extrabold">{g.fa}</span>
-                  <span lang="en" className="tech mt-1 block text-right text-[11px] text-primary">
+                  <span lang="en" className="tech mt-1 block text-right text-xs text-primary">
                     {g.en}
                   </span>
                 </dt>

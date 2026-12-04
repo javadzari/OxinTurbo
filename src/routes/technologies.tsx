@@ -54,7 +54,7 @@ function Technologies() {
                   href={`#${t.id}`}
                   className="flex items-center gap-2.5 px-4 py-4 text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
                 >
-                  <span className="tech text-[11px] text-line">{pad(i + 1)}</span>
+                  <span className="tech text-xs text-line">{pad(i + 1)}</span>
                   {t.fa}
                 </a>
               </li>

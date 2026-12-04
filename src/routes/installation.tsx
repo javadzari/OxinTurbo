@@ -81,7 +81,7 @@ function Installation() {
                   <h3 className="text-2xl font-extrabold sm:text-3xl">{s.title}</h3>
                   <p className="mt-4 max-w-2xl text-muted-foreground sm:text-lg">{s.text}</p>
                   <p className="mt-6 flex max-w-2xl items-start gap-4 border border-border bg-card px-5 py-4 text-[15px]">
-                    <span className="tech mt-1 shrink-0 border border-primary px-1.5 text-[10px] leading-5 text-primary">
+                    <span className="tech mt-1 shrink-0 border border-primary px-1.5 text-xs leading-5 text-primary">
                       CHECK
                     </span>
                     <span>{s.check}</span>

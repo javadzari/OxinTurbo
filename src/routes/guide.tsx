@@ -121,7 +121,7 @@ function Page() {
               <li key={c.id} id={c.id} className="reveal scroll-mt-24 bg-background p-6 sm:p-7">
                 <p className="tech text-xs text-primary">{pad(i + 1)}</p>
                 <h3 className="mt-3 text-xl font-extrabold">{c.fa}</h3>
-                <p className="tech mt-1 text-right text-[11px] text-muted-foreground">{c.en}</p>
+                <p className="tech mt-1 text-right text-xs text-muted-foreground">{c.en}</p>
                 <p className="mt-4 text-[15px] text-muted-foreground">{c.text}</p>
               </li>
             ))}

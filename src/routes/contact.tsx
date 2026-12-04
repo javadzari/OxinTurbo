@@ -142,7 +142,7 @@ function Contact() {
               <span className="absolute left-1/2 top-1/2 flex size-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center bg-primary text-primary-foreground transition-transform duration-200 group-hover:scale-110">
                 <MapPin aria-hidden="true" className="size-5" />
               </span>
-              <span className="tech absolute bottom-3 left-4 text-[11px] text-steel">
+              <span className="tech absolute bottom-3 left-4 text-xs text-steel">
                 {CONTACT.coordinates}
               </span>
             </a>
