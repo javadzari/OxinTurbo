@@ -18,9 +18,9 @@ import {
   pad,
 } from "@/lib/content";
 
-const TITLE = "عیب‌یابی توربو از روی نشانه | OxinTurbo";
+const TITLE = "عیب‌یابی توربو شارژ؛ علائم خرابی و روش تشخیص | اکسین‌توربو";
 const DESCRIPTION =
-  "عیب‌یابی توربوشارژر بر پایهٔ نشانه: دود آبی، سیاه و سفید، روغن در کمپرسور یا توربین، کمبود و زیادی بوست، سوت، نشتی روغن، ایراد عملگر و کدهای خطا؛ علت‌های احتمالی و بررسی‌ها.";
+  "راهنمای عیب‌یابی توربوشارژر؛ بررسی دود، روغن‌ریزی، افت بوست، صدای سوت، خرابی عملگر و کدهای خطا، همراه با نمونه‌های واقعی تعمیرات اکسین‌توربو.";
 
 export const Route = createFileRoute("/troubleshooting")({
   head: () => ({
@@ -31,7 +31,18 @@ export const Route = createFileRoute("/troubleshooting")({
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "article" },
       { property: "og:url", content: "https://oxinturbo.ir/troubleshooting" },
+      {
+        property: "og:image",
+        content: "https://s3.sakoostorage.ir/oxinturbo-images/Images/turbo.jpg",
+      },
+      { property: "og:image:alt", content: "نمای نزدیک توربوشارژر خودرو" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: TITLE },
+      { name: "twitter:description", content: DESCRIPTION },
+      {
+        name: "twitter:image",
+        content: "https://s3.sakoostorage.ir/oxinturbo-images/Images/turbo.jpg",
+      },
     ],
     links: [{ rel: "canonical", href: "https://oxinturbo.ir/troubleshooting" }],
   }),
