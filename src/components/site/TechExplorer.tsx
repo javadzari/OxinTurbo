@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { ChevronLeft } from "lucide-react";
 
 import { TECHNOLOGIES, pad } from "@/lib/content";
 import { cn } from "@/lib/utils";
@@ -43,7 +44,7 @@ export function TechExplorer() {
               tabIndex={selected ? 0 : -1}
               onClick={() => setActive(i)}
               className={cn(
-                "relative flex flex-col gap-1 px-5 py-4 text-right transition-colors lg:flex-row lg:items-center lg:gap-5 lg:px-7 lg:py-5",
+                "relative flex flex-col gap-1 py-4 pl-10 pr-5 text-right transition-colors lg:flex-row lg:items-center lg:gap-5 lg:py-5 lg:pl-12 lg:pr-7",
                 selected
                   ? "bg-card text-foreground"
                   : "bg-background text-muted-foreground hover:bg-surface hover:text-foreground",
@@ -61,6 +62,13 @@ export function TechExplorer() {
               </span>
               <span className="text-base font-bold lg:flex-1 lg:text-lg">{t.fa}</span>
               <span className="tech text-[10px] text-muted-foreground lg:text-[11px]">{t.en}</span>
+              <ChevronLeft
+                aria-hidden="true"
+                className={cn(
+                  "absolute left-4 top-1/2 size-4 -translate-y-1/2 transition-colors",
+                  selected ? "text-primary" : "text-primary/65",
+                )}
+              />
             </button>
           );
         })}
