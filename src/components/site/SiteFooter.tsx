@@ -18,13 +18,13 @@ export function SiteFooter() {
           </p>
           <p className="mt-3 text-sm text-steel">اکسین توربو</p>
           <p className="mt-5 max-w-sm text-sm text-muted-foreground">
-            فروش، تعمیر و عیب‌یابی توربوشارژر در اهواز. مطالب این وب‌سایت راهنمای عمومی است و جایگزین
-            دستورالعمل سازندهٔ خودرو یا بازرسی حضوری قطعه نیست.
+            فروش، تعمیر و عیب‌یابی توربوشارژر در اهواز. مطالب این وب‌سایت راهنمای عمومی است و
+            جایگزین دستورالعمل سازندهٔ خودرو یا بازرسی حضوری قطعه نیست.
           </p>
         </div>
 
         <nav aria-label="ناوبری پایین صفحه" className="md:col-span-2">
-          <h2 className="tech text-right text-xs text-primary">INDEX</h2>
+          <p className="tech text-right text-xs text-primary">INDEX</p>
           <ul className="mt-5 space-y-2.5 text-sm">
             {NAV.map((item) => (
               <li key={item.to}>
@@ -40,7 +40,7 @@ export function SiteFooter() {
         </nav>
 
         <nav aria-label="راهنماها" className="md:col-span-2">
-          <h2 className="tech text-right text-xs text-primary">GUIDES</h2>
+          <p className="tech text-right text-xs text-primary">GUIDES</p>
           <ul className="mt-5 space-y-2.5 text-sm">
             {GUIDE_NAV.map((item) => (
               <li key={item.to}>
@@ -56,7 +56,7 @@ export function SiteFooter() {
         </nav>
 
         <div className="md:col-span-4">
-          <h2 className="tech text-right text-xs text-primary">CONTACT</h2>
+          <p className="tech text-right text-xs text-primary">CONTACT</p>
           <ul className="mt-5 space-y-3 text-sm">
             <li>
               <a href={CONTACT.tel} className={linkClass}>

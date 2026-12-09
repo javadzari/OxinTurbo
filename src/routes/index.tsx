@@ -28,7 +28,7 @@ import { CONTACT } from "@/lib/site";
 
 const TITLE = "OxinTurbo (ایران توربو) | تعمیر و فروش توربو شارژ در اهواز";
 const DESCRIPTION =
-  "اکسین توربو (ایران توربو سابق) در اهواز؛ ادامه فعالیت تخصصی از سال ۲۰۱۳ در تعمیر، بازسازی و فروش توربوشارژر، قطعات و عیب‌یابی فنی.";
+  "تعمیر توربو شارژ در اهواز توسط اکسین‌توربو؛ بازسازی و عیب‌یابی تخصصی انواع توربوشارژر خودروهای سواری و دیزلی، همراه با فروش توربو و قطعات.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -39,7 +39,10 @@ export const Route = createFileRoute("/")({
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://oxinturbo.ir/" },
+      { property: "og:image", content: "https://oxinturbo.ir/images/oxin-hero-1200.webp" },
+      { property: "og:image:alt", content: "نمای فنی توربوشارژر با هویت بصری اکسین‌توربو" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: "https://oxinturbo.ir/images/oxin-hero-1200.webp" },
     ],
     links: [{ rel: "canonical", href: "https://oxinturbo.ir/" }],
     scripts: [
@@ -50,7 +53,8 @@ export const Route = createFileRoute("/")({
           "@type": "AutoRepair",
           name: "OxinTurbo",
           alternateName: ["اکسین توربو", "ایران توربو"],
-          description: "ادامه فعالیت تخصصی مجموعه ایران توربو از سال ۲۰۱۳ با نام تجاری OxinTurbo در زمینه تعمیر، بازسازی و فروش توربوشارژر.",
+          description:
+            "ادامه فعالیت تخصصی مجموعه ایران توربو از سال ۲۰۱۳ با نام تجاری OxinTurbo در زمینه تعمیر، بازسازی و فروش توربوشارژر.",
           foundingDate: "2013",
           telephone: "+989128943068",
           address: {
@@ -88,7 +92,7 @@ function Home() {
         <Photo
           name="cine-hero"
           priority
-          alt="نمای نزدیک چرخ کمپرسور و پوستهٔ ماشین‌کاری‌شدهٔ توربوشارژر با نور نارنجی از پشت"
+          alt="نمای نزدیک چرخ کمپرسور و پوستهٔ ماشین‌کاری‌شدهٔ توربو شارژ با نور نارنجی از پشت"
           sizes="100vw"
           className="block h-64 w-full object-cover object-[74%_50%] sm:h-96 lg:absolute lg:inset-0 lg:-z-20 lg:h-full lg:translate-x-0 lg:object-[60%_50%]"
         />
@@ -113,7 +117,9 @@ function Home() {
                 تعمیر و فروش <span className="text-primary">توربو شارژ در اهواز</span>
               </h1>
               <p className="mt-7 max-w-lg text-lg text-muted-foreground sm:text-xl sm:leading-[1.9]">
-                عیب‌یابی فنی، تعمیر و بازسازی توربوشارژر خودروهای داخلی و خارجی؛ با بررسی مرحله‌به‌مرحلهٔ علت خرابی، پیش از هر تعویض.
+                اکسین‌توربو خدمات تعمیر توربو شارژ در اهواز، بازسازی و عیب‌یابی انواع توربوشارژر
+                خودروهای داخلی و خارجی را با بررسی مرحله‌به‌مرحلهٔ علت خرابی، پیش از هر تعویض، ارائه
+                می‌کند.
               </p>
             </div>
             <div
@@ -241,7 +247,7 @@ function Home() {
                 id="coverage"
                 code="02"
                 eyebrow="دامنهٔ خدمات"
-                title="فراتر از خودروهای سواری"
+                title="تعمیر توربو شارژ برای خودروهای سواری و دیزلی"
                 lead="تعمیر، بازسازی و فروش توربوشارژر برای طیف متنوعی از موتورهای بنزینی و دیزلی؛ متناسب با نوع موتور و کاربرد آن."
               />
             </div>
@@ -427,12 +433,7 @@ function Home() {
       <section aria-labelledby="faq" className="sheet">
         <Container className="grid gap-12 py-20 sm:py-28 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-4">
-            <SectionHeading
-              id="faq"
-              code="06"
-              eyebrow="پرسش‌های متداول"
-              title="پاسخ‌های کوتاه"
-            />
+            <SectionHeading id="faq" code="06" eyebrow="پرسش‌های متداول" title="پاسخ‌های کوتاه" />
             <div className="mt-8 flex flex-col gap-4">
               <MoreLink to="/faq">همهٔ پرسش‌ها</MoreLink>
               <MoreLink to="/glossary">واژه‌نامهٔ توربو</MoreLink>
