@@ -189,6 +189,39 @@
   }
 }
 
+/*
+ * Clear affordance for inline text links.
+ * Kept outside @layer so these cues remain visible alongside Tailwind utilities.
+ * Full-card and button-style links (flex/absolute anchors) retain their existing design.
+ */
+a[href]:not([class*="flex"]):not([class*="absolute"]):not([class*="sr-only"]) {
+  color: var(--primary-glow);
+  text-decoration-line: underline;
+  text-decoration-color: color-mix(in oklab, var(--primary) 78%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-skip-ink: auto;
+  transition: color 0.18s ease, text-decoration-color 0.18s ease;
+}
+
+a[href]:not([class*="flex"]):not([class*="absolute"]):not([class*="sr-only"]):hover {
+  color: var(--primary);
+  text-decoration-thickness: 2px;
+}
+
+a[href]:not([class*="flex"]):not([class*="absolute"]):not([class*="sr-only"]):focus-visible {
+  border-radius: 2px;
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  a[href]:not([class*="flex"]):not([class*="absolute"]):not([class*="sr-only"]) {
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.25em;
+  }
+}
+
 /* Fine blueprint grid used behind technical headers. */
 @utility bg-grid {
   background-image:
