@@ -28,7 +28,7 @@ import { CONTACT } from "@/lib/site";
 
 const TITLE = "OxinTurbo (ایران توربو) | تعمیر و فروش توربو شارژ در اهواز";
 const DESCRIPTION =
-  "اکسین توربو (ایران توربو سابق) در اهواز؛ ادامه فعالیت تخصصی از سال ۲۰۱۳ در تعمیر، بازسازی و فروش توربوشارژر، قطعات و عیب‌یابی فنی.";
+  "اکسین‌توربو در اهواز؛ تعمیر توربو شارژ، بازسازی و عیب‌یابی تخصصی انواع توربوشارژر خودروهای سواری و دیزلی، همراه با فروش توربو و قطعات.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -39,7 +39,10 @@ export const Route = createFileRoute("/")({
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://oxinturbo.ir/" },
+      { property: "og:image", content: "https://oxinturbo.ir/images/oxin-hero-1200.webp" },
+      { property: "og:image:alt", content: "نمای فنی توربوشارژر با هویت بصری اکسین‌توربو" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: "https://oxinturbo.ir/images/oxin-hero-1200.webp" },
     ],
     links: [{ rel: "canonical", href: "https://oxinturbo.ir/" }],
     scripts: [
@@ -113,7 +116,7 @@ function Home() {
                 تعمیر و فروش <span className="text-primary">توربو شارژ در اهواز</span>
               </h1>
               <p className="mt-7 max-w-lg text-lg text-muted-foreground sm:text-xl sm:leading-[1.9]">
-                عیب‌یابی فنی، تعمیر و بازسازی توربوشارژر خودروهای داخلی و خارجی؛ با بررسی مرحله‌به‌مرحلهٔ علت خرابی، پیش از هر تعویض.
+                اکسین‌توربو خدمات تعمیر توربو شارژ در اهواز، بازسازی و عیب‌یابی انواع توربوشارژر خودروهای داخلی و خارجی را با بررسی مرحله‌به‌مرحلهٔ علت خرابی، پیش از هر تعویض، ارائه می‌کند.
               </p>
             </div>
             <div
