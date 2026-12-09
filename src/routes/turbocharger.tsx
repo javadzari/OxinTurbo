@@ -7,7 +7,7 @@ import { ContactBand, Container, PageHeader, SectionHeading } from "@/components
 
 const TITLE = "توربو شارژ چیست؟ عملکرد، انواع و خرابی | اکسین‌توربو";
 const DESCRIPTION =
-  "راهنمای جامع توربو شارژ: عملکرد، انواع، اجزا، علائم خرابی، علت روغن‌ریزی، تفاوت توربو دیزل و بنزینی، تعمیر یا تعویض و قیمت.";
+  "راهنمای جامع توربو شارژ؛ آشنایی با عملکرد، انواع و اجزا، نشانه‌های خرابی، علت روغن‌ریزی، تفاوت توربو دیزل و بنزینی، روش عیب‌یابی و عوامل مؤثر بر قیمت و تعمیر.";
 
 const DESTINATIONS = [
   {
@@ -64,6 +64,8 @@ export const Route = createFileRoute("/turbocharger")({
       },
       { property: "og:image:alt", content: "نمای نزدیک توربوشارژر خودرو" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: TITLE },
+      { name: "twitter:description", content: DESCRIPTION },
       {
         name: "twitter:image",
         content: "https://s3.sakoostorage.ir/oxinturbo-images/Images/turbo.jpg",
