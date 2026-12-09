@@ -53,7 +53,8 @@ export const Route = createFileRoute("/")({
           "@type": "AutoRepair",
           name: "OxinTurbo",
           alternateName: ["اکسین توربو", "ایران توربو"],
-          description: "ادامه فعالیت تخصصی مجموعه ایران توربو از سال ۲۰۱۳ با نام تجاری OxinTurbo در زمینه تعمیر، بازسازی و فروش توربوشارژر.",
+          description:
+            "ادامه فعالیت تخصصی مجموعه ایران توربو از سال ۲۰۱۳ با نام تجاری OxinTurbo در زمینه تعمیر، بازسازی و فروش توربوشارژر.",
           foundingDate: "2013",
           telephone: "+989128943068",
           address: {
@@ -116,7 +117,9 @@ function Home() {
                 تعمیر و فروش <span className="text-primary">توربو شارژ در اهواز</span>
               </h1>
               <p className="mt-7 max-w-lg text-lg text-muted-foreground sm:text-xl sm:leading-[1.9]">
-                اکسین‌توربو خدمات تعمیر توربو شارژ در اهواز، بازسازی و عیب‌یابی انواع توربوشارژر خودروهای داخلی و خارجی را با بررسی مرحله‌به‌مرحلهٔ علت خرابی، پیش از هر تعویض، ارائه می‌کند.
+                اکسین‌توربو خدمات تعمیر توربو شارژ در اهواز، بازسازی و عیب‌یابی انواع توربوشارژر
+                خودروهای داخلی و خارجی را با بررسی مرحله‌به‌مرحلهٔ علت خرابی، پیش از هر تعویض، ارائه
+                می‌کند.
               </p>
             </div>
             <div
@@ -430,12 +433,7 @@ function Home() {
       <section aria-labelledby="faq" className="sheet">
         <Container className="grid gap-12 py-20 sm:py-28 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-4">
-            <SectionHeading
-              id="faq"
-              code="06"
-              eyebrow="پرسش‌های متداول"
-              title="پاسخ‌های کوتاه"
-            />
+            <SectionHeading id="faq" code="06" eyebrow="پرسش‌های متداول" title="پاسخ‌های کوتاه" />
             <div className="mt-8 flex flex-col gap-4">
               <MoreLink to="/faq">همهٔ پرسش‌ها</MoreLink>
               <MoreLink to="/glossary">واژه‌نامهٔ توربو</MoreLink>
