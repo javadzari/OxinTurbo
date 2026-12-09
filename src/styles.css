@@ -289,3 +289,52 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* OxinTurbo inline text links: clearer, touch-friendly affordance without changing layout. */
+@layer base {
+  main a[href]:not([class*="flex"]):not([class*="block"]):not([class*="grid"]):not([class*="absolute"]):not([class*="fixed"]):not([class*="sr-only"]) {
+    color: var(--primary-glow);
+    font-weight: 650;
+    text-decoration-line: underline;
+    text-decoration-color: color-mix(in oklab, var(--primary) 72%, transparent);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.22em;
+    text-decoration-skip-ink: auto;
+    background-image: linear-gradient(
+      to top,
+      color-mix(in oklab, var(--primary) 11%, transparent) 0.42em,
+      transparent 0.42em
+    );
+    border-radius: 0.22em;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    padding-inline: 0.12em;
+    transition:
+      color 160ms ease,
+      background-color 160ms ease,
+      text-decoration-color 160ms ease;
+    -webkit-tap-highlight-color: color-mix(in oklab, var(--primary) 18%, transparent);
+  }
+
+  main a[href]:not([class*="flex"]):not([class*="block"]):not([class*="grid"]):not([class*="absolute"]):not([class*="fixed"]):not([class*="sr-only"]):focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+    background-color: color-mix(in oklab, var(--primary) 14%, transparent);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    main a[href]:not([class*="flex"]):not([class*="block"]):not([class*="grid"]):not([class*="absolute"]):not([class*="fixed"]):not([class*="sr-only"]):hover {
+      color: var(--primary-glow);
+      text-decoration-color: var(--primary-glow);
+      background-color: color-mix(in oklab, var(--primary) 9%, transparent);
+    }
+  }
+
+  @media (max-width: 640px) {
+    main a[href]:not([class*="flex"]):not([class*="block"]):not([class*="grid"]):not([class*="absolute"]):not([class*="fixed"]):not([class*="sr-only"]) {
+      text-decoration-thickness: 1.7px;
+      text-underline-offset: 0.24em;
+      padding-block: 0.035em;
+    }
+  }
+}
