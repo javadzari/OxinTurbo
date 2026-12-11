@@ -8,9 +8,9 @@ import {
   SectionHeading,
 } from "@/components/site/parts";
 
-const TITLE = "عیب‌یابی توربو شارژ خودرو | اکسین‌توربو";
+const TITLE = "اطلس عیب‌یابی توربو شارژ | علائم خرابی، افت بوست و روغن‌ریزی – اکسین‌توربو";
 const DESCRIPTION =
-  "راهنمای عیب‌یابی توربو شارژ خودروهای ایرانی، چینی و خارجی؛ بررسی افت بوست، نشتی روغن، دود، صدای غیرعادی و خطاهای ECU.";
+  "اطلس عیب‌یابی توربو شارژ برای تعمیرکاران و مالکان خودرو؛ شناخت علائم خرابی توربوشارژر، افت بوست، صدای سوت، دود آبی، روغن‌ریزی و روش بررسی دنا، شاهین، جک S5 و خودروهای دیزل.";
 
 const SOURCES = [
   {
@@ -51,8 +51,8 @@ function Page() {
       <PageHeader
         code="TECHNICAL LIBRARY"
         eyebrow="کتابخانه تخصصی اکسین‌توربو"
-        title="مرجع عیب‌یابی توربوشارژ خودروها"
-        lead="راهنماهای کاربردی و مستند برای پیدا کردن علت ایراد توربوشارژر؛ با تمرکز بر فشار بوست، روغن‌کاری، مسیر هوا، عملگرها و کنترل الکترونیکی."
+        title="اطلس عیب‌یابی توربو شارژ؛ از نشانه تا علت خرابی"
+        lead="راهنمای تخصصی تشخیص ایراد توربوشارژر خودروهای ایرانی، چینی و دیزل؛ شامل افت شتاب و بوست، صدای سوت، دود، روغن‌ریزی، بررسی عملگر و مسیرهای هوا و روغن."
         facts={[
           { label: "دامنه", value: "فقط عیب‌یابی توربوشارژ" },
           { label: "روش تدوین", value: "منبع فنی + تجربه کارگاهی" },
@@ -256,6 +256,35 @@ function Page() {
         </Container>
       </section>
 
+
+      <section aria-labelledby="atlas-faq" className="sheet border-b border-border">
+        <Container className="py-16 sm:py-20">
+          <SectionHeading
+            id="atlas-faq"
+            code="05"
+            eyebrow="پرسش‌های پرتکرار"
+            title="سؤالات رایج درباره عیب‌یابی توربو شارژ"
+            lead="پاسخ‌های کوتاه برای شروع بررسی؛ تشخیص قطعی به مشخصات خودرو و آزمون‌های فنی نیاز دارد."
+          />
+          <div className="mt-8 divide-y divide-border border-y border-border">
+            {[
+              ["علائم خرابی توربو شارژ چیست؟", "افت توان و شتاب، کاهش یا نوسان بوست، صدای غیرعادی، دود آبی یا سیاه و مشاهده روغن در مسیر هوا می‌توانند نشانه ایراد باشند؛ اما هیچ‌کدام به‌تنهایی خرابی قطعی توربو را ثابت نمی‌کنند."],
+              ["آیا وجود روغن در لوله توربو یعنی توربو خراب است؟", "خیر. پیش از محکوم‌کردن توربو باید تهویه کارتر، فشار کارتر، مسیر برگشت روغن، سطح روغن موتور و شرایط مسیر هوای شارژ بررسی شوند."],
+              ["علت سوت کشیدن توربو هنگام گاز دادن چیست؟", "نشتی مسیر هوای فشرده، اتصالات و شیلنگ‌ها، نشتی اگزوز، وضعیت چرخ کمپرسور یا تماس مکانیکی می‌توانند مطرح باشند. محل صدا و داده‌های بوست باید بررسی شوند."],
+              ["برای عیب‌یابی توربو چه اطلاعاتی لازم است؟", "مدل و سال خودرو، کد موتور، نوع توربو و عملگر، شرح دقیق نشانه، کدهای خطا و داده‌های فشار درخواستی و واقعی به انتخاب مسیر تست کمک می‌کنند."]
+            ].map(([question, answer]) => (
+              <article key={question} className="py-5">
+                <h3 className="font-extrabold">{question}</h3>
+                <p className="mt-2 text-sm leading-7 text-muted-foreground">{answer}</p>
+              </article>
+            ))}
+          </div>
+          <p className="mt-6 text-xs leading-6 text-muted-foreground">
+            این پاسخ‌ها راهنمای اولیه‌اند و جایگزین دستورالعمل سازنده یا بررسی حضوری خودرو نیستند.
+          </p>
+        </Container>
+      </section>
+
       <ContactBand />
     </>
   );
@@ -268,12 +297,82 @@ export const Route = createFileRoute("/turbo-diagnostics-library")({
       { name: "description", content: DESCRIPTION },
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESCRIPTION },
-      { property: "og:type", content: "website" },
+      { property: "og:type", content: "article" },
       { property: "og:url", content: "https://oxinturbo.ir/turbo-diagnostics-library" },
       { property: "og:locale", content: "fa_IR" },
+      { name: "author", content: "محمد جوادزری، اکسین توربو – اهواز" },
+      { name: "robots", content: "index,follow,max-image-preview:large" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: "https://oxinturbo.ir/turbo-diagnostics-library" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Article",
+          headline: TITLE,
+          description: DESCRIPTION,
+          inLanguage: "fa-IR",
+          author: { "@type": "Person", name: "محمد جوادزری" },
+          publisher: {
+            "@type": "Organization",
+            name: "اکسین توربو",
+            url: "https://oxinturbo.ir/",
+          },
+          mainEntityOfPage: {
+            "@type": "WebPage",
+            "@id": "https://oxinturbo.ir/turbo-diagnostics-library",
+          },
+          about: [
+            { "@type": "Thing", name: "توربو شارژ" },
+            { "@type": "Thing", name: "عیب‌یابی توربوشارژر" },
+            { "@type": "Thing", name: "علائم خرابی توربو" },
+          ],
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: [
+            {
+              "@type": "Question",
+              name: "علائم خرابی توربو شارژ چیست؟",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "افت توان و شتاب، کاهش یا نوسان بوست، صدای غیرعادی، دود آبی یا سیاه و مشاهده روغن در مسیر هوا می‌توانند نشانه ایراد باشند؛ اما هیچ‌کدام به‌تنهایی خرابی قطعی توربو را ثابت نمی‌کنند.",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "آیا وجود روغن در لوله توربو یعنی توربو خراب است؟",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "خیر. پیش از محکوم‌کردن توربو باید تهویه کارتر، فشار کارتر، مسیر برگشت روغن، سطح روغن موتور و شرایط مسیر هوای شارژ بررسی شوند.",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "علت سوت کشیدن توربو هنگام گاز دادن چیست؟",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "نشتی مسیر هوای فشرده، اتصالات و شیلنگ‌ها، نشتی اگزوز، وضعیت چرخ کمپرسور یا تماس مکانیکی می‌توانند مطرح باشند. محل صدا و داده‌های بوست باید بررسی شوند.",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "برای عیب‌یابی توربو چه اطلاعاتی لازم است؟",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "مدل و سال خودرو، کد موتور، نوع توربو و عملگر، شرح دقیق نشانه، کدهای خطا و داده‌های فشار درخواستی و واقعی به انتخاب مسیر تست کمک می‌کنند.",
+              },
+            },
+          ],
+        }),
+      },
+    ],
   }),
   component: Page,
 });
