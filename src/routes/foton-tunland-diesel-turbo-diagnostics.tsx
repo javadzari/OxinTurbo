@@ -10,9 +10,9 @@ import {
 } from "@/components/site/parts";
 import { Notice } from "@/components/site/blocks";
 
-const TITLE = "عیب‌یابی فوتون تونلند دیزل | عیب‌یابی توربو شارژ | اکسین‌توربو";
+const TITLE = "عیب‌یابی توربو فوتون تونلند دیزل | اکسین‌توربو";
 const DESCRIPTION =
-  "راهنمای عیب‌یابی فوتون تونلند دیزل و عیب‌یابی توربو شارژ فوتون تونلند دیزل؛ بررسی افت بوست، نشتی روغن، خطای VGT و سیستم تهویه کارتر CCV با چک‌لیست تخصصی.";
+  "راهنمای عیب‌یابی توربو فوتون تونلند دیزل؛ بررسی افت بوست، نشتی روغن، عملگر VGT و سیستم تهویه کارتر CCV با چک‌لیست تخصصی.";
 
 export const Route = createFileRoute("/foton-tunland-diesel-turbo-diagnostics")({
   head: () => ({
