@@ -21,6 +21,7 @@ jobs:
           cache: npm
           cache-dependency-path: package-lock.json
       - run: npm install --global npm@11
+      # Temporary diagnostic workflow; never merge or deploy this branch.
       # Use the committed lockfile so SakooCloud can install from its package mirror deterministically.
       - run: npm ci --no-audit --no-fund
       - run: npm run build
