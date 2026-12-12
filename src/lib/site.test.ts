@@ -10,7 +10,7 @@ describe("supplied contact data", () => {
     expect(CONTACT.whatsapp).toBe("https://wa.me/989128943068");
   });
   it("keeps the Instagram link", () => {
-    expect(CONTACT.instagram).toBe("https://instagram.com/oxinturbo");
+    expect(CONTACT.instagram).toBe("https://instagram.com/iranturbo");
   });
   it("keeps the map link", () => {
     expect(CONTACT.map).toBe(
