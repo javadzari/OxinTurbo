@@ -7,7 +7,8 @@ on:
     branches: [main]
 
 permissions:
-  contents: read
+  contents: write
+  actions: write
 
 jobs:
   build:
@@ -22,6 +23,20 @@ jobs:
       - run: npm install --global npm@11
       # Use the committed lockfile so SakooCloud can install from its package mirror deterministically.
       - run: npm ci --no-audit --no-fund
+      - name: Format catalog files and commit formatting fixes
+        if: github.event_name == 'pull_request'
+        run: |
+          npx prettier --write src/components/site/SiteHeader.tsx src/lib/catalog.ts 'src/routes/catalog.$slug.tsx' src/routes/catalog.index.tsx
+          if ! git diff --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add src/components/site/SiteHeader.tsx src/lib/catalog.ts 'src/routes/catalog.$slug.tsx' src/routes/catalog.index.tsx
+            git commit -m "Format catalog implementation"
+            git push origin "HEAD:${GITHUB_HEAD_REF}"
+            gh workflow run build.yml --ref "${GITHUB_HEAD_REF}"
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
       - run: npm run build
       - run: npm run typecheck
       - run: npx eslint src/routes/index.tsx src/components/site/SiteFooter.tsx src/routes/repair-gallery.tsx src/routes/turbo-selector.tsx src/routes/turbocharger.tsx src/lib/site.ts src/components/site/parts.tsx src/components/site/SiteHeader.tsx src/routes/catalog.tsx src/routes/catalog.index.tsx src/routes/catalog.\$slug.tsx src/lib/catalog.ts
