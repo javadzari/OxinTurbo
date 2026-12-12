@@ -11,6 +11,37 @@ const TITLE = "کاتالوگ قطعات توربو شارژ | اکسین‌تو
 const DESCRIPTION =
   "کاتالوگ تخصصی توربو شارژ کامل، کارتریج و مغزی، قطعات جانبی و توربو ماشین سنگین؛ مشاهده محصولات و استعلام تلفنی از اکسین‌توربو اهواز.";
 
+function normalizeSearchText(value: string) {
+  return value
+    .toLocaleLowerCase("fa")
+    .replace(/[يى]/g, "ی")
+    .replace(/ك/g, "ک")
+    .replace(/[أإآ]/g, "ا")
+    .replace(/ة/g, "ه")
+    .replace(/[۰-۹]/g, (digit) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(digit)))
+    .replace(/[٠-٩]/g, (digit) => String("٠١٢٣٤٥٦٧٨٩".indexOf(digit)))
+    .replace(/[ـ\u200c\u200f]/g, " ")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim()
+    .replace(/\s+/g, " ");
+}
+
+function matchesCatalogSearch(product: (typeof CATALOG_PRODUCTS)[number], query: string) {
+  const aliases: Record<string, string[]> = {
+    "cartridge-dena-plus": ["دنا توربو", "دنا پلاس توربو", "dena turbo", "dena plus", "ef7 turbo"],
+    "cartridge-shahin": ["شاهین توربو", "shahin turbo"],
+    "cartridge-jac-s5": ["جک اس فایو", "جک اس ۵", "jac s5", "جک s5"],
+    "complete-turbo-passenger": ["توربو کامل", "توربوشارژ کامل", "turbocharger"],
+    "heavy-duty-turbo": ["فوتون دیزل", "توربو دیزل", "ماشین سنگین"],
+    "turbo-parts-accessories": ["لوازم توربو", "قطعات توربو", "اکچویتور", "واشر توربو"],
+  };
+  const searchable = normalizeSearchText(
+    [product.name, ...product.vehicles, ...product.tags, ...(aliases[product.slug] ?? [])].join(" "),
+  );
+  const tokens = normalizeSearchText(query).split(" ").filter(Boolean);
+  return tokens.every((token) => searchable.includes(token));
+}
+
 export const Route = createFileRoute("/catalog/")({
   head: () => ({
     meta: [
@@ -60,13 +91,9 @@ function CatalogPage() {
   const [search, setSearch] = useState("");
   const denaReferencePrice = useDenaReferencePrice();
   const products = useMemo(() => {
-    const term = search.trim().toLocaleLowerCase("fa");
     return CATALOG_PRODUCTS.filter((product) => {
       const inCategory = category === "all" || product.category === category;
-      const searchable = [product.name, ...product.vehicles, ...product.tags]
-        .join(" ")
-        .toLocaleLowerCase("fa");
-      return inCategory && (!term || searchable.includes(term));
+      return inCategory && (!search.trim() || matchesCatalogSearch(product, search));
     });
   }, [category, search]);
 
@@ -102,6 +129,33 @@ function CatalogPage() {
                   placeholder="مثلاً دنا پلاس، شاهین، جک S5، کارتریج..."
                   className="h-14 w-full border border-line bg-card pr-12 pl-4 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-primary"
                 />
+                {search.trim() && (
+                  <div
+                    className="absolute inset-x-0 top-full z-20 mt-1 border border-border bg-card shadow-xl"
+                    role="listbox"
+                    aria-label="نتایج جست‌وجو"
+                  >
+                    {products.length ? (
+                      products.slice(0, 5).map((product) => (
+                        <Link
+                          key={product.slug}
+                          to="/catalog/$slug"
+                          params={{ slug: product.slug }}
+                          className="flex items-center justify-between gap-3 border-b border-border px-4 py-3 text-sm last:border-b-0 hover:bg-muted"
+                          role="option"
+                          aria-selected="false"
+                        >
+                          <span className="font-semibold">{product.name}</span>
+                          <span className="shrink-0 text-xs text-primary">{product.categoryLabel}</span>
+                        </Link>
+                      ))
+                    ) : (
+                      <p className="px-4 py-3 text-sm text-muted-foreground">
+                        موردی پیدا نشد؛ نام خودرو یا قطعه را ساده‌تر وارد کنید.
+                      </p>
+                    )}
+                  </div>
+                )}
               </div>
             </div>
             <p className="text-sm text-muted-foreground">
