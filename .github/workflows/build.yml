@@ -5,6 +5,7 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -24,5 +25,5 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - run: npm run build
       - run: npm run typecheck
-      - run: npx eslint src/routes/index.tsx src/components/site/SiteFooter.tsx src/routes/repair-gallery.tsx src/routes/turbo-selector.tsx src/routes/turbocharger.tsx src/lib/site.ts src/components/site/parts.tsx src/components/site/SiteHeader.tsx
+      - run: npx eslint src/routes/index.tsx src/components/site/SiteFooter.tsx src/routes/repair-gallery.tsx src/routes/turbo-selector.tsx src/routes/turbocharger.tsx src/lib/site.ts src/components/site/parts.tsx src/components/site/SiteHeader.tsx src/routes/catalog.tsx src/routes/catalog.index.tsx src/routes/catalog.\$slug.tsx src/lib/catalog.ts
       - run: npm test
