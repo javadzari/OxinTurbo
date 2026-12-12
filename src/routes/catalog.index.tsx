@@ -47,10 +47,7 @@ export const Route = createFileRoute("/catalog/")({
   component: CatalogPage,
 });
 
-function formatCatalogPrice(
-  product: { slug: string; priceToman?: number },
-  denaReferencePrice: number,
-) {
+function formatCatalogPrice(product: { slug: string; priceToman?: number }, denaReferencePrice: number) {
   const price =
     product.slug === "cartridge-dena-plus" ? denaReferencePrice : product.priceToman;
   return price ? price.toLocaleString("fa-IR") + " تومان" : "جهت استعلام قیمت تماس بگیرید";
