@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { MapPin, Menu, MessageCircle, Phone, X } from "lucide-react";
+import { MapPin, Menu, MessageCircle, Phone, ShoppingCart, X } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { BRAND, CONTACT, GUIDE_NAV, NAV, whatsappInquiry } from "@/lib/site";
@@ -86,6 +86,9 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex shrink-0 items-center gap-2">
+          <Link to="/catalog/" aria-label="ورود به کاتالوگ قطعات" title="کاتالوگ قطعات" className="inline-flex size-10 items-center justify-center border border-red-500/50 text-red-500 transition-colors hover:bg-red-500 hover:text-white">
+            <ShoppingCart aria-hidden="true" className="size-5" />
+          </Link>
           <a
             href={whatsappInquiry()}
             target="_blank"
