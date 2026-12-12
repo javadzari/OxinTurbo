@@ -51,7 +51,7 @@ function CatalogProductPage() {
     return (
       <Container className="py-24 text-center">
         <h1 className="text-3xl font-black">این محصول در کاتالوگ پیدا نشد.</h1>
-        <Link to="/catalog/" className="mt-6 inline-flex items-center gap-2 text-primary">بازگشت به کاتالوگ <ArrowRight className="size-4" /></Link>
+        <Link to="/catalog" className="mt-6 inline-flex items-center gap-2 text-primary">بازگشت به کاتالوگ <ArrowRight className="size-4" /></Link>
       </Container>
     );
   }
@@ -64,7 +64,7 @@ function CatalogProductPage() {
         <Container className="py-8 sm:py-12">
           <nav aria-label="مسیر صفحه" className="text-sm text-muted-foreground">
             <Link to="/" className="hover:text-primary">خانه</Link><span className="mx-2">/</span>
-            <Link to="/catalog/" className="hover:text-primary">کاتالوگ قطعات</Link><span className="mx-2">/</span>
+            <Link to="/catalog" className="hover:text-primary">کاتالوگ قطعات</Link><span className="mx-2">/</span>
             <span className="text-foreground">{product.name}</span>
           </nav>
           <div className="mt-10 max-w-4xl">
@@ -97,7 +97,7 @@ function CatalogProductPage() {
               <a href={inquiry} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center justify-center gap-2 bg-primary px-5 font-bold text-primary-foreground hover:bg-primary-glow"><MessageCircle className="size-4" /> استعلام در واتساپ</a>
               <a href={CONTACT.tel} className="inline-flex h-12 items-center justify-center gap-2 border border-line px-5 font-bold hover:border-primary hover:text-primary"><Phone className="size-4" /> تماس تلفنی</a>
             </div>
-            <Link to="/catalog/" className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-muted-foreground hover:text-primary"><ArrowRight className="size-4" /> بازگشت به همه محصولات</Link>
+            <Link to="/catalog" className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-muted-foreground hover:text-primary"><ArrowRight className="size-4" /> بازگشت به همه محصولات</Link>
           </div>
         </Container>
       </section>
