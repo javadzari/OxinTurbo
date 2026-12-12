@@ -23,14 +23,12 @@ jobs:
       - run: npm install --global npm@11
       # Use the committed lockfile so SakooCloud can install from its package mirror deterministically.
       - run: npm ci --no-audit --no-fund
-      - run: npm run build -- --sourcemap
-      - name: Analyze client bundle
-        run: npx --yes source-map-explorer '.output/public/assets/*.js' --html bundle-report.html
+      - run: npm run build
       - name: Upload bundle analysis
         uses: actions/upload-artifact@v4
         with:
           name: oxinturbo-bundle-analysis
-          path: bundle-report.html
+          path: .output/public/assets/bundle-analysis.json
           if-no-files-found: error
       - run: npm run typecheck
       - run: npx eslint src/routes/index.tsx src/components/site/SiteFooter.tsx src/routes/repair-gallery.tsx src/routes/turbo-selector.tsx src/routes/turbocharger.tsx src/lib/site.ts src/components/site/parts.tsx src/components/site/SiteHeader.tsx src/routes/catalog.tsx src/routes/catalog.index.tsx src/routes/catalog.\$slug.tsx src/lib/catalog.ts
