@@ -138,16 +138,28 @@ function CatalogPage() {
                   className="group flex min-w-0 flex-col border border-border bg-card transition-colors hover:border-primary/70"
                 >
                   <Link to="/catalog/$slug" params={{ slug: product.slug }} className="block">
-                    <div className="relative flex aspect-[16/10] items-center justify-center overflow-hidden border-b border-border bg-grid bg-background">
-                      <div className="absolute inset-0 bg-ember opacity-60" />
-                      <div className="relative flex size-20 items-center justify-center border border-line bg-card text-primary transition-transform group-hover:scale-105">
-                        <Wrench aria-hidden="true" className="size-9" />
-                      </div>
-                      <span className="tech absolute left-4 top-4 text-xs text-muted-foreground">
+                    <div className="relative flex aspect-[16/10] items-center justify-center overflow-hidden border-b border-border bg-white">
+                      {product.images?.[0] ? (
+                        <img
+                          src={product.images[0]}
+                          alt={product.name}
+                          className="h-full w-full object-contain p-3 transition-transform group-hover:scale-[1.03]"
+                          loading="lazy"
+                        />
+                      ) : (
+                        <>
+                          <div className="absolute inset-0 bg-grid bg-background" />
+                          <div className="absolute inset-0 bg-ember opacity-60" />
+                          <div className="relative flex size-20 items-center justify-center border border-line bg-card text-primary transition-transform group-hover:scale-105">
+                            <Wrench aria-hidden="true" className="size-9" />
+                          </div>
+                          <span className="absolute bottom-3 right-4 text-[11px] text-muted-foreground">
+                            تصویر محصول به‌زودی
+                          </span>
+                        </>
+                      )}
+                      <span className="tech absolute left-4 top-4 bg-white/90 px-2 py-1 text-xs text-muted-foreground">
                         OT / {String(index + 1).padStart(2, "0")}
-                      </span>
-                      <span className="absolute bottom-3 right-4 text-[11px] text-muted-foreground">
-                        تصویر واقعی محصول به‌زودی
                       </span>
                     </div>
                   </Link>
