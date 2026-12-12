@@ -181,7 +181,9 @@ function CatalogProductPage() {
                 </>
               ) : (
                 <>
-                  <p className="mt-2 text-xl font-black text-primary">جهت استعلام قیمت تماس بگیرید</p>
+                  <p className="mt-2 text-xl font-black text-primary">
+                    جهت استعلام قیمت تماس بگیرید
+                  </p>
                   <p className="mt-2 text-sm text-muted-foreground">
                     قیمت پس از بررسی شماره فنی، کیفیت و موجودی قابل تأمین اعلام می‌شود.
                   </p>
