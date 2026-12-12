@@ -4,6 +4,7 @@ import { ArrowRight, MessageCircle, Phone } from "lucide-react";
 
 import { Container, Eyebrow } from "@/components/site/parts";
 import { getCatalogProduct } from "@/lib/catalog";
+import { useDenaReferencePrice } from "@/lib/use-dena-reference-price";
 import { CONTACT, whatsappInquiry } from "@/lib/site";
 
 export const Route = createFileRoute("/catalog/$slug")({
@@ -72,6 +73,7 @@ function CatalogProductPage() {
   const product = getCatalogProduct(slug);
   const [activeImage, setActiveImage] = useState(0);
   const images = product?.images ?? [];
+  const referencePrice = useDenaReferencePrice(slug === "cartridge-dena-plus");
 
   if (!product) {
     return (
@@ -85,6 +87,8 @@ function CatalogProductPage() {
   }
 
   const inquiry = whatsappInquiry("استعلام " + product.name);
+  const displayPrice =
+    product.slug === "cartridge-dena-plus" ? referencePrice.priceToman : product.priceToman;
 
   return (
     <>
@@ -170,13 +174,13 @@ function CatalogProductPage() {
             <p className="mt-3 leading-8 text-muted-foreground">{product.note}</p>
             <div className="mt-8 border border-primary/50 bg-background p-5">
               <p className="text-xs text-muted-foreground">قیمت و امکان تأمین</p>
-              {product.priceToman ? (
+              {displayPrice ? (
                 <>
                   <p className="mt-2 text-2xl font-black text-primary">
-                    {product.priceToman.toLocaleString("fa-IR")} تومان
+                    {displayPrice.toLocaleString("fa-IR")} تومان
                   </p>
                   <p className="mt-2 text-sm text-muted-foreground">
-                    قیمت اعلامی محصول؛ تطبیق کد فنی و مشخصات قطعه پیش از سفارش الزامی است.
+                    قیمت مرجع بازار؛ تطبیق کد فنی و مشخصات قطعه پیش از سفارش الزامی است.
                   </p>
                 </>
               ) : (
