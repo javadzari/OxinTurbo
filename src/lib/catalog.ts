@@ -10,6 +10,7 @@ export type CatalogProduct = {
   vehicles: readonly string[];
   tags: readonly string[];
   note: string;
+  images?: readonly string[];
 };
 
 export const CATALOG_CATEGORIES: readonly { id: "all" | CatalogCategory; label: string }[] = [
@@ -27,10 +28,15 @@ export const CATALOG_PRODUCTS: readonly CatalogProduct[] = [
     category: "cartridge",
     categoryLabel: "کارتریج و مغزی",
     description:
-      "برای بررسی و استعلام کارتریج متناسب با توربوشارژر دنا پلاس؛ تطابق قطعه باید با کد فنی و مشخصات نمونه فعلی کنترل شود.",
+      "کارتریج توربو دنا پلاس با پره کمپرسور دایکاست؛ تطابق قطعه باید با کد فنی و مشخصات نمونه فعلی کنترل شود.",
     vehicles: ["دنا پلاس", "EF7 توربو"],
     tags: ["دنا", "دنا پلاس", "EF7", "کارتریج"],
     note: "نوع موتور، کد توربو و وضعیت قطعه فعلی هنگام استعلام بررسی می‌شود.",
+    images: [
+      "https://s3.sakoostorage.ir/oxinturbo-images/Cartridge-dena-turbo3.webp",
+      "https://s3.sakoostorage.ir/oxinturbo-images/Cartridge-dena-turbo2.webp",
+      "https://s3.sakoostorage.ir/oxinturbo-images/Cartridge-dena-turbo1.webp",
+    ],
   },
   {
     slug: "cartridge-shahin",

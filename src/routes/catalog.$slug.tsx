@@ -1,5 +1,6 @@
+import { useState } from "react";
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { ArrowRight, MessageCircle, Phone, Wrench } from "lucide-react";
+import { ArrowRight, MessageCircle, Phone } from "lucide-react";
 
 import { Container, Eyebrow } from "@/components/site/parts";
 import { getCatalogProduct } from "@/lib/catalog";
@@ -69,6 +70,8 @@ export const Route = createFileRoute("/catalog/$slug")({
 function CatalogProductPage() {
   const { slug } = Route.useParams();
   const product = getCatalogProduct(slug);
+  const [activeImage, setActiveImage] = useState(0);
+  const images = product?.images ?? [];
 
   if (!product) {
     return (
@@ -107,15 +110,51 @@ function CatalogProductPage() {
       </header>
       <section className="sheet">
         <Container className="grid gap-8 py-12 lg:grid-cols-2 lg:py-20">
-          <div className="flex aspect-[4/3] items-center justify-center border border-border bg-grid bg-background">
-            <div className="text-center">
-              <div className="mx-auto flex size-24 items-center justify-center border border-line bg-card text-primary">
-                <Wrench className="size-11" />
+          <div className="min-w-0">
+            {images.length ? (
+              <>
+                <div className="flex aspect-[4/3] items-center justify-center overflow-hidden border border-border bg-white p-3">
+                  <img
+                    src={images[activeImage]}
+                    alt={product.name + " - تصویر " + (activeImage + 1)}
+                    className="h-full w-full object-contain"
+                    fetchPriority="high"
+                  />
+                </div>
+                {images.length > 1 && (
+                  <div className="mt-3 grid grid-cols-3 gap-3">
+                    {images.map((image, index) => (
+                      <button
+                        key={image}
+                        type="button"
+                        onClick={() => setActiveImage(index)}
+                        aria-label={"نمایش تصویر " + (index + 1) + " از " + product.name}
+                        aria-pressed={activeImage === index}
+                        className={
+                          "flex aspect-square items-center justify-center overflow-hidden border bg-white p-1 transition-colors " +
+                          (activeImage === index
+                            ? "border-primary"
+                            : "border-border hover:border-primary/60")
+                        }
+                      >
+                        <img
+                          src={image}
+                          alt=""
+                          className="h-full w-full object-contain"
+                          loading="lazy"
+                        />
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </>
+            ) : (
+              <div className="flex aspect-[4/3] items-center justify-center border border-border bg-grid bg-background">
+                <p className="text-sm text-muted-foreground">
+                  تصویر واقعی این محصول به‌زودی اضافه می‌شود.
+                </p>
               </div>
-              <p className="mt-5 text-sm text-muted-foreground">
-                تصویر واقعی این قطعه پس از دریافت از کارگاه اضافه می‌شود.
-              </p>
-            </div>
+            )}
           </div>
           <div className="flex flex-col justify-center">
             <Eyebrow code="SPEC / CHECK">اطلاعات و تطبیق فنی</Eyebrow>
