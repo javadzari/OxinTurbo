@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
-import { Link } from "@tanstack/react-router";
-import { ArrowLeft, MessageCircle, Search, ShoppingBag, Wrench } from "lucide-react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowLeft, MessageCircle, Search, Wrench } from "lucide-react";
 
 import { Container, Eyebrow, PageHeader, SectionHeading } from "@/components/site/parts";
 import { CATALOG_CATEGORIES, CATALOG_PRODUCTS, type CatalogCategory } from "@/lib/catalog";
