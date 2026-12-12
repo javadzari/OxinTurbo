@@ -86,7 +86,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex shrink-0 items-center gap-2">
-          <Link to="/catalog/" aria-label="ورود به کاتالوگ قطعات" title="کاتالوگ قطعات" className="inline-flex size-10 items-center justify-center border border-red-500/50 text-red-500 transition-colors hover:bg-red-500 hover:text-white">
+          <Link to="/catalog" aria-label="ورود به کاتالوگ قطعات" title="کاتالوگ قطعات" className="inline-flex size-10 items-center justify-center border border-red-500/50 text-red-500 transition-colors hover:bg-red-500 hover:text-white">
             <ShoppingCart aria-hidden="true" className="size-5" />
           </Link>
           <a
