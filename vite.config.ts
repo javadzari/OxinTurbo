@@ -16,7 +16,6 @@ const bundleAnalysis = (): Plugin => ({
         modules: Object.entries(chunk.modules).map(([id, info]) => ({
           id,
           renderedBytes: info.renderedLength,
-          originalBytes: info.originalLength,
         })),
       }));
 
