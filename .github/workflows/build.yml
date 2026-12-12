@@ -28,7 +28,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: oxinturbo-bundle-analysis
-          path: .output/public/assets/bundle-analysis.json
+          path: .output/public/bundle-analysis.json
           if-no-files-found: error
       - run: npm run typecheck
       - run: npx eslint src/routes/index.tsx src/components/site/SiteFooter.tsx src/routes/repair-gallery.tsx src/routes/turbo-selector.tsx src/routes/turbocharger.tsx src/lib/site.ts src/components/site/parts.tsx src/components/site/SiteHeader.tsx src/routes/catalog.tsx src/routes/catalog.index.tsx src/routes/catalog.\$slug.tsx src/lib/catalog.ts
