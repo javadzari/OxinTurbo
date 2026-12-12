@@ -15,10 +15,13 @@ describe("App routing", () => {
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
 
-  it("matches the catalog and a product detail route", () => {
+  it("registers the catalog index and product detail routes", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
 
-    expect(router.matchRoutes("/catalog").at(-1)?.routeId).not.toBe(rootRouteId);
-    expect(router.matchRoutes("/catalog/cartridge-dena-plus").at(-1)?.routeId).not.toBe(rootRouteId);
+    const catalogMatches = router.matchRoutes("/catalog");
+    const productMatches = router.matchRoutes("/catalog/cartridge-dena-plus");
+
+    expect(catalogMatches.at(-1)?.routeId).toBe("/catalog/");
+    expect(productMatches.at(-1)?.routeId).toBe("/catalog/$slug");
   });
 });
