@@ -21,9 +21,16 @@ jobs:
           cache: npm
           cache-dependency-path: package-lock.json
       - run: npm install --global npm@11
+      # Temporary diagnostic workflow; never merge or deploy this branch.
       # Use the committed lockfile so SakooCloud can install from its package mirror deterministically.
       - run: npm ci --no-audit --no-fund
       - run: npm run build
+      - name: Upload bundle analysis
+        uses: actions/upload-artifact@v4
+        with:
+          name: oxinturbo-bundle-analysis
+          path: .output/public/bundle-analysis.json
+          if-no-files-found: error
       - run: npm run typecheck
       - run: npx eslint src/routes/index.tsx src/components/site/SiteFooter.tsx src/routes/repair-gallery.tsx src/routes/turbo-selector.tsx src/routes/turbocharger.tsx src/lib/site.ts src/components/site/parts.tsx src/components/site/SiteHeader.tsx src/routes/catalog.tsx src/routes/catalog.index.tsx src/routes/catalog.\$slug.tsx src/lib/catalog.ts
       - run: npm test
