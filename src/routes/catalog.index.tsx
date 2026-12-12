@@ -47,6 +47,15 @@ export const Route = createFileRoute("/catalog/")({
   component: CatalogPage,
 });
 
+function formatCatalogPrice(
+  product: { slug: string; priceToman?: number },
+  denaReferencePrice: number,
+) {
+  const price =
+    product.slug === "cartridge-dena-plus" ? denaReferencePrice : product.priceToman;
+  return price ? price.toLocaleString("fa-IR") + " تومان" : "جهت استعلام قیمت تماس بگیرید";
+}
+
 function CatalogPage() {
   const [category, setCategory] = useState<"all" | CatalogCategory>("all");
   const [search, setSearch] = useState("");
@@ -191,13 +200,7 @@ function CatalogPage() {
                     </div>
                     <div className="mt-auto mt-6 flex items-center justify-between gap-3 border-t border-border pt-5">
                       <span className="text-sm font-bold text-foreground">
-                        {(product.slug === "cartridge-dena-plus"
-                          ? denaReferencePrice.priceToman
-                          : product.priceToman)
-                          ? (product.slug === "cartridge-dena-plus"
-                              ? denaReferencePrice.priceToman
-                              : product.priceToman)!.toLocaleString("fa-IR") + " تومان"
-                          : "جهت استعلام قیمت تماس بگیرید"}
+                        {formatCatalogPrice(product, denaReferencePrice.priceToman)}
                       </span>
                       <Link
                         to="/catalog/$slug"
