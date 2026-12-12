@@ -146,7 +146,9 @@ function CatalogPage() {
                           aria-selected="false"
                         >
                           <span className="font-semibold">{product.name}</span>
-                          <span className="shrink-0 text-xs text-primary">{product.categoryLabel}</span>
+                          <span className="shrink-0 text-xs text-primary">
+                            {product.categoryLabel}
+                          </span>
                         </Link>
                       ))
                     ) : (
