@@ -36,7 +36,12 @@ function matchesCatalogSearch(product: (typeof CATALOG_PRODUCTS)[number], query:
     "turbo-parts-accessories": ["لوازم توربو", "قطعات توربو", "اکچویتور", "واشر توربو"],
   };
   const searchable = normalizeSearchText(
-    [product.name, ...product.vehicles, ...product.tags, ...(aliases[product.slug] ?? [])].join(" "),
+    [
+      product.name,
+      ...product.vehicles,
+      ...product.tags,
+      ...(aliases[product.slug] ?? []),
+    ].join(" "),
   );
   const tokens = normalizeSearchText(query).split(" ").filter(Boolean);
   return tokens.every((token) => searchable.includes(token));
