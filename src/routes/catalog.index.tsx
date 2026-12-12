@@ -189,7 +189,9 @@ function CatalogPage() {
                     </div>
                     <div className="mt-auto mt-6 flex items-center justify-between gap-3 border-t border-border pt-5">
                       <span className="text-sm font-bold text-foreground">
-                        جهت استعلام قیمت تماس بگیرید
+                        {product.priceToman
+                          ? product.priceToman.toLocaleString("fa-IR") + " تومان"
+                          : "جهت استعلام قیمت تماس بگیرید"}
                       </span>
                       <Link
                         to="/catalog/$slug"
