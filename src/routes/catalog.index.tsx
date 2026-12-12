@@ -5,6 +5,7 @@ import { ArrowLeft, MessageCircle, Search, Wrench } from "lucide-react";
 import { Container, Eyebrow, PageHeader, SectionHeading } from "@/components/site/parts";
 import { CATALOG_CATEGORIES, CATALOG_PRODUCTS, type CatalogCategory } from "@/lib/catalog";
 import { CONTACT, whatsappInquiry } from "@/lib/site";
+import { useDenaReferencePrice } from "@/lib/use-dena-reference-price";
 
 const TITLE = "کاتالوگ قطعات توربو شارژ | اکسین‌توربو";
 const DESCRIPTION =
@@ -49,6 +50,7 @@ export const Route = createFileRoute("/catalog/")({
 function CatalogPage() {
   const [category, setCategory] = useState<"all" | CatalogCategory>("all");
   const [search, setSearch] = useState("");
+  const denaReferencePrice = useDenaReferencePrice();
   const products = useMemo(() => {
     const term = search.trim().toLocaleLowerCase("fa");
     return CATALOG_PRODUCTS.filter((product) => {
@@ -189,8 +191,12 @@ function CatalogPage() {
                     </div>
                     <div className="mt-auto mt-6 flex items-center justify-between gap-3 border-t border-border pt-5">
                       <span className="text-sm font-bold text-foreground">
-                        {product.priceToman
-                          ? product.priceToman.toLocaleString("fa-IR") + " تومان"
+                        {(product.slug === "cartridge-dena-plus"
+                          ? denaReferencePrice.priceToman
+                          : product.priceToman)
+                          ? (product.slug === "cartridge-dena-plus"
+                              ? denaReferencePrice.priceToman
+                              : product.priceToman)!.toLocaleString("fa-IR") + " تومان"
                           : "جهت استعلام قیمت تماس بگیرید"}
                       </span>
                       <Link
