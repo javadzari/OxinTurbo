@@ -22,9 +22,10 @@ export function parseDenaReferencePrice(html: string): number | null {
   const descriptionIndex = afterProductId.indexOf("توضیحات");
   const productDetails = afterProductId.slice(0, descriptionIndex >= 0 ? descriptionIndex : 500);
   const priceMatch = productDetails.match(/([\d,٬.]+)\s*تومان/i);
-  if (!priceMatch) return null;
+  const rawPrice = priceMatch?.[1];
+  if (!rawPrice) return null;
 
-  const price = Number(priceMatch[1].replace(/[^\d]/g, ""));
+  const price = Number(rawPrice.replace(/[^\d]/g, ""));
   return Number.isSafeInteger(price) && price >= 1_000_000 && price <= 500_000_000
     ? price
     : null;
