@@ -1,3 +1,4 @@
+// Product data is intentionally inquiry-only; exact fitment is confirmed before supply.
 export type CatalogCategory = "complete" | "cartridge" | "parts" | "heavy-duty";
 
 export type CatalogProduct = {
