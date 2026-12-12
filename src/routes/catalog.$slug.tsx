@@ -170,10 +170,23 @@ function CatalogProductPage() {
             <p className="mt-3 leading-8 text-muted-foreground">{product.note}</p>
             <div className="mt-8 border border-primary/50 bg-background p-5">
               <p className="text-xs text-muted-foreground">قیمت و امکان تأمین</p>
-              <p className="mt-2 text-xl font-black text-primary">جهت استعلام قیمت تماس بگیرید</p>
-              <p className="mt-2 text-sm text-muted-foreground">
-                قیمت پس از بررسی شماره فنی، کیفیت و موجودی قابل تأمین اعلام می‌شود.
-              </p>
+              {product.priceToman ? (
+                <>
+                  <p className="mt-2 text-2xl font-black text-primary">
+                    {product.priceToman.toLocaleString("fa-IR")} تومان
+                  </p>
+                  <p className="mt-2 text-sm text-muted-foreground">
+                    قیمت اعلامی محصول؛ تطبیق کد فنی و مشخصات قطعه پیش از سفارش الزامی است.
+                  </p>
+                </>
+              ) : (
+                <>
+                  <p className="mt-2 text-xl font-black text-primary">جهت استعلام قیمت تماس بگیرید</p>
+                  <p className="mt-2 text-sm text-muted-foreground">
+                    قیمت پس از بررسی شماره فنی، کیفیت و موجودی قابل تأمین اعلام می‌شود.
+                  </p>
+                </>
+              )}
             </div>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
               <a
