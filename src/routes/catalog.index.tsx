@@ -36,12 +36,9 @@ function matchesCatalogSearch(product: (typeof CATALOG_PRODUCTS)[number], query:
     "turbo-parts-accessories": ["لوازم توربو", "قطعات توربو", "اکچویتور", "واشر توربو"],
   };
   const searchable = normalizeSearchText(
-    [
-      product.name,
-      ...product.vehicles,
-      ...product.tags,
-      ...(aliases[product.slug] ?? []),
-    ].join(" "),
+    [product.name, ...product.vehicles, ...product.tags, ...(aliases[product.slug] ?? [])].join(
+      " ",
+    ),
   );
   const tokens = normalizeSearchText(query).split(" ").filter(Boolean);
   return tokens.every((token) => searchable.includes(token));
@@ -202,7 +199,7 @@ function CatalogPage() {
             </p>
           </div>
           {products.length ? (
-            <div className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-3">
               {products.map((product, index) => (
                 <article
                   key={product.slug}
@@ -234,9 +231,9 @@ function CatalogPage() {
                       </span>
                     </div>
                   </Link>
-                  <div className="flex flex-1 flex-col p-5">
+                  <div className="flex flex-1 flex-col p-3 sm:p-5">
                     <p className="text-xs font-semibold text-primary">{product.categoryLabel}</p>
-                    <h2 className="mt-2 text-xl font-extrabold leading-8">
+                    <h2 className="mt-2 text-base font-extrabold leading-7 sm:text-xl sm:leading-8">
                       <Link
                         to="/catalog/$slug"
                         params={{ slug: product.slug }}
@@ -245,7 +242,7 @@ function CatalogPage() {
                         {product.name}
                       </Link>
                     </h2>
-                    <p className="mt-3 line-clamp-3 text-sm leading-7 text-muted-foreground">
+                    <p className="mt-3 line-clamp-3 text-xs leading-6 text-muted-foreground sm:text-sm sm:leading-7">
                       {product.description}
                     </p>
                     <div className="mt-4 flex flex-wrap gap-2">
@@ -259,7 +256,7 @@ function CatalogPage() {
                       ))}
                     </div>
                     <div className="mt-auto mt-6 flex items-center justify-between gap-3 border-t border-border pt-5">
-                      <span className="text-sm font-bold text-foreground">
+                      <span className="text-xs font-bold leading-5 text-foreground sm:text-sm">
                         {formatCatalogPrice(product, denaReferencePrice.priceToman)}
                       </span>
                       <Link
