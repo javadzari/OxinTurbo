@@ -70,6 +70,8 @@ export const Route = createFileRoute("/catalog/$slug")({
 function CatalogProductPage() {
   const { slug } = Route.useParams();
   const product = getCatalogProduct(slug);
+  const [activeImage, setActiveImage] = useState(0);
+  const images = product?.images ?? [];
 
   if (!product) {
     return (
@@ -83,8 +85,6 @@ function CatalogProductPage() {
   }
 
   const inquiry = whatsappInquiry("استعلام " + product.name);
-  const [activeImage, setActiveImage] = useState(0);
-  const images = product.images ?? [];
 
   return (
     <>
@@ -132,10 +132,17 @@ function CatalogProductPage() {
                         aria-pressed={activeImage === index}
                         className={
                           "flex aspect-square items-center justify-center overflow-hidden border bg-white p-1 transition-colors " +
-                          (activeImage === index ? "border-primary" : "border-border hover:border-primary/60")
+                          (activeImage === index
+                            ? "border-primary"
+                            : "border-border hover:border-primary/60")
                         }
                       >
-                        <img src={image} alt="" className="h-full w-full object-contain" loading="lazy" />
+                        <img
+                          src={image}
+                          alt=""
+                          className="h-full w-full object-contain"
+                          loading="lazy"
+                        />
                       </button>
                     ))}
                   </div>
@@ -143,7 +150,9 @@ function CatalogProductPage() {
               </>
             ) : (
               <div className="flex aspect-[4/3] items-center justify-center border border-border bg-grid bg-background">
-                <p className="text-sm text-muted-foreground">تصویر واقعی این محصول به‌زودی اضافه می‌شود.</p>
+                <p className="text-sm text-muted-foreground">
+                  تصویر واقعی این محصول به‌زودی اضافه می‌شود.
+                </p>
               </div>
             )}
           </div>
