@@ -10,6 +10,7 @@ export type CatalogProduct = {
   vehicles: readonly string[];
   tags: readonly string[];
   note: string;
+  priceToman?: number;
   images?: readonly string[];
 };
 
@@ -32,6 +33,7 @@ export const CATALOG_PRODUCTS: readonly CatalogProduct[] = [
     vehicles: ["دنا پلاس", "EF7 توربو"],
     tags: ["دنا", "دنا پلاس", "EF7", "کارتریج"],
     note: "نوع موتور، کد توربو و وضعیت قطعه فعلی هنگام استعلام بررسی می‌شود.",
+    priceToman: 34000000,
     images: [
       "https://s3.sakoostorage.ir/oxinturbo-images/Cartridge-dena-turbo3.webp",
       "https://s3.sakoostorage.ir/oxinturbo-images/Cartridge-dena-turbo2.webp",
