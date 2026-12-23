@@ -8,12 +8,8 @@ type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
 };
 
-type EdgeCache = {
-  match: (request: Request) => Promise<Response | undefined>;
-  put: (request: Request, response: Response) => Promise<void>;
-};
-
 let serverEntryPromise: Promise<ServerEntry> | undefined;
+let denaPriceCache: { expiresAt: number; body: string } | undefined;
 
 async function getServerEntry(): Promise<ServerEntry> {
   if (!serverEntryPromise) {
@@ -25,15 +21,17 @@ async function getServerEntry(): Promise<ServerEntry> {
 }
 
 async function getDenaReferencePrice(): Promise<Response> {
-  const edgeCache = (globalThis as typeof globalThis & {
-    caches?: { default?: EdgeCache };
-  }).caches?.default;
-  const cacheKey = new Request("https://oxinturbo.ir/__edge-cache/dena-plus-reference-price");
+  const now = Date.now();
+  if (denaPriceCache && denaPriceCache.expiresAt > now) {
+    return new Response(denaPriceCache.body, {
+      headers: {
+        "Cache-Control": "public, max-age=600",
+        "Content-Type": "application/json; charset=utf-8",
+      },
+    });
+  }
 
   try {
-    const cached = await edgeCache?.match(cacheKey);
-    if (cached) return cached;
-
     const upstream = await fetch(DENA_REFERENCE_PRODUCT_URL, {
       headers: {
         Accept: "text/html,application/xhtml+xml",
@@ -53,26 +51,20 @@ async function getDenaReferencePrice(): Promise<Response> {
       throw new Error("The reference product ID or price could not be verified");
     }
 
-    const payload = {
+    const body = JSON.stringify({
       priceToman,
       checkedAt: new Date().toISOString(),
       source: "IranTurbo1",
       referenceProductId: "4770",
-    };
-    const response = new Response(JSON.stringify(payload), {
+    });
+    denaPriceCache = { body, expiresAt: now + 10 * 60 * 1000 };
+
+    return new Response(body, {
       headers: {
         "Cache-Control": "public, max-age=600",
         "Content-Type": "application/json; charset=utf-8",
       },
     });
-
-    try {
-      await edgeCache?.put(cacheKey, response.clone());
-    } catch (cacheError) {
-      console.warn("Could not cache Dena reference price", cacheError);
-    }
-
-    return response;
   } catch (error) {
     console.error("Dena reference price refresh failed", error);
     return new Response(JSON.stringify({ error: "Reference price temporarily unavailable" }), {
@@ -111,9 +103,8 @@ function isH3SwallowedErrorBody(body: string): boolean {
   }
 }
 
-// Hosting compresses every response at the edge. Never compress a body (gzip, brotli,
-// CompressionStream) or set content-encoding here or in a server route: the body gets encoded
-// twice and renders garbled.
+// The application runs on the standard Node.js server runtime provided by SakooCloud.
+// Keep hosting-specific caching and deployment APIs out of the application code.
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
