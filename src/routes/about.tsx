@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { MapPin } from "lucide-react";
+import { Instagram, MapPin } from "lucide-react";
 
 import {
   ContactBand,
@@ -258,6 +258,37 @@ function Page() {
               <MapPin aria-hidden="true" className="size-4" />
               مسیریابی در گوگل‌مپ
             </a>
+          </div>
+        </Container>
+      </section>
+
+      <section aria-labelledby="brand-continuity" className="sheet border-b border-border">
+        <Container className="grid gap-8 py-16 sm:py-20 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-8">
+            <SectionHeading
+              id="brand-continuity"
+              eyebrow="همراه با ایران‌توربو"
+              title="یک مجموعه، با نامی تازه"
+              lead="اکسین‌توربو ادامه فعالیت همان مجموعه‌ای است که از سال ۲۰۱۳ با نام ایران‌توربو در اهواز شناخته می‌شد. نام تجاری تازه، ادامه همان تجربه، خدمات و مسیر تخصصی در زمینه توربوشارژر است."
+            />
+            <p className="mt-5 max-w-3xl text-muted-foreground">
+              صفحه اینستاگرام ایران‌توربو نیز برای دنبال‌کردن نمونه‌کارها، فعالیت‌ها و محتوای تصویری مجموعه در دسترس است.
+            </p>
+          </div>
+          <div className="flex flex-col items-start gap-3 lg:col-span-4 lg:items-end">
+            <a
+              href="https://www.instagram.com/iranturbo/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="مشاهده صفحه اینستاگرام ایران‌توربو"
+              className={cta({ variant: "outline" })}
+            >
+              <Instagram aria-hidden="true" className="size-4" />
+              اینستاگرام ایران‌توربو
+            </a>
+            <span className="text-sm font-semibold text-muted-foreground" dir="ltr">
+              @iranturbo
+            </span>
           </div>
         </Container>
       </section>
