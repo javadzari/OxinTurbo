@@ -15,9 +15,9 @@ import { SERVICES, pad } from "@/lib/content";
 import { whatsappInquiry } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
-const TITLE = "خدمات تعمیر و بازسازی توربو شارژ | اکسین‌توربو";
+const TITLE = "تعمیر توربو شارژ | بازسازی و عیب‌یابی تخصصی | اکسین‌توربو";
 const DESCRIPTION =
-  "خدمات تخصصی اکسین‌توربو در اهواز: تعمیر و بازسازی توربو شارژ، عیب‌یابی افت بوست و روغن‌ریزی و تأمین قطعه متناسب با مشخصات فنی خودرو.";
+  "تعمیر توربو شارژ در اکسین‌توربو: عیب‌یابی افت بوست و روغن‌ریزی، بررسی شفت و یاتاقان، بازسازی و بالانس مجموعه و تأمین قطعه متناسب با مشخصات خودرو در اهواز.";
 
 const RELATED: Record<string, { to: PagePath; label: string }> = {
   repair: { to: "/diagnosis", label: "نشانه‌های ظاهری خرابی توربو" },
@@ -37,6 +37,30 @@ export const Route = createFileRoute("/services")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: "https://oxinturbo.ir/services" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Service",
+          name: "تعمیر توربو شارژ",
+          serviceType: ["تعمیر توربو شارژ", "بازسازی توربو شارژ", "عیب‌یابی توربو شارژ"],
+          provider: {
+            "@type": "AutoRepair",
+            name: "OxinTurbo",
+            url: "https://oxinturbo.ir/",
+            telephone: "+989128943068",
+            address: {
+              "@type": "PostalAddress",
+              addressLocality: "اهواز",
+              streetAddress: "میدان انقلاب، سه‌راه خرمشهر",
+              addressCountry: "IR",
+            },
+          },
+          areaServed: { "@type": "City", name: "اهواز" },
+        }),
+      },
+    ],
   }),
   component: Page,
 });
@@ -47,8 +71,8 @@ function Page() {
       <PageHeader
         code="01"
         eyebrow="توانمندی‌ها"
-        title="خدمات تخصصی تعمیر، بازسازی و عیب‌یابی توربو شارژ"
-        lead="در کارگاه اکسین‌توربو در اهواز، هر توربو شارژ پیش از تعمیر یا تعویض به‌صورت فنی بررسی می‌شود؛ از عیب‌یابی و بازسازی تا تأمین قطعه متناسب با مشخصات خودرو."
+        title="تعمیر توربو شارژ؛ عیب‌یابی، بازسازی و تست تخصصی"
+        lead="در کارگاه اکسین‌توربو در اهواز، تعمیر توربو شارژ با بررسی فنی پیش از تعمیر یا تعویض آغاز می‌شود؛ از عیب‌یابی افت بوست و روغن‌ریزی تا بازسازی، بالانس و تأمین قطعه متناسب با مشخصات خودرو."
         facts={SERVICES.map((s, i) => ({ label: pad(i + 1), value: s.title }))}
       />
 
